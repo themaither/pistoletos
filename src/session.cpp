@@ -6,6 +6,7 @@
 #include <raylib.h>
 #include <progmsg.h>
 #include <vector>
+#include <algorithm>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -72,6 +73,13 @@ session::session ()
     M_width: 200,
     M_height: 50,
   });
+
+  S_walls.push_back({
+    M_x: 0,
+    M_y: 100,
+    M_width: 50,
+    M_height: 50,
+  });
 }
 
 void
@@ -81,7 +89,6 @@ session::draw (int x, int y, int width, int height)
 
   DrawRectangle (S_player.M_x - 10,
                  S_player.M_y - 10, 20, 20, RED);
-
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
       /* self.dctx.fillStyle = wall.color; */
@@ -167,9 +174,56 @@ session::update (int x, int y, int width, int height)
         }
     }
 
+  // CheckCollisionPointRec
+
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
       S_bullets[i].M_x += S_bullets[i].M_sx * 500 * GetFrameTime ();
+
+      int hit = 0;
+
+      /* This loop performed quite well even in JS, so i don't care
+         about it having O(n^2) time complexity or something. */
+      for (size_t j = 0; j < S_walls.size (); ++j)
+        {
+          Vector2 bullet;
+          Rectangle wall;
+          bullet.x = S_bullets[i].M_x;
+          bullet.y = S_bullets[i].M_y;
+
+          wall.x = S_walls[j].M_x - S_walls[j].M_width / 2;
+          wall.y = S_walls[j].M_y - S_walls[j].M_height / 2;
+          wall.width = S_walls[j].M_width;
+          wall.height = S_walls[j].M_height;
+
+          if (CheckCollisionPointRec (bullet, wall))
+            {
+              if (!hit)
+                {
+                  /* Weird calculations for bullet jumping */
+                  float x = S_player.M_x - S_bullets[i].M_x;
+                  float y = S_player.M_y - S_bullets[i].M_y;
+                  float distsqr = x * x + y * y;
+                  float norm = (2750.f / (1.f + distsqr)) / 10.f;
+
+                  if (x * x + y * y <= 2750.f)
+                    {
+                      if (S_bullets[i].M_x < S_player.M_x)
+                        {
+                          S_player.M_sx += 220.f * norm;
+                        }
+                      else if (S_bullets[i].M_x > S_player.M_x)
+                        {
+                          S_player.M_sx += -220.f * norm;
+                        }
+                    }
+                  hit = 1;
+                }
+
+              std::iter_swap (S_bullets.begin () + i, S_bullets.end () - 1);
+              S_bullets.resize (S_bullets.size () - 1);
+            }
+        }
     }
 
   /* Gravity. */
