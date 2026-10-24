@@ -5,11 +5,12 @@
 #include <ui8_II.hpp>
 #include <raylib.h>
 #include <progmsg.h>
+#include <vector>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
 
-static struct
+struct player
 {
   float M_x = 0;
   float M_y = 0;
@@ -26,10 +27,33 @@ static struct
 
   float M_speed = 130;
 
-} S_player;
+};
+
+static player S_player;
+
+struct wall
+{
+  float M_x;
+  float M_y;
+  float M_width;
+  float M_height;
+  /* color: object.color */
+  /* slippery: true */
+  /* hit: () => { ... } */
+  /* id: object.data (int?) */
+  /* action: () => { ... } */
+};
+
+static std::vector<wall> S_walls;
 
 session::session ()
 {
+  S_walls.push_back({
+    M_x: 100,
+    M_y: 200,
+    M_width: 200,
+    M_height: 50,
+  });
 }
 
 void
@@ -38,6 +62,14 @@ session::draw (int x, int y, int width, int height)
   ClearBackground (SKYBLUE);
 
   DrawRectangle (S_player.M_x, S_player.M_y, 20, 20, RED);
+
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    {
+      /* self.dctx.fillStyle = wall.color; */
+      DrawRectangle (S_walls[i].M_x - S_walls[i].M_width / 2.f,
+                     S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                     S_walls[i].M_width, S_walls[i].M_height, BLACK);
+    }
 }
 
 void
