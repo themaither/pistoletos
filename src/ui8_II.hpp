@@ -1,0 +1,65 @@
+/* ui8_II.hpp: ui8 the second
+Copyright (C) 2026 TheMaither <themaither@gmail.com> */
+
+#ifndef UI8_II_H_INCLUDED
+#define UI8_II_H_INCLUDED
+
+namespace ui8
+{
+
+extern int selected;
+
+class control
+{
+public:
+  virtual void draw (int x, int y, int width, int height);
+  virtual void update (int x, int y, int width, int height);
+  virtual void min_request (int *req_width, int *req_height);
+};
+
+class button : public ui8::control
+{
+private:
+  const char *M_text;
+  void (*M_action)(void);
+  int M_text_length;
+
+public:
+  button (const char *text, void (*action)(void));
+
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+class text : public ui8::control
+{
+private:
+  const char *M_text;
+  int M_text_length;
+
+public:
+  text (const char *text);
+
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+class button_container : public ui8::control
+{
+private:
+  ui8::control *M_control;
+  void (*M_action)(void);
+
+public:
+  button_container (ui8::control &, void (*action)(void));
+
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+} /* namespace ui8 */
+
+#endif /* UI8_II_H_INCLUDED */
