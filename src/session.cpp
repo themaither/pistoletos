@@ -4,6 +4,7 @@
 
 #include <ui8_II.hpp>
 #include <raylib.h>
+#include <math.h>
 #include <progmsg.h>
 #include <vector>
 #include <algorithm>
@@ -12,6 +13,7 @@ static float S_horizontal = 0;
 static float S_vertical = 0;
 
 static int S_grounded = 0;
+static int S_drag = 0;
 
 struct player
 {
@@ -147,7 +149,8 @@ session::update (int x, int y, int width, int height)
       }
     }
 
-  S_grounded = 0; /* TODO: be carefull with that. */
+  S_grounded = 0;
+  S_drag = 0;
 
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
@@ -168,13 +171,17 @@ session::update (int x, int y, int width, int height)
 
       if (CheckCollisionRecs (surf, wall))
         {
-          /* TODO: drag */
+          /* TODO: slippery */
+          S_drag = 1;
           S_grounded = true;
           break;
         }
     }
 
-  // CheckCollisionPointRec
+  if (S_grounded && S_drag)
+    {
+      S_player.M_sx /= powf (500000, GetFrameTime ());
+    }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
