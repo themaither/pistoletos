@@ -54,6 +54,13 @@ session::session ()
     M_width: 200,
     M_height: 50,
   });
+
+  S_walls.push_back({
+    M_x: 400,
+    M_y: 0,
+    M_width: 200,
+    M_height: 50,
+  });
 }
 
 void
@@ -61,7 +68,8 @@ session::draw (int x, int y, int width, int height)
 {
   ClearBackground (SKYBLUE);
 
-  DrawRectangle (S_player.M_x, S_player.M_y, 20, 20, RED);
+  DrawRectangle (S_player.M_x - 10,
+                 S_player.M_y - 10, 20, 20, RED);
 
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
@@ -98,7 +106,39 @@ session::update (int x, int y, int width, int height)
 
   S_player.M_dy += S_player.M_sy * GetFrameTime ();
 
-  /* TODO: Checking collisions with walls */
+  /* Checking if player and wall will intersect on the next frame.  This is
+     the easiest collision system that i know, and also the jankiest. */
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    {
+      Rectangle player;
+      Rectangle wall;
+
+      player.x = S_player.M_x - S_player.M_width / 2;
+      player.y = S_player.M_y - S_player.M_height / 2;
+      player.width = S_player.M_width;
+      player.height = S_player.M_height;
+
+      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
+      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
+      wall.width = S_walls[i].M_width;
+      wall.height = S_walls[i].M_height;
+
+      player.x += S_player.M_dx;
+      if (CheckCollisionRecs (player, wall))
+        {
+          S_player.M_dx = 0;
+          S_player.M_sx /= 2.f;
+        }
+      player.x -= S_player.M_dx;
+
+      player.y += S_player.M_dy;
+      if (CheckCollisionRecs (player, wall))
+        {
+          S_player.M_dy = 0;
+          S_player.M_sy /= 2.f;
+        }
+      player.y -= S_player.M_dy;
+    }
 
   S_player.M_x += S_player.M_dx;
   S_player.M_dx = 0;
