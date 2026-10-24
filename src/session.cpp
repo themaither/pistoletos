@@ -42,7 +42,7 @@ struct wall
   float M_y = 0;
   float M_width = 0;
   float M_height = 0;
-  /* color: object.color */
+  Color M_color = BLACK;
   /* slippery: true */
   /* hit: () => { ... } */
   /* id: object.data (int?) */
@@ -96,7 +96,7 @@ session::draw (int x, int y, int width, int height)
       /* self.dctx.fillStyle = wall.color; */
       DrawRectangle (S_walls[i].M_x - S_walls[i].M_width / 2.f,
                      S_walls[i].M_y - S_walls[i].M_height / 2.f,
-                     S_walls[i].M_width, S_walls[i].M_height, BLACK);
+                     S_walls[i].M_width, S_walls[i].M_height, S_walls[i].M_color);
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
