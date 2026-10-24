@@ -1,9 +1,10 @@
 bin_PROGRAMS = pistoletos
 
 pistoletos_SOURCES = main.cpp \
-                  ui8_II.cpp ui8_II.hpp \
-                  btn.c btn.h \
-                  imath.c imath.h
+                     ui8_II.cpp ui8_II.hpp \
+                     btn.c btn.h \
+                     imath.c imath.h \
+                     session.cpp session.hpp
 
 pistoletos_CPPFLAGS = -g -I${srcdir} \
                 ${RAYLIB_CFLAGS} \

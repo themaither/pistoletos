@@ -10,7 +10,7 @@
 #include <math.h>
 #include <clibus.h>
 #include <string.h>
-#include <ui8_II.hpp>
+#include <session.hpp>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -104,6 +104,8 @@ main (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
 
+  session s{};
+
   while (!WindowShouldClose ())
     {
       BtnReadEvents ();
@@ -112,8 +114,13 @@ main (int argc, char **argv)
       if (cli () != 0)
         break;
 #endif
+
+      s.update (0, 0, 640, 400);
+
       BeginDrawing ();
       ClearBackground (BLUE);
+
+      s.draw (0, 0, 640, 400);
 
       EndDrawing ();
     }
