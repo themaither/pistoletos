@@ -1,6 +1,6 @@
 SUBDIRS = lib tm src
 ACLOCAL_AMFLAGS = -I m4
-EXTRA_DIST = m4/gnulib-cache.m4 tm
+EXTRA_DIST = m4/gnulib-cache.m4 tm pistoletos_original.tar.gz
 
 www :
 	install -D src/program www/program.js
