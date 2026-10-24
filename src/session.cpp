@@ -10,6 +10,8 @@
 static float S_horizontal = 0;
 static float S_vertical = 0;
 
+static int S_grounded = 0;
+
 struct player
 {
   float M_x = 0;
@@ -94,6 +96,42 @@ session::update (int x, int y, int width, int height)
     S_horizontal = -1;
   if (IsKeyDown (KEY_D))
     S_horizontal = 1;
+
+  if (IsKeyDown (KEY_SPACE))
+    {
+      if (S_grounded)
+        {
+          S_player.M_sy = -350.f;
+          S_grounded = 0;
+        }
+    }
+
+  S_grounded = 0; /* TODO: be carefull with that. */
+
+  /* Checking if player is on the ground.  This is done by checking if any wall
+     and area under player collides. */
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    {
+      Rectangle surf;
+      Rectangle wall;
+
+      surf.x = S_player.M_x - S_player.M_width / 2;
+      surf.y = S_player.M_y + S_player.M_height;
+      surf.width = S_player.M_width;
+      surf.height = 4;
+
+      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
+      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
+      wall.width = S_walls[i].M_width;
+      wall.height = S_walls[i].M_height;
+
+      if (CheckCollisionRecs (surf, wall))
+        {
+          /* TODO: drag */
+          S_grounded = true;
+          break;
+        }
+    }
 
   S_player.M_dx = S_horizontal * S_player.M_speed * GetFrameTime ();
   S_player.M_dy = 0;
