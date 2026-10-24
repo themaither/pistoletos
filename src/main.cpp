@@ -25,84 +25,6 @@ DrawRectangle3D(int x, int y, int width, int height,
   DrawRectangle (x, y + height - 2, width, 2, dark);
 }
 
-class test_container : public ui8::control
-{
-private:
-  ui8::control *M_lhs;
-  ui8::control *M_rhs;
-  int M_whaton = 0;
-
-public:
-  test_container (ui8::control &lhs, ui8::control &rhs);
-
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-};
-
-test_container::test_container (ui8::control &lhs, ui8::control &rhs)
-  : M_lhs{ &lhs }
-  , M_rhs{ &rhs }
-{
-}
-
-void
-test_container::draw (int x, int y, int width, int height)
-{
-  ui8::selected = M_whaton == 0;
-  M_lhs->draw (x, y, 640, 200);
-  ui8::selected = M_whaton == 1;
-  M_rhs->draw (x, y + 200, 640, 200);
-}
-
-void
-test_container::update (int x, int y, int width, int height)
-{
-  if (UsingMouse ())
-    {
-      int mx = GetMouseX ();
-      int my = GetMouseY ();
-
-      if (mx >= 0 + x && mx <= 640 + x)
-        if (my >= 0 + y && my <= 200 + y)
-          {
-            M_whaton = 0;
-          }
-
-      if (mx >= 0 + x && mx <= 640 + y)
-        if (my >= 200 + x && my <= 400 + y)
-          {
-            M_whaton = 1;
-          }
-    }
-
-  if (IsDirectionPressed (BTN_DIRECTION_DOWN))
-    {
-      BtnAbort ();
-      ++M_whaton;
-    }
-
-  if (IsDirectionPressed (BTN_DIRECTION_UP))
-    {
-      BtnAbort ();
-      --M_whaton;
-    }
-
-  M_whaton = clamp (M_whaton, 0, 1);
-
-  ui8::selected = M_whaton == 0;
-  M_lhs->update (x, y, 640, 200);
-  ui8::selected = M_whaton == 1;
-  M_rhs->update (x, y + 200, 640, 200);
-}
-
-void
-test_container::min_request (int *req_width, int *req_height)
-{
-  *req_width = 640;
-  *req_height = 400;
-}
-
 static void
 raylib_log (int level, const char *fmt, va_list ap)
 {
@@ -182,12 +104,6 @@ main (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
 
-  ui8::text tc3{ "A button" };
-  ui8::button_container tc{ tc3, NULL };
-  ui8::text tc2{ "Hi" };
-
-  test_container tcont{ tc, tc2 };
-
   while (!WindowShouldClose ())
     {
       BtnReadEvents ();
@@ -196,16 +112,8 @@ main (int argc, char **argv)
       if (cli () != 0)
         break;
 #endif
-
-      int width;
-      int height;
-      tcont.min_request (&width, &height);
-      tcont.update (0, 0, width, height);
-
       BeginDrawing ();
       ClearBackground (BLUE);
-
-      tcont.draw (0, 0, width, height);
 
       EndDrawing ();
     }
