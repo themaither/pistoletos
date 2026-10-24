@@ -251,6 +251,7 @@ session::update (int x, int y, int width, int height)
       wall.width = S_walls[i].M_width;
       wall.height = S_walls[i].M_height;
 
+      /* TODO: fix collisions */
       player.x += S_player.M_dx;
       if (CheckCollisionRecs (player, wall))
         {
