@@ -35,10 +35,10 @@ static player S_player;
 
 struct wall
 {
-  float M_x;
-  float M_y;
-  float M_width;
-  float M_height;
+  float M_x = 0;
+  float M_y = 0;
+  float M_width = 0;
+  float M_height = 0;
   /* color: object.color */
   /* slippery: true */
   /* hit: () => { ... } */
@@ -47,6 +47,15 @@ struct wall
 };
 
 static std::vector<wall> S_walls;
+
+struct bullet
+{
+  float M_x = 0;
+  float M_y = 0;
+  float M_sx = 0;
+};
+
+static std::vector<bullet> S_bullets;
 
 session::session ()
 {
@@ -80,6 +89,13 @@ session::draw (int x, int y, int width, int height)
                      S_walls[i].M_y - S_walls[i].M_height / 2.f,
                      S_walls[i].M_width, S_walls[i].M_height, BLACK);
     }
+
+  for (size_t i = 0; i < S_bullets.size (); ++i)
+    {
+      DrawRectangle (S_bullets[i].M_x - 2.5f,
+                     S_bullets[i].M_y - 2.5f,
+                     5.f, 5.f, YELLOW);
+    }
 }
 
 void
@@ -97,13 +113,31 @@ session::update (int x, int y, int width, int height)
   if (IsKeyDown (KEY_D))
     S_horizontal = 1;
 
-  if (IsKeyDown (KEY_SPACE))
+  if (IsKeyPressed (KEY_SPACE))
     {
       if (S_grounded)
         {
           S_player.M_sy = -350.f;
           S_grounded = 0;
         }
+    }
+
+  S_player.M_dx = S_horizontal * S_player.M_speed * GetFrameTime ();
+  S_player.M_dy = 0;
+
+  if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
+        || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER))
+    {
+      if (S_horizontal != 0)
+      {
+        bullet b;
+
+        b.M_x = S_player.M_x;
+        b.M_y = S_player.M_y;
+        b.M_sx = S_horizontal;
+
+        S_bullets.push_back (b);
+      }
     }
 
   S_grounded = 0; /* TODO: be carefull with that. */
@@ -133,8 +167,10 @@ session::update (int x, int y, int width, int height)
         }
     }
 
-  S_player.M_dx = S_horizontal * S_player.M_speed * GetFrameTime ();
-  S_player.M_dy = 0;
+  for (size_t i = 0; i < S_bullets.size (); ++i)
+    {
+      S_bullets[i].M_x += S_bullets[i].M_sx * 500 * GetFrameTime ();
+    }
 
   /* Gravity. */
   S_player.M_sy += 600.f * GetFrameTime ();
