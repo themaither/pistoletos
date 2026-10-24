@@ -43,7 +43,7 @@ struct wall
   float M_width = 0;
   float M_height = 0;
   Color M_color = BLACK;
-  /* slippery: true */
+  int M_slippery = 0;
   /* hit: () => { ... } */
   /* id: object.data (int?) */
   /* action: () => { ... } */
@@ -171,8 +171,8 @@ session::update (int x, int y, int width, int height)
 
       if (CheckCollisionRecs (surf, wall))
         {
-          /* TODO: slippery */
-          S_drag = 1;
+          if (!S_walls[i].M_slippery)
+            S_drag = 1;
           S_grounded = true;
           break;
         }
