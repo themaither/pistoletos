@@ -5,7 +5,8 @@ pistoletos_SOURCES = main.cpp \
                      btn.c btn.h \
                      imath.c imath.h \
                      session.cpp session.hpp \
-                     title.cpp title.hpp
+                     title.cpp title.hpp \
+                     level_select.cpp level_select.hpp
 
 pistoletos_CPPFLAGS = -g -I${srcdir} \
                 ${RAYLIB_CFLAGS} \

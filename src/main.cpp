@@ -12,6 +12,7 @@
 #include <string.h>
 #include <session.hpp>
 #include <title.hpp>
+#include <level_select.hpp>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -81,7 +82,7 @@ cli ()
 }
 #endif /* PROFILE_POSIX */
 
-static int whaton = 1;
+static int whaton = 0;
 
 int
 main (int argc, char **argv)
@@ -108,6 +109,7 @@ main (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
 
   title t{ [](){ whaton = 1; } };
+  level_select ls{ [](int){ whaton = 2; } };
   session s{};
 
   while (!WindowShouldClose ())
@@ -125,6 +127,9 @@ main (int argc, char **argv)
             t.update (0, 0, 640, 400);
             break;
           case 1:
+            ls.update (0, 0, 640, 400);
+            break;
+          case 2:
             s.update (0, 0, 640, 400);
             break;
         }
@@ -138,6 +143,9 @@ main (int argc, char **argv)
             t.draw (0, 0, 640, 400);
             break;
           case 1:
+            ls.draw (0, 0, 640, 400);
+            break;
+          case 2:
             s.draw (0, 0, 640, 400);
             break;
         }
