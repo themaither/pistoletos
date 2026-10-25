@@ -35,6 +35,27 @@ screens.Editor = (args) => {
     self.moveSelMouseDrag = false;
     self.moveScrMouseDrag = false;
 
+/* MARK2 */
+    function export_dlf()
+    {
+        let result = "";
+        console.log(self.objects);
+        for (const object of self.objects)
+        {
+            result += `x ${object.x}\n`;
+            result += `y ${object.y}\n`;
+            result += `width ${object.width}\n`;
+            result += `height ${object.height}\n`;
+            if (object.tag !== "")
+                result += `tag ${object.tag}\n`;
+            if (object.data !== "")
+                result += `data ${object.data}\n`;
+            result += "mkrectangle\n";
+            console.log(object);
+        }
+        return result;
+    }
+
     function showProperties(obj)
     {
         self.properties.innerHTML = ``;
@@ -265,6 +286,7 @@ screens.Editor = (args) => {
                             border-bottom-style: groove;
                             border-color: #3f95e1;">
                     <button style="background-color: green;" id="export">Export</button>
+                    <button style="background-color: green;" id="export-dlf">Export DLF</button>
                     <button style="background-color: red;" id="import">Import</button>
                     | - |
                     <button style="background-color: green;" class="level-load-ls" data-cell="1">Load LS 1</button>
@@ -368,7 +390,7 @@ screens.Editor = (args) => {
                     <div style="background-color: green; padding: 0.5rem;">
                         <textarea id="export-diag-text" style="width: 100%" readonly></textarea>
                         <p>
-                            Copy this JSON document to whatever JavaScript game you have.
+                            Copy this JSON document to whatever game you have.
                         </p>
                         <button id="export-diag-close">Close</button>
                     </div>
@@ -541,6 +563,11 @@ screens.Editor = (args) => {
         ctx.element.querySelector('#export').addEventListener('click', () => {
             ctx.element.querySelector('#export-diag').style.display = 'flex';
             ctx.element.querySelector('#export-diag-text').value = JSON.stringify(self.objects);
+        });
+/* MARK1 */
+        ctx.element.querySelector('#export-dlf').addEventListener('click', () => {
+            ctx.element.querySelector('#export-diag').style.display = 'flex';
+            ctx.element.querySelector('#export-diag-text').value = export_dlf();
         });
 
         ctx.element.querySelector('#export-diag-close').addEventListener('click', () => {
