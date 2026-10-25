@@ -1,0 +1,102 @@
+level x 320
+level y 380
+level width 640
+level height 40
+level tag wall
+level mkrectangle
+level x 100
+level y 55
+level width 100
+level height 30
+level tag wall
+level mkrectangle
+level x 100
+level y 130
+level width 20
+level height 120
+level tag wall
+level mkrectangle
+level x 180
+level y 115
+level width 20
+level height 150
+level tag wall
+level mkrectangle
+level x 240
+level y 175
+level width 100
+level height 30
+level tag wall
+level mkrectangle
+level x 240
+level y 110
+level width 100
+level height 20
+level tag wall
+level mkrectangle
+level x 240
+level y 50
+level width 100
+level height 20
+level tag wall
+level mkrectangle
+level x 365
+level y 50
+level width 110
+level height 20
+level tag wall
+level mkrectangle
+level x 320
+level y 85
+level width 20
+level height 50
+level tag wall
+level mkrectangle
+level x 375
+level y 110
+level width 90
+level height 20
+level tag wall
+level mkrectangle
+level x 410
+level y 150
+level width 20
+level height 60
+level tag wall
+level mkrectangle
+level x 360
+level y 180
+level width 80
+level height 20
+level tag wall
+level mkrectangle
+level x 495
+level y 50
+level width 110
+level height 20
+level tag wall
+level mkrectangle
+level x 490
+level y 125
+level width 20
+level height 130
+level tag wall
+level mkrectangle
+level x 70
+level y 280
+level width 20
+level height 20
+level tag player
+level mkrectangle
+level x 360
+level y 350
+level width 120
+level height 20
+level tag wall
+level mkrectangle
+level x 360
+level y 320
+level width 80
+level height 40
+level tag trigger_next
+level mkrectangle

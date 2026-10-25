@@ -1,3 +1,5 @@
+EXTRA_DIST = levels
+
 bin_PROGRAMS = pistoletos
 
 pistoletos_SOURCES = main.cpp \
@@ -5,10 +7,19 @@ pistoletos_SOURCES = main.cpp \
                      title.cpp title.hpp \
                      level_select.cpp level_select.hpp
 
+nodist_pistoletos_SOURCES = test.lvl.h
+
+BUILT_SOURCES = test.lvl.h
+CLEANFILES = test.lvl.h
+
+test.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/test.lvl.dlf
+	${srcdir}/levels/convert.pl <${srcdir}/levels/test.lvl.dlf >test.lvl.h
+
 pistoletos_CPPFLAGS = -g -I${srcdir} \
                 ${RAYLIB_CFLAGS} \
                 -I${srcdir}/../tm \
                 -I${srcdir}/../tmui \
+                -I../levels \
                 $(READLINE_CFLAGS) \
                 -I${srcdir}/../lib -I../lib
 
@@ -21,7 +32,10 @@ pistoletos_LDADD = -lm $(HARD_LOCALE_LIB) $(LIBC32CONV) \
                $(READLINE_LIBS) \
                ${RAYLIB_LIBS}
 
-pistoletos_DEPENDENCIES = ${RAYLIB_DEPENDENCIES} ../tm/libtm.a ../tmui/libtmui.a
+pistoletos_DEPENDENCIES = ${RAYLIB_DEPENDENCIES} \
+                          ../tm/libtm.a \
+                          ../tmui/libtmui.a
+
 
 ../raylib/raylib/libraylib.a :
 	emcmake cmake ${srcdir}/../raylib -B ../raylib
