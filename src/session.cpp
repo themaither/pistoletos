@@ -73,6 +73,7 @@ cli ()
   static float y;
   static float width;
   static float height;
+  static int type;
 
   field = dlgets ();
   if (!field)
@@ -120,14 +121,47 @@ cli ()
         }
       return;
     }
+  else if (strcmp (field, "tag") == 0)
+    {
+      field = dlgets ();
+      if (!field)
+        {
+          dlf_errorf ("Expected more fields");
+          return;
+        }
+      else if (strcmp (field, "wall") == 0)
+        {
+          type = 0;
+        }
+      else if (strcmp (field, "player") == 0)
+        {
+          type = 1;
+        }
+      else
+        {
+          dlf_errorf ("Tag '%s' unsupported", field);
+          return;
+        }
+      return;
+    }
   else if (strcmp (field, "mkrectangle") == 0)
     {
-      S_walls.push_back({
-        M_x: x,
-        M_y: y,
-        M_width: width,
-        M_height: height,
-      });
+      if (type == 0)
+        {
+          S_walls.push_back({
+            M_x: x,
+            M_y: y,
+            M_width: width,
+            M_height: height,
+          });
+        }
+      else if (type == 1)
+        {
+          S_player.M_x = x;
+          S_player.M_y = y;
+        }
+
+      type = 0;
       return;
     }
   else
@@ -142,27 +176,6 @@ session::session ()
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
-
-  S_walls.push_back({
-    M_x: 100,
-    M_y: 200,
-    M_width: 200,
-    M_height: 50,
-  });
-
-  S_walls.push_back({
-    M_x: 400,
-    M_y: 0,
-    M_width: 200,
-    M_height: 50,
-  });
-
-  S_walls.push_back({
-    M_x: 0,
-    M_y: 100,
-    M_width: 50,
-    M_height: 50,
-  });
 }
 
 void
