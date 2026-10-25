@@ -70,14 +70,14 @@ cli ()
 
       if (strcmp (field, "apropos") == 0 || strcmp (field, "help") == 0)
         {
+          puts ("yield");
+          puts ("   Wait for the next game frame");
           clibus_apropos ();
           continue;
         }
 
       if (strcmp (field, "yield") == 0)
-        {
-          return 0;
-        }
+        return 0;
 
       dlf_errorf ("Unregonized command: '%s'. Run 'help' to list possible commands",
                   field);

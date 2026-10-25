@@ -98,8 +98,18 @@ cli ()
   field = dlgets ();
   if (!field)
     {
-      dlf_errorf ("Expected more fields");
+      dlf_errorf ("Expected more fields. Type 'level help' for more info.");
       return;
+    }
+  else if (strcmp (field, "help") == 0)
+    {
+      puts ("--- LEVEL VIRTUAL MACHINE HELP ---");
+      puts ("level x <NUMBER> --- Set x to <NUMBER>");
+      puts ("level y <NUMBER> --- Set y to <NUMBER>");
+      puts ("level width <NUMBER> --- Set width to <NUMBER>");
+      puts ("level height <NUMBER> --- Set height to <NUMBER>");
+      puts ("level tag <STRING> --- Set a tag to <STRING>");
+      puts ("level mkrectangle --- Create game object using previously set values");
     }
   else if (strcmp (field, "x") == 0)
     {
@@ -200,7 +210,8 @@ cli ()
     }
   else
     {
-      dlf_errorf ("Unrecognized level directive '%s'", field);
+      dlf_errorf ("Unrecognized level directive '%s'. Type 'level help' for more info.",
+                  field);
       return;
     }
 }
