@@ -22,5 +22,6 @@ void level_y (float);
 void level_width  (float);
 void level_height (float);
 int level_tag (const char *);
+void level_mkrectangle ();
 
 #endif /* SESSION_HPP_INCLUDED */

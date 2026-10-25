@@ -137,6 +137,37 @@ level_tag (const char *field)
   return 1;
 }
 
+void
+level_mkrectangle ()
+{
+  switch (type)
+    {
+      case TYPE_WALL:
+        S_walls.push_back({
+          M_x: x,
+          M_y: y,
+          M_width: width,
+          M_height: height,
+        });
+        break;
+      case TYPE_PLAYER:
+        S_player.M_x = x;
+        S_player.M_y = y;
+        break;
+      case TYPE_TRIGGER_NEXT:
+        S_triggers.push_back({
+          M_x: x,
+          M_y: y,
+          M_width: width,
+          M_height: height,
+          M_type: TYPE_TRIGGER_NEXT
+        });
+        break;
+    }
+
+  type = 0;
+}
+
 static void
 cli ()
 {
@@ -222,32 +253,7 @@ cli ()
     }
   else if (strcmp (field, "mkrectangle") == 0)
     {
-      switch (type)
-        {
-          case TYPE_WALL:
-            S_walls.push_back({
-              M_x: x,
-              M_y: y,
-              M_width: width,
-              M_height: height,
-            });
-            break;
-          case TYPE_PLAYER:
-            S_player.M_x = x;
-            S_player.M_y = y;
-            break;
-          case TYPE_TRIGGER_NEXT:
-            S_triggers.push_back({
-              M_x: x,
-              M_y: y,
-              M_width: width,
-              M_height: height,
-              M_type: TYPE_TRIGGER_NEXT
-            });
-            break;
-        }
-
-      type = 0;
+      level_mkrectangle ();
       return;
     }
   else
