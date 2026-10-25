@@ -91,8 +91,6 @@ static struct string_buffer manual_sink_sb;
 /* Set to 1 by readline callback to indicate end of file. */
 static int line_eof = 0;
 
-static int line_number = 0;
-
 /* Amount of fields read */
 static int ifc = 0;
 
@@ -488,7 +486,7 @@ dlnext_sync_readline (void)
 
   if (line)
     {
-      ++line_number;
+      ++source[source_curidx].line_number;
 
       add_history (line);
 
@@ -563,7 +561,7 @@ dlnext_async_readline (void)
       ifc = 0;
 
       if (line)
-        ++line_number;
+        ++source[source_curidx].line_number;
       else
         return DLNEXT_EOF;
 
@@ -601,7 +599,7 @@ dlnext_feed (void)
       ifc = 0;
 
       if (line)
-        ++line_number;
+        ++source[source_curidx].line_number;
       else
         return DLNEXT_EOF;
 
@@ -702,7 +700,7 @@ dlrest (void)
 int
 dlf_ln (void)
 {
-  return line_number;
+  return source[source_curidx].line_number;
 }
 
 int
@@ -737,7 +735,6 @@ dlf_setsource_manual (void)
   source[source_curidx].line_number = 0;
   source[source_curidx].interactive = 0;
   source[source_curidx].async = 0;
-  source[source_curidx].line_number = 0;
   source[source_curidx].eof = 0;
   source[source_curidx].autowrap = 0;
 
