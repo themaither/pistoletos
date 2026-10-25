@@ -76,5 +76,6 @@ AC_CONFIG_FILES([Makefile])
 AC_CONFIG_FILES([src/Makefile])
 AC_CONFIG_FILES([lib/Makefile])
 AC_CONFIG_FILES([tm/Makefile])
+AC_CONFIG_FILES([tmui/Makefile])
 AC_CONFIG_HEADERS([config.h])
 AC_OUTPUT

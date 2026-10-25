@@ -1,4 +1,4 @@
-SUBDIRS = lib tm src
+SUBDIRS = lib tm tmui src
 ACLOCAL_AMFLAGS = -I m4
 EXTRA_DIST = m4/gnulib-cache.m4 tm pistoletos_original.tar.gz
 

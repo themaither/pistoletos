@@ -1,0 +1,5 @@
+noinst_LIBRARIES = libtmui.a
+libtmui_a_SOURCES = btn.c btn.h \
+                    ui8_II.cpp ui8_II.hpp
+libtmui_a_DEPENDENCIES = ../lib/libgnu.a ../tm/libtm.a
+libtmui_a_CFLAGS = -I$(srcdir)/../lib -I../lib
