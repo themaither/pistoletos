@@ -74,6 +74,11 @@ cli ()
           continue;
         }
 
+      if (strcmp (field, "yield") == 0)
+        {
+          return 0;
+        }
+
       dlf_errorf ("Unregonized command: '%s'. Run 'help' to list possible commands",
                   field);
     }
@@ -94,10 +99,17 @@ main (int argc, char **argv)
 
   autodep_optbus_init ();
 
+  optbus_push("interactive", "Show user friendly input prompt in console", [](){
+    dlf_interactive ();
+  });
+
+  optbus_push("noninteractive", "Disable interactive mode", [](){
+    dlf_noninteractive ();
+  });
+
 #ifdef PROFILE_POSIX
   autodep_dlf_init ();
 
-  // dlf_interactive ();
   dlf_async ();
 #endif
 
@@ -114,12 +126,11 @@ main (int argc, char **argv)
 
   while (!WindowShouldClose ())
     {
-      BtnReadEvents ();
-
 #ifdef PROFILE_POSIX
       if (cli () != 0)
         break;
 #endif
+      BtnReadEvents ();
 
       switch (whaton)
         {
