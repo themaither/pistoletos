@@ -359,6 +359,10 @@ session::update (int x, int y, int width, int height)
                                         S_player.M_dy);
     }
 
+  /* Very cheesy, but seems to work._. */
+  if (S_player.M_dy == 0)
+    S_player.M_sy = 0;
+
   S_player.M_x += S_player.M_dx;
   S_player.M_dx = 0;
 
