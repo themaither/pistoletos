@@ -131,6 +131,11 @@ main (int argc, char **argv)
             break;
           case 2:
             s.update (0, 0, 640, 400);
+            if (s.done ())
+              {
+                whaton = 1;
+                s.reset ();
+              }
             break;
         }
 

@@ -205,6 +205,15 @@ cli ()
     }
 }
 
+void
+session::reset ()
+{
+  S_done = 0;
+  S_walls.clear ();
+  S_bullets.clear ();
+  S_triggers.clear ();
+}
+
 session::session ()
 {
   clibus_doc ("   Operate on current level");

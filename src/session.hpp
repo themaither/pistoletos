@@ -13,6 +13,7 @@ public:
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+  void reset ();
   int done ();
 };
 
