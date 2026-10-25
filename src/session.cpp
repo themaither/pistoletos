@@ -19,6 +19,8 @@ static float S_vertical = 0;
 static int S_grounded = 0;
 static int S_drag = 0;
 
+static int S_done = 0;
+
 struct player
 {
   float M_x = 100;
@@ -67,8 +69,20 @@ static std::vector<bullet> S_bullets;
 enum
 {
   TYPE_WALL,
-  TYPE_PLAYER
+  TYPE_PLAYER,
+  TYPE_TRIGGER_NEXT
 };
+
+struct trigger
+{
+  float M_x = 0;
+  float M_y = 0;
+  float M_width = 0;
+  float M_height = 0;
+  int M_type;
+};
+
+static std::vector<trigger> S_triggers;
 
 static void
 cli ()
@@ -143,6 +157,10 @@ cli ()
         {
           type = TYPE_PLAYER;
         }
+      else if (strcmp (field, "trigger_next") == 0)
+        {
+          type = TYPE_TRIGGER_NEXT;
+        }
       else
         {
           dlf_errorf ("Tag '%s' unsupported", field);
@@ -166,6 +184,15 @@ cli ()
             S_player.M_x = x;
             S_player.M_y = y;
             break;
+          case TYPE_TRIGGER_NEXT:
+            S_triggers.push_back({
+              M_x: x,
+              M_y: y,
+              M_width: width,
+              M_height: height,
+              M_type: TYPE_TRIGGER_NEXT
+            });
+            break;
         }
 
       type = 0;
@@ -183,6 +210,12 @@ session::session ()
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
+}
+
+int
+session::done ()
+{
+  return S_done;
 }
 
 void
@@ -282,6 +315,32 @@ session::update (int x, int y, int width, int height)
   if (S_grounded && S_drag)
     {
       S_player.M_sx /= powf (500000, GetFrameTime ());
+    }
+
+  for (size_t i = 0; i < S_triggers.size (); ++i)
+    {
+      Rectangle trigger;
+      Rectangle player;
+
+      trigger.x = S_triggers[i].M_x - S_triggers[i].M_width / 2;
+      trigger.y = S_triggers[i].M_y - S_triggers[i].M_height / 2;
+      trigger.width = S_triggers[i].M_width;
+      trigger.height = S_triggers[i].M_height;
+
+      player.x = S_player.M_x - 10;
+      player.y = S_player.M_y - 10;
+      player.width = 20;
+      player.height = 20;
+
+      if (CheckCollisionRecs (trigger, player))
+        {
+          switch (S_triggers[i].M_type)
+            {
+            case TYPE_TRIGGER_NEXT:
+              S_done = 1;
+              break;
+            }
+        }
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
