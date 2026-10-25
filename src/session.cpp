@@ -5,6 +5,7 @@
 #include <ui8_II.hpp>
 #include <raylib.h>
 #include <math.h>
+#include <imath.h>
 #include <progmsg.h>
 #include <vector>
 #include <algorithm>
@@ -185,89 +186,6 @@ session::draw (int x, int y, int width, int height)
                      S_bullets[i].M_y - 2.5f,
                      5.f, 5.f, YELLOW);
     }
-}
-
-/* x --- Position of dynamic point;
-   dx --- Difference between current position and position in next frame of
-      dynamic point;
-   xbar --- Position of static point.
-
-   Returns modified 'dx', which ensures that 'x' does not move
-   through 'xbar'. */
-static float
-collision (float x, float dx, float xbar, int side)
-{
-  if (x == xbar && dx > 0 && side > 0)
-    return dx;
-
-  if (x == xbar && dx < 0 && side < 0)
-    return dx;
-
-  if (x <= xbar && xbar < (x + dx))
-    {
-      return xbar - x;
-    }
-
-  if (x >= xbar && xbar > (x + dx))
-    {
-      return xbar - x;
-    }
-
-  return dx;
-}
-
-/* Collision of point (x, y) with line (xbar, y_lo), (xbar, y_hi) */
-static float
-collision_surface (float x, float dx, float xbar, int side,
-                   float y, float y_hi, float y_lo)
-{
-  if (y > y_hi)
-    return dx;
-
-  if (y < y_lo)
-    return dx;
-
-  return collision (x, dx, xbar, side);
-}
-
-static float
-collision_2rects (float dyn_x, float dyn_y, float dyn_width, float dyn_height,
-                  float sta_x, float sta_y, float sta_width, float sta_height,
-                  float dx)
-{
-  dx = collision_surface (dyn_x + dyn_width / 2,
-                          dx,
-                          sta_x - sta_width / 2,
-                          -1,
-                          dyn_y + dyn_height / 2,
-                          sta_y + sta_height / 2,
-                          sta_y - sta_height / 2);
-
-  dx = collision_surface (dyn_x + dyn_width / 2,
-                          dx,
-                          sta_x - sta_width / 2,
-                          -1,
-                          dyn_y - dyn_height / 2,
-                          sta_y + sta_height / 2,
-                          sta_y - sta_height / 2);
-
-  dx = collision_surface (dyn_x - dyn_width / 2,
-                          dx,
-                          sta_x + sta_width / 2,
-                          1,
-                          dyn_y + dyn_height / 2,
-                          sta_y + sta_height / 2,
-                          sta_y - sta_height / 2);
-
-  dx = collision_surface (dyn_x - dyn_width / 2,
-                          dx,
-                          sta_x + sta_width / 2,
-                          1,
-                          dyn_y - dyn_height / 2,
-                          sta_y + sta_height / 2,
-                          sta_y - sta_height / 2);
-
-  return dx;
 }
 
 void
