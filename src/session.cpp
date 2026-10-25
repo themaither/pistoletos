@@ -64,6 +64,12 @@ struct bullet
 
 static std::vector<bullet> S_bullets;
 
+enum
+{
+  TYPE_WALL,
+  TYPE_PLAYER
+};
+
 static void
 cli ()
 {
@@ -131,11 +137,11 @@ cli ()
         }
       else if (strcmp (field, "wall") == 0)
         {
-          type = 0;
+          type = TYPE_WALL;
         }
       else if (strcmp (field, "player") == 0)
         {
-          type = 1;
+          type = TYPE_PLAYER;
         }
       else
         {
@@ -146,19 +152,20 @@ cli ()
     }
   else if (strcmp (field, "mkrectangle") == 0)
     {
-      if (type == 0)
+      switch (type)
         {
-          S_walls.push_back({
-            M_x: x,
-            M_y: y,
-            M_width: width,
-            M_height: height,
-          });
-        }
-      else if (type == 1)
-        {
-          S_player.M_x = x;
-          S_player.M_y = y;
+          case TYPE_WALL:
+            S_walls.push_back({
+              M_x: x,
+              M_y: y,
+              M_width: width,
+              M_height: height,
+            });
+            break;
+          case TYPE_PLAYER:
+            S_player.M_x = x;
+            S_player.M_y = y;
+            break;
         }
 
       type = 0;
