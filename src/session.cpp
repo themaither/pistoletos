@@ -8,6 +8,9 @@
 #include <progmsg.h>
 #include <vector>
 #include <algorithm>
+#include <clibus.h>
+#include <dlf.h>
+#include <string.h>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -60,8 +63,85 @@ struct bullet
 
 static std::vector<bullet> S_bullets;
 
+static void
+cli ()
+{
+  const char *field;
+
+  static float x;
+  static float y;
+  static float width;
+  static float height;
+
+  field = dlgets ();
+  if (!field)
+    {
+      dlf_errorf ("Expected more fields");
+      return;
+    }
+  else if (strcmp (field, "x") == 0)
+    {
+      field = dlgets ();
+      if (sscanf (field, "%f", &x) != 1)
+        {
+          dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
+          return;
+        }
+      return;
+    }
+  else if (strcmp (field, "y") == 0)
+    {
+      field = dlgets ();
+      if (sscanf (field, "%f", &y) != 1)
+        {
+          dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
+          return;
+        }
+      return;
+    }
+  else if (strcmp (field, "width") == 0)
+    {
+      field = dlgets ();
+      if (sscanf (field, "%f", &width) != 1)
+        {
+          dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
+          return;
+        }
+      return;
+    }
+  else if (strcmp (field, "height") == 0)
+    {
+      field = dlgets ();
+      if (sscanf (field, "%f", &height) != 1)
+        {
+          dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
+          return;
+        }
+      return;
+    }
+  else if (strcmp (field, "mkrectangle") == 0)
+    {
+      S_walls.push_back({
+        M_x: x,
+        M_y: y,
+        M_width: width,
+        M_height: height,
+      });
+      return;
+    }
+  else
+    {
+      dlf_errorf ("Unrecognized level directive '%s'", field);
+      return;
+    }
+}
+
 session::session ()
 {
+  clibus_doc ("   Operate on current level");
+  clibus_usage ("level [COMMAND]...");
+  clibus_push ("level", cli);
+
   S_walls.push_back({
     M_x: 100,
     M_y: 200,
