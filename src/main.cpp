@@ -81,7 +81,7 @@ cli ()
 }
 #endif /* PROFILE_POSIX */
 
-static int whaton = 0;
+static int whaton = 1;
 
 int
 main (int argc, char **argv)
