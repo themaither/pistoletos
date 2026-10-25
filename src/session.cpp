@@ -84,16 +84,64 @@ struct trigger
 
 static std::vector<trigger> S_triggers;
 
+static float x;
+static float y;
+static float width;
+static float height;
+static int type;
+
+void
+level_x (float number)
+{
+  x = number;
+}
+
+void
+level_y (float number)
+{
+  y = number;
+}
+
+void
+level_width (float number)
+{
+  width = number;
+}
+
+void
+level_height (float number)
+{
+  height = number;
+}
+
+int
+level_tag (const char *field)
+{
+  if (strcmp (field, "wall") == 0)
+    {
+      type = TYPE_WALL;
+    }
+  else if (strcmp (field, "player") == 0)
+    {
+      type = TYPE_PLAYER;
+    }
+  else if (strcmp (field, "trigger_next") == 0)
+    {
+      type = TYPE_TRIGGER_NEXT;
+    }
+  else
+    {
+      return 0;
+    }
+
+  return 1;
+}
+
 static void
 cli ()
 {
   const char *field;
-
-  static float x;
-  static float y;
-  static float width;
-  static float height;
-  static int type;
+  float number;
 
   field = dlgets ();
   if (!field)
@@ -114,41 +162,45 @@ cli ()
   else if (strcmp (field, "x") == 0)
     {
       field = dlgets ();
-      if (sscanf (field, "%f", &x) != 1)
+      if (sscanf (field, "%f", &number) != 1)
         {
           dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
           return;
         }
+      level_x (number);
       return;
     }
   else if (strcmp (field, "y") == 0)
     {
       field = dlgets ();
-      if (sscanf (field, "%f", &y) != 1)
+      if (sscanf (field, "%f", &number) != 1)
         {
           dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
           return;
         }
+      level_y (number);
       return;
     }
   else if (strcmp (field, "width") == 0)
     {
       field = dlgets ();
-      if (sscanf (field, "%f", &width) != 1)
+      if (sscanf (field, "%f", &number) != 1)
         {
           dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
           return;
         }
+      level_width (number);
       return;
     }
   else if (strcmp (field, "height") == 0)
     {
       field = dlgets ();
-      if (sscanf (field, "%f", &height) != 1)
+      if (sscanf (field, "%f", &number) != 1)
         {
           dlf_errorf ("Expected 'strtof' style floating point number, got '%s'", field);
           return;
         }
+      level_height (number);
       return;
     }
   else if (strcmp (field, "tag") == 0)
@@ -159,23 +211,13 @@ cli ()
           dlf_errorf ("Expected more fields");
           return;
         }
-      else if (strcmp (field, "wall") == 0)
-        {
-          type = TYPE_WALL;
-        }
-      else if (strcmp (field, "player") == 0)
-        {
-          type = TYPE_PLAYER;
-        }
-      else if (strcmp (field, "trigger_next") == 0)
-        {
-          type = TYPE_TRIGGER_NEXT;
-        }
-      else
+
+      if (!level_tag (field))
         {
           dlf_errorf ("Tag '%s' unsupported", field);
           return;
         }
+
       return;
     }
   else if (strcmp (field, "mkrectangle") == 0)

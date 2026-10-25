@@ -17,4 +17,10 @@ public:
   int done ();
 };
 
+void level_x (float);
+void level_y (float);
+void level_width  (float);
+void level_height (float);
+int level_tag (const char *);
+
 #endif /* SESSION_HPP_INCLUDED */
