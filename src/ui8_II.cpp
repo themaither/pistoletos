@@ -44,39 +44,26 @@ ui8::control::min_request (int *req_width, int *req_height)
 
 ui8::button::button (const char *text, void (*action)(void))
   : M_text{ text }
-  , M_action{ action }
-  , M_text_length{ MeasureText (text, 20) }
+  , M_button_container{ M_text, action }
 {
 }
 
 void
 ui8::button::draw (int x, int y, int width, int height)
 {
-  if (ui8::selected && IsBtnDown ())
-    DrawRectangle3D (x, y, width, height, DARKGREEN, BLACK, WHITE);
-  else if (ui8::selected)
-    DrawRectangle3D (x, y, width, height, DARKGREEN, WHITE, BLACK);
-  else
-    DrawRectangle3D (x, y, width, height, GRAY, WHITE, BLACK);
-
-  DrawText (M_text, x + 4, y + 4, 20, WHITE);
+  return M_button_container.draw (x, y, width, height);
 }
 
 void
 ui8::button::update (int x, int y, int width, int height)
 {
-  if (ui8::selected && IsBtnPressed ())
-    {
-      if (M_action)
-        M_action ();
-    }
+  return M_button_container.update (x, y, width, height);
 }
 
 void
 ui8::button::min_request (int *req_width, int *req_height)
 {
-  *req_width = M_text_length + 8;
-  *req_height = 20 + 8;
+  return M_button_container.min_request (req_width, req_height);
 }
 
 ui8::text::text (const char *text)

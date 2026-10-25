@@ -17,21 +17,6 @@ public:
   virtual void min_request (int *req_width, int *req_height);
 };
 
-class button : public ui8::control
-{
-private:
-  const char *M_text;
-  void (*M_action)(void);
-  int M_text_length;
-
-public:
-  button (const char *text, void (*action)(void));
-
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-};
-
 class text : public ui8::control
 {
 private:
@@ -54,6 +39,20 @@ private:
 
 public:
   button_container (ui8::control &, void (*action)(void));
+
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+class button : public ui8::control
+{
+private:
+  ui8::text M_text;
+  ui8::button_container M_button_container;
+
+public:
+  button (const char *text, void (*action)(void));
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
