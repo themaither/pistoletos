@@ -1,0 +1,6 @@
+if (typeof spritesheets === 'undefined')
+    spritesheets = { __proto__: null };
+
+spritesheets.player = {"playerDeadLh":{"x":0,"y":0,"width":20,"height":20},"playerDeadRh":{"x":0,"y":20,"width":20,"height":20},"playerIdleLh":{"x":0,"y":40,"width":20,"height":20},"playerIdleRh":{"x":0,"y":60,"width":20,"height":20},"playerJumpLh":{"x":0,"y":80,"width":20,"height":20},"playerJumpRh":{"x":0,"y":100,"width":20,"height":20},"playerMoveLh":{"x":0,"y":120,"width":20,"height":20},"playerMoveRh":{"x":0,"y":140,"width":20,"height":20}};
+
+spritesheets.gold = {"goldblock1":{"x":0,"y":0,"width":324,"height":162},"goldblock1outline":{"x":0,"y":162,"width":324,"height":162},"goldblock2":{"x":0,"y":324,"width":102,"height":102},"goldblock2outline":{"x":0,"y":426,"width":102,"height":102},"goldblock4":{"x":0,"y":528,"width":122,"height":82},"goldblock4outline":{"x":0,"y":610,"width":122,"height":82},"goldpillar1":{"x":0,"y":692,"width":52,"height":222},"goldpillar1outline":{"x":0,"y":914,"width":52,"height":222},"goldpillar2":{"x":0,"y":1136,"width":32,"height":402},"goldpillar2outline":{"x":0,"y":1538,"width":32,"height":402},"goldpillar3":{"x":0,"y":1940,"width":32,"height":402},"goldpillar3outline":{"x":0,"y":2342,"width":32,"height":402}};

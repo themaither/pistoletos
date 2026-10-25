@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <title>Pistoletos</title>
+    <style>
+        * {
+            min-width: 0;
+            min-height: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body > * {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        body > * .fill {
+            width: 100%;
+            height: 100%;
+        }
+
+        .fill-screen {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+        }
+
+        canvas {
+            image-rendering: pixelated;
+            object-fit: contain;
+        }
+    </style>
+  </head>
+  <body>
+    <script type="application/xml" id="db">
+      <d:database xmlns="http://www.w3.org/1999/xhtml"
+                  xmlns:d="https://themaither.github.me/2026/Database/V1"
+                  xmlns:local="https://themaither.github.me/2026/Database/V1/Local">
+        <d:screens>
+          <local:ChooseLevel>
+            <div>
+              <button data-action="stop" data-action-status="cancel">
+                Back
+              </button>
+              <h1>
+                Mission 1
+              </h1>
+              <button class="choose-level" data-level="l1">Level 1</button>
+              <button class="choose-level" data-level="l2">Level 2</button>
+              <button class="choose-level" data-level="l3">Level 3</button>
+              <button class="choose-level" data-level="l4">Level 4</button>
+              <button class="choose-level" data-level="l5">Level 5</button>
+              <button class="choose-level" data-level="l6">Level 6</button>
+              <button class="choose-level" data-level="l7">Level 7</button>
+              <button class="choose-level" data-level="l8">Level 8</button>
+              <button class="choose-level" data-level="l9">Level 9</button>
+              <button class="choose-level" data-level="l10">Level 10</button>
+              <h1>
+                Bonus levels
+              </h1>
+              <button class="choose-level" data-level="h1">Hard 1</button>
+              <button class="choose-level" data-level="h2">Hard 2</button>
+              <button class="choose-level" data-level="h3">Hard 3</button>
+              <button class="choose-level" data-level="h4">Hard 4</button>
+              <button class="choose-level" data-level="h5">Hard 5</button>
+              <d:attach-script><![CDATA[
+                for (const element of ctx.element.querySelectorAll('.choose-level'))
+                {
+                  element.addEventListener('click', (e) => {
+                    self.done = true;
+                    self.action = 'confirm';
+                    self.level = e.target.dataset.level;
+                  });
+
+                  const time = getHighscore(element.dataset.level);
+                  if (time !== null)
+                  {
+                    element.innerText += `: ${Math.round(getHighscore(element.dataset.level) * 100) / 100}`;
+                  }
+                }
+              ]]></d:attach-script>
+            </div>
+          </local:ChooseLevel>
+
+          <local:SpritesheetGeneratorUI>
+            <div>
+              <h1>Spritesheet Generator</h1>
+
+              <p>
+                Yea i know that having this "tape" image would be worse than just
+                storing in separate pngs, but i don't care +i can optimize it
+                in the future.
+              </p>
+
+              <button data-action="stop" data-action-status="cancel">Back</button>
+
+              <p>
+                Choose images
+                <input type="file" id="fileInput" multiple=""></input>
+              </p>
+
+              <button id="generate">__ GENERATE __</button>
+              <br />
+              <p>
+                Right click on canvas and press Save Image or something.
+                Then copy JSON code to your game and process it for your needs.
+              </p>
+              <output />
+
+              <d:attach-script><![CDATA[
+                self.fileInput = ctx.element.querySelector('#fileInput');
+                self.output = ctx.element.querySelector('output');
+
+                ctx.element.querySelector('#generate').addEventListener('click', () => {
+                  ctx.generateAction();
+                });
+              ]]></d:attach-script>
+            </div>
+          </local:SpritesheetGeneratorUI>
+
+          <local:Dialog>
+            <div class="fill" style="display: flex; align-items: center; justify-content: center; background-color: blue;">
+              <div style="background-color: green; border-style: groove; color: white;">
+                <d:from-content />
+              </div>
+            </div>
+          </local:Dialog>
+
+          <local:LevelComplete>
+            <local:Dialog>
+              <h1>Level Completed!</h1>
+              <p>
+                Time: <output id="time" /> <span id="highscore">New best!</span>
+              </p>
+              <p id="best-time-p">
+                Best Time: <output id="best-time" />
+              </p>
+              <div style="width: 100%; display: flex;">
+                <button data-action="stop" data-action-status="next"
+                        style="flex: 1; border-style: outset;">Next</button>
+                <button data-action="stop" data-action-status="restart"
+                        style="flex: 1; border-style: outset;">Restart</button>
+                <button data-action="stop" data-action-status="cancel"
+                        style="flex: 1; border-style: outset;">Quit</button>
+              </div>
+              <d:attach-script><![CDATA[
+                ctx.element.querySelector('output#time').innerText = self.time;
+                if (!self.highscore)
+                {
+                  ctx.element.querySelector('#highscore').style.display = 'none';
+                  if (self.previousHighscore === null)
+                  {
+                    ctx.element.querySelector('#best-time-p').style.display = 'none';
+                  }
+                  else
+                  {
+                    ctx.element.querySelector('output#best-time').innerText = self.previousHighscore;
+                  }
+                }
+                else
+                {
+                    ctx.element.querySelector('#best-time-p').style.display = 'none';
+                }
+              ]]></d:attach-script>
+            </local:Dialog>
+          </local:LevelComplete>
+
+          <local:LastLevelComplete>
+            <local:Dialog>
+              <h1>Level Completed!</h1>
+              <p>
+                Time: <output id="time" /> <span id="highscore">New best!</span>
+              </p>
+              <p id="best-time-p">
+                Best Time: <output id="best-time" />
+              </p>
+              <div style="width: 100%; display: flex;">
+                <button data-action="stop" data-action-status="cancel"
+                        style="flex: 1; border-style: outset;">Finish</button>
+                <button data-action="stop" data-action-status="restart"
+                        style="flex: 1; border-style: outset;">Restart</button>
+              </div>
+              <d:attach-script><![CDATA[
+                ctx.element.querySelector('output#time').innerText = self.time;
+                if (!self.highscore)
+                {
+                  ctx.element.querySelector('#highscore').style.display = 'none';
+                  if (self.previousHighscore === null)
+                  {
+                    ctx.element.querySelector('#best-time-p').style.display = 'none';
+                  }
+                  else
+                  {
+                    ctx.element.querySelector('output#best-time').innerText = self.previousHighscore;
+                  }
+                }
+                else
+                {
+                    ctx.element.querySelector('#best-time-p').style.display = 'none';
+                }
+              ]]></d:attach-script>
+            </local:Dialog>
+          </local:LastLevelComplete>
+
+          <local:EditorLevelComplete>
+            <local:Dialog>
+              <h1>Level Completed!</h1>
+              <div style="width: 100%; display: flex;">
+                <button data-action="stop" data-action-status="cancel"
+                        style="flex: 1; border-style: outset;">Return to Editor</button>
+                <button data-action="stop" data-action-status="restart"
+                        style="flex: 1; border-style: outset;">Restart</button>
+              </div>
+            </local:Dialog>
+          </local:EditorLevelComplete>
+
+          <local:PauseMenu>
+            <local:Dialog>
+              <h1>Paused!</h1>
+              <div style="width: 100%; display: flex;">
+                <button data-action="stop" data-action-status="resume"
+                        style="flex: 1; border-style: outset;">Resume</button>
+                <button data-action="stop" data-action-status="restart"
+                        style="flex: 1; border-style: outset;">Restart</button>
+                <button data-action="stop" data-action-status="cancel"
+                        style="flex: 1; border-style: outset;">Leave</button>
+              </div>
+            </local:Dialog>
+          </local:PauseMenu>
+        </d:screens>
+      </d:database>
+    </script>
+    <script src="sprites.js"></script>
+    <script src="screen-runtime.js"></script>
+    <script src="editor.js"></script>
+    <script src="script.js"></script>
+    <noscript>
+      Game won't work without JavaScript enabled ):
+    </noscript>
+  </body>
+</html>
