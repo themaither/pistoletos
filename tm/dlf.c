@@ -434,6 +434,51 @@ dlnext_sync (void)
     }
 }
 
+static int
+dlnext_async (void)
+{
+  struct timeval time;
+  time.tv_sec = 0;
+  time.tv_usec = 0;
+
+  fd_set fds;
+  FD_ZERO (&fds);
+  FD_SET (fileno (source[source_curidx].file), &fds);
+  int r = select (FD_SETSIZE, &fds, NULL, NULL, &time);
+
+  if (r < 0 && errno != EINTR)
+    {
+      perror ("rltest: select");
+
+      if (handler_installed)
+        {
+          rl_callback_handler_remove ();
+          handler_installed = 0;
+        }
+      return DLNEXT_ERROR;
+    }
+
+  if (r < 0)
+    return DLNEXT_NOTAVAIL;
+
+  if (FD_ISSET (fileno (source[source_curidx].file), &fds))
+    {
+      ifc = 0;
+      int result = getline (&line, &n, source[source_curidx].file);
+      if (result != -1)
+        {
+          ++source[source_curidx].line_number;
+          return DLNEXT_OK;
+        }
+      else
+        {
+          return DLNEXT_EOF;
+        }
+    }
+
+  return DLNEXT_NOTAVAIL;
+}
+
 #if TMLIB_USE_READLINE
 static int
 dlnext_sync_readline (void)
@@ -593,7 +638,14 @@ dlnext (void)
         }
       else
         {
-          result = dlnext_sync ();
+          if (!source[source_curidx].async)
+            {
+              result = dlnext_sync ();
+            }
+          else
+            {
+              result = dlnext_async ();
+            }
         }
 #else
       result = dlnext_sync ();

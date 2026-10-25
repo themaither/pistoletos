@@ -97,7 +97,7 @@ main (int argc, char **argv)
 #ifdef PROFILE_POSIX
   autodep_dlf_init ();
 
-  dlf_interactive ();
+  // dlf_interactive ();
   dlf_async ();
 #endif
 
