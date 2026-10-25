@@ -339,37 +339,6 @@ session::update (int x, int y, int width, int height)
                                         S_walls[i].M_y, S_walls[i].M_x,
                                         S_walls[i].M_height, S_walls[i].M_width,
                                         S_player.M_dy);
-#if 0
-      Rectangle player;
-      Rectangle wall;
-
-      player.x = S_player.M_x - S_player.M_width / 2;
-      player.y = S_player.M_y - S_player.M_height / 2;
-      player.width = S_player.M_width;
-      player.height = S_player.M_height;
-
-      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
-      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
-      wall.width = S_walls[i].M_width;
-      wall.height = S_walls[i].M_height;
-
-      /* TODO: fix collisions */
-      player.x += S_player.M_dx;
-      if (CheckCollisionRecs (player, wall))
-        {
-          S_player.M_dx = 0;
-          S_player.M_sx /= 2.f;
-        }
-      player.x -= S_player.M_dx;
-
-      player.y += S_player.M_dy;
-      if (CheckCollisionRecs (player, wall))
-        {
-          S_player.M_dy = 0;
-          S_player.M_sy /= 2.f;
-        }
-      player.y -= S_player.M_dy;
-#endif
     }
 
   S_player.M_x += S_player.M_dx;
