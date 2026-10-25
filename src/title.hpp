@@ -1,0 +1,22 @@
+/* title.hpp: title screen
+Copyright (C) 2026 TheMaither <themaither@gmail.com> */
+
+#ifndef TITLE_HPP_INCLUDED
+#define TITLE_HPP_INCLUDED
+
+#include <ui8_II.hpp>
+
+class title : public ui8::control
+{
+private:
+  ui8::button M_play_button;
+
+public:
+  title (void (*play)(void));
+
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+#endif /* TITLE_HPP_INCLUDED */

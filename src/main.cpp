@@ -11,6 +11,7 @@
 #include <clibus.h>
 #include <string.h>
 #include <session.hpp>
+#include <title.hpp>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -80,6 +81,8 @@ cli ()
 }
 #endif /* PROFILE_POSIX */
 
+static int whaton = 0;
+
 int
 main (int argc, char **argv)
 {
@@ -104,6 +107,7 @@ main (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
 
+  title t{ [](){ whaton = 1; } };
   session s{};
 
   while (!WindowShouldClose ())
@@ -115,12 +119,28 @@ main (int argc, char **argv)
         break;
 #endif
 
-      s.update (0, 0, 640, 400);
+      switch (whaton)
+        {
+          case 0:
+            t.update (0, 0, 640, 400);
+            break;
+          case 1:
+            s.update (0, 0, 640, 400);
+            break;
+        }
 
       BeginDrawing ();
       ClearBackground (BLUE);
 
-      s.draw (0, 0, 640, 400);
+      switch (whaton)
+        {
+          case 0:
+            t.draw (0, 0, 640, 400);
+            break;
+          case 1:
+            s.draw (0, 0, 640, 400);
+            break;
+        }
 
       EndDrawing ();
     }

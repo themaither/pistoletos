@@ -4,7 +4,8 @@ pistoletos_SOURCES = main.cpp \
                      ui8_II.cpp ui8_II.hpp \
                      btn.c btn.h \
                      imath.c imath.h \
-                     session.cpp session.hpp
+                     session.cpp session.hpp \
+                     title.cpp title.hpp
 
 pistoletos_CPPFLAGS = -g -I${srcdir} \
                 ${RAYLIB_CFLAGS} \
