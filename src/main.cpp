@@ -55,7 +55,7 @@ cli ()
       int result = dlnext ();
 
       if (result == DLNEXT_EOF)
-        return 1;
+        return 0;
 
       if (result == DLNEXT_NOTAVAIL)
         break;
