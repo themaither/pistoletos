@@ -3,7 +3,6 @@ bin_PROGRAMS = pistoletos
 pistoletos_SOURCES = main.cpp \
                      ui8_II.cpp ui8_II.hpp \
                      btn.c btn.h \
-                     imath.c imath.h \
                      session.cpp session.hpp \
                      title.cpp title.hpp \
                      level_select.cpp level_select.hpp

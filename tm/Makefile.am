@@ -5,6 +5,7 @@ libtm_a_SOURCES = dlf.c dlf.h \
 		  clibus.c clibus.h \
                   optbus.c optbus.h \
                   strdupf.c strdupf.h \
-                  progmsg.c progmsg.h
+                  progmsg.c progmsg.h \
+                  imath.c imath.h
 libtm_a_DEPENDENCIES = ../lib/libgnu.a
 libtm_a_CFLAGS = -I$(srcdir)/../lib -I../lib
