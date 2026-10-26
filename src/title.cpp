@@ -8,6 +8,7 @@ title::title (void (*play)(void))
   : M_play_button{ "Play", play }
   , M_text{ "Pistoletos" }
   , M_border{ M_text }
+  , M_center{ M_border }
 {
   M_border.accent_color (RED);
   M_border.dark_color (BLACK);
@@ -17,7 +18,7 @@ title::title (void (*play)(void))
 void
 title::draw (int x, int y, int width, int height)
 {
-  M_border.draw (0, 0, 200, 40);
+  M_center.draw (0, 0, 200, 40);
   ui8::selected = 1;
   M_play_button.draw (0, 40, 200, 50);
   ui8::selected = 0;
@@ -26,7 +27,7 @@ title::draw (int x, int y, int width, int height)
 void
 title::update (int x, int y, int width, int height)
 {
-  M_border.update (0, 0, 200, 40);
+  M_center.update (0, 0, 200, 40);
   ui8::selected = 1;
   M_play_button.update (0, 40, 200, 50);
   ui8::selected = 0;

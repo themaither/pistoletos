@@ -185,3 +185,44 @@ ui8::border::min_request (int *req_width, int *req_height)
   *req_width = width + 8;
   *req_height = height + 8;
 }
+
+ui8::center::center (ui8::control &control)
+  : M_control{ &control }
+{
+}
+
+void
+ui8::center::draw (int x, int y, int width, int height)
+{
+  int cwidth;
+  int cheight;
+
+  M_control->min_request(&cwidth, &cheight);
+
+  M_control->draw (x + (width - cwidth) / 2, y + (height - cheight) / 2,
+                   cwidth, cheight);
+}
+
+void
+ui8::center::update (int x, int y, int width, int height)
+{
+  int cwidth;
+  int cheight;
+
+  M_control->min_request(&cwidth, &cheight);
+
+  M_control->update (x + (width - cwidth) / 2, y + (height - cheight) / 2,
+                     cwidth, cheight);
+}
+
+void
+ui8::center::min_request (int *req_width, int *req_height)
+{
+  int width;
+  int height;
+
+  M_control->min_request(&width, &height);
+
+  *req_width = width;
+  *req_height = height;
+}

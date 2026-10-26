@@ -5,6 +5,7 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 #define UI8_II_H_INCLUDED
 
 #include <raylib.h>
+#include <vector>
 
 namespace ui8
 {
@@ -75,6 +76,19 @@ public:
   void accent_color (Color);
   void light_color (Color);
   void dark_color (Color);
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
+class center : public ui8::control
+{
+private:
+  ui8::control *M_control;
+
+public:
+  center (ui8::control &control);
+
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
