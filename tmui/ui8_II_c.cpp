@@ -1,0 +1,199 @@
+#include <config.h>
+
+#include <ui8_II.hpp>
+#include <assert.h>
+#include <raylib.h>
+
+template <typename T>
+struct stack
+{
+  T M_stack[256];
+  int M_current = -1;
+
+  T &
+  top ()
+  {
+    assert (M_current != -1);
+    return M_stack[M_current];
+  }
+
+  int
+  next ()
+  {
+    return M_current + 1;
+  }
+
+  int
+  size ()
+  {
+    return M_current + 1;
+  }
+
+  T &
+  at (int idx)
+  {
+    return M_stack[idx];
+  }
+
+  T
+  pop ()
+  {
+    assert (M_current != -1);
+    return M_stack[M_current--];
+  }
+
+  int
+  push (T value)
+  {
+    M_stack[++M_current] = value;
+    return M_current;
+  }
+};
+
+static stack<ui8::control *> S_controls;
+static stack<ui8::control *> S_numerated;
+static stack<ui8::text> S_texts;
+static stack<ui8::button_container> S_buttons;
+static stack<ui8::center> S_centers;
+static stack<ui8::border> S_borders;
+
+static stack<int> S_stack_beginings;
+static stack<ui8::stack> S_stacks;
+
+static void (*S_action)(void) = NULL;
+static Color S_accent = BLUE;
+static Color S_light  = WHITE;
+static Color S_dark   = BLACK;
+
+static void
+args_reset (void)
+{
+  S_action = NULL;
+  S_accent = BLUE;
+  S_light  = WHITE;
+  S_dark   = BLACK;
+}
+
+extern "C" void
+ui8_accent (Color color)
+{
+  S_accent = color;
+}
+
+extern "C" void
+ui8_light (Color color)
+{
+  S_light = color;
+}
+
+extern "C" void
+ui8_dark (Color color)
+{
+  S_dark = color;
+}
+
+extern "C" void
+ui8_action (void (*action)(void))
+{
+  S_action = action;
+}
+
+extern "C" int
+ui8_hold (void)
+{
+  return S_numerated.push (S_controls.top ());
+}
+
+extern "C" void
+ui8_update (int idx, int x, int y, int width, int height)
+{
+  S_numerated.at (idx)->update (x, y, width, height);
+}
+
+extern "C" void
+ui8_draw (int idx, int x, int y, int width, int height)
+{
+  S_numerated.at (idx)->draw (x, y, width, height);
+}
+
+extern "C" void
+ui8_min_request (int idx, int *min_width, int *min_height)
+{
+  S_numerated.at (idx)->min_request (min_width, min_height);
+}
+
+extern "C" void
+ui8_text (const char *txt)
+{
+  ui8::text text;
+  text.set_text (txt);
+  S_texts.push (text);
+  S_controls.push (&S_texts.top ());
+  args_reset ();
+}
+
+extern "C" void
+ui8_button (void)
+{
+  ui8::button_container btn;
+  btn.M_control = S_controls.pop ();
+  S_buttons.push (btn);
+  S_controls.push (&S_buttons.top ());
+  args_reset ();
+}
+
+extern "C" void
+ui8_center (void)
+{
+  ui8::center ctr;
+  ctr.M_control = S_controls.pop ();
+  S_centers.push (ctr);
+  S_controls.push (&S_centers.top ());
+  args_reset ();
+}
+
+extern "C" void
+ui8_border (void)
+{
+  ui8::border ctr;
+  ctr.accent_color (S_accent);
+  ctr.light_color (S_light);
+  ctr.dark_color (S_dark);
+  ctr.M_control = S_controls.pop ();
+  S_borders.push (ctr);
+  S_controls.push (&S_borders.top ());
+  args_reset ();
+}
+
+extern "C" void
+ui8_begin_stack (void)
+{
+  S_stack_beginings.push (S_controls.next ());
+}
+
+extern "C" void
+ui8_stack (void)
+{
+  ui8::stack st;
+  for (size_t i = S_stack_beginings.top (); i < S_controls.size (); ++i)
+    {
+      st.push (*S_controls.at (i));
+    }
+
+  while (S_controls.size () != S_stack_beginings.top ())
+    {
+      S_controls.pop ();
+    }
+
+  S_stack_beginings.pop ();
+
+  S_stacks.push (st);
+  S_controls.push (&S_stacks.top ());
+  args_reset ();
+}
+
+extern "C" int
+ui8_pressed (int idx)
+{
+  return dynamic_cast<ui8::button_container *> (S_numerated.at (idx))->pressed ();
+}

@@ -1,8 +1,8 @@
 /* ui8_II.hpp: ui8 the second
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef UI8_II_H_INCLUDED
-#define UI8_II_H_INCLUDED
+#ifndef UI8_II_HPP_INCLUDED
+#define UI8_II_HPP_INCLUDED
 
 #include <raylib.h>
 #include <vector>
@@ -92,4 +92,4 @@ struct stack : public ui8::control
 
 } /* namespace ui8 */
 
-#endif /* UI8_II_H_INCLUDED */
+#endif /* UI8_II_HPP_INCLUDED */
