@@ -239,6 +239,7 @@ void
 ui8::stack::draw (int x, int y, int width, int height)
 {
   int selected = ui8::selected;
+  ui8::selected = 0;
 
   int yofs = 0;
 
@@ -258,6 +259,7 @@ void
 ui8::stack::update (int x, int y, int width, int height)
 {
   int selected = ui8::selected;
+  ui8::selected = 0;
 
   int yofs = 0;
 

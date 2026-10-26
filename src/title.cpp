@@ -7,16 +7,19 @@
 
 static int S_control;
 static int S_button;
+static int S_button2;
 
 title::title ()
 {
-  ui8_begin_stack ();
-    ui8_text ("Hi");
-      ui8_button ();
-      S_button = ui8_hold ();
-    ui8_text ("Bye");
-      ui8_button ();
-  ui8_stack ();
+    ui8_begin_stack ();
+      ui8_text ("Hi");
+        ui8_button ();
+        S_button = ui8_hold ();
+      ui8_text ("Bye");
+        ui8_button ();
+        S_button2 = ui8_hold ();
+    ui8_stack ();
+  ui8_center ();
   S_control = ui8_hold ();
 }
 
@@ -37,6 +40,10 @@ title::update (int x, int y, int width, int height)
     {
       progmsg ("ere");
     }
+  if (ui8_pressed (S_button2))
+    {
+      progmsg ("ava");
+    }
   ui8::selected = 0;
 }
 
@@ -50,11 +57,11 @@ title::min_request (int *req_width, int *req_height)
 int
 title::playing ()
 {
-  return M_play_button.pressed ();
+  return 0;
 }
 
 int
 title::quitting ()
 {
-  return M_quit_button.pressed ();
+  return 0;
 }
