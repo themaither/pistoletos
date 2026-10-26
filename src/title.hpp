@@ -10,6 +10,8 @@ class title : public ui8::control
 {
 private:
   ui8::button M_play_button;
+  ui8::text M_text;
+  ui8::border M_border;
 
 public:
   title (void (*play)(void));

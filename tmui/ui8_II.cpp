@@ -134,3 +134,54 @@ ui8::button_container::min_request (int *req_width, int *req_height)
   *req_width = width + 8;
   *req_height = height + 8;
 }
+
+ui8::border::border (ui8::control &control)
+  : M_control{ &control }
+  , M_accent{ 0, 0, 0, 0 }
+  , M_dark{ 0, 0, 0, 0 }
+  , M_light{ 0, 0, 0, 0 }
+{
+}
+
+void
+ui8::border::accent_color (Color color)
+{
+  M_accent = color;
+}
+
+void
+ui8::border::light_color (Color color)
+{
+  M_light = color;
+}
+
+void
+ui8::border::dark_color (Color color)
+{
+  M_dark = color;
+}
+
+void
+ui8::border::draw (int x, int y, int width, int height)
+{
+  DrawRectangle3D (x, y, width, height, M_accent, M_light, M_dark);
+  M_control->draw (x + 4, y + 4, width - 8, height - 8);
+}
+
+void
+ui8::border::update (int x, int y, int width, int height)
+{
+  M_control->update (x + 4, y + 4, width - 8, height - 8);
+}
+
+void
+ui8::border::min_request (int *req_width, int *req_height)
+{
+  int width;
+  int height;
+
+  M_control->min_request(&width, &height);
+
+  *req_width = width + 8;
+  *req_height = height + 8;
+}
