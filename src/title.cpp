@@ -12,11 +12,12 @@ static int S_playing = 0;
 title::title ()
 {
     ui8_begin_stack ();
-      ui8_text ("Play");
-        ui8_button ();
-        S_play_button = ui8_hold ();
-      ui8_text ("Quit");
-        ui8_button ();
+      ui8_text ("Pistoletos");
+        ui8_text ("Play");
+      ui8_button ();
+      S_play_button = ui8_hold ();
+        ui8_text ("Quit");
+      ui8_button ();
     ui8_stack ();
   ui8_center ();
   S_control = ui8_hold ();

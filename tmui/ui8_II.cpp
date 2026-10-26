@@ -44,6 +44,12 @@ ui8::control::min_request (int *req_width, int *req_height)
   *req_height = 8;
 }
 
+int
+ui8::control::interactive ()
+{
+  return 1;
+}
+
 void
 ui8::button::set_text (const char *text)
 {
@@ -93,6 +99,12 @@ ui8::text::draw (int x, int y, int width, int height)
 void
 ui8::text::update (int x, int y, int width, int height)
 {
+}
+
+int
+ui8::text::interactive ()
+{
+  return 0;
 }
 
 void
@@ -224,8 +236,15 @@ void
 ui8::stack::push (ui8::control &control)
 {
   M_controls.push_back (&control);
-  M_selids.push_back (M_whaton_cap);
-  ++M_whaton_cap;
+  if (control.interactive ())
+    {
+      M_selids.push_back (M_whaton_cap);
+      ++M_whaton_cap;
+    }
+  else
+    {
+      M_selids.push_back (-1);
+    }
 }
 
 void

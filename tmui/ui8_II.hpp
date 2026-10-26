@@ -18,6 +18,7 @@ struct control
   virtual void draw (int x, int y, int width, int height);
   virtual void update (int x, int y, int width, int height);
   virtual void min_request (int *req_width, int *req_height);
+  virtual int interactive ();
 };
 
 struct text : public ui8::control
@@ -28,6 +29,7 @@ struct text : public ui8::control
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+  int interactive () override;
 };
 
 struct button_container : public ui8::control
