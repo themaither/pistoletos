@@ -127,8 +127,8 @@ main (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
 
   title t{ [](){ whaton = 1; } };
-  level_select ls{ [](int){ test_level (); whaton = 2; } };
-  session s{};
+  level_select ls;
+  session s;
 
   while (!WindowShouldClose ())
     {
@@ -145,6 +145,12 @@ main (int argc, char **argv)
             break;
           case 1:
             ls.update (0, 0, 640, 400);
+            if (ls.selected () != -1)
+              {
+                test_level ();
+                whaton = 2;
+                ls.reset ();
+              }
             break;
           case 2:
             s.update (0, 0, 640, 400);

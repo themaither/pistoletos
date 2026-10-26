@@ -9,14 +9,15 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 class level_select : public ui8::control
 {
 private:
-  void (*M_selected)(int);
   ui8::button M_level_1;
 
 public:
-  level_select (void (*selected)(int));
+  level_select ();
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+  int selected ();
+  void reset ();
 };
 
 #endif /* LEVEL_SELECT_HPP_INCLUDED */
