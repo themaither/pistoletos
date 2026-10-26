@@ -13,68 +13,51 @@ namespace ui8
 
 extern int selected;
 
-class control
+struct control
 {
-public:
   virtual void draw (int x, int y, int width, int height);
   virtual void update (int x, int y, int width, int height);
   virtual void min_request (int *req_width, int *req_height);
 };
 
-class text : public ui8::control
+struct text : public ui8::control
 {
-private:
   const char *M_text;
   int M_text_length;
-
-public:
-  text (const char *text);
-
+  void set_text (const char *);
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
 };
 
-class button_container : public ui8::control
+struct button_container : public ui8::control
 {
-private:
   ui8::control *M_control;
   int M_pressed;
-
-public:
-  button_container (ui8::control &);
-
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
   int pressed ();
 };
 
-class button : public ui8::control
+struct button : public ui8::control
 {
-private:
   ui8::text M_text;
   ui8::button_container M_button_container;
 
-public:
-  button (const char *text);
-
+  void set_text (const char *);
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
   int pressed ();
 };
 
-class border : public ui8::control
+struct border : public ui8::control
 {
-private:
   ui8::control *M_control;
   Color M_accent;
   Color M_light;
   Color M_dark;
-
-public:
-  border (ui8::control &control);
 
   void accent_color (Color);
   void light_color (Color);
@@ -84,28 +67,22 @@ public:
   void min_request (int *req_width, int *req_height) override;
 };
 
-class center : public ui8::control
+struct center : public ui8::control
 {
-private:
   ui8::control *M_control;
-
-public:
-  center (ui8::control &control);
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
 };
 
-class stack : public ui8::control
+struct stack : public ui8::control
 {
-private:
   std::vector<ui8::control *> M_controls;
   std::vector<int> M_selids;
   int M_whaton = 0;
   int M_whaton_cap = 0;
 
-public:
   void push (ui8::control &control);
   void push_nosel (ui8::control &control);
   void draw (int x, int y, int width, int height) override;

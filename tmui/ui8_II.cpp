@@ -44,10 +44,11 @@ ui8::control::min_request (int *req_width, int *req_height)
   *req_height = 8;
 }
 
-ui8::button::button (const char *text)
-  : M_text{ text }
-  , M_button_container{ M_text }
+void
+ui8::button::set_text (const char *text)
 {
+  M_text.set_text (text);
+  M_button_container.M_control = &M_text;
 }
 
 void
@@ -68,16 +69,17 @@ ui8::button::min_request (int *req_width, int *req_height)
   return M_button_container.min_request (req_width, req_height);
 }
 
-ui8::text::text (const char *text)
-  : M_text{ text }
-  , M_text_length{ MeasureText (text, 20) }
-{
-}
-
 int
 ui8::button::pressed ()
 {
   return M_button_container.pressed ();
+}
+
+void
+ui8::text::set_text (const char *text)
+{
+  M_text = text;
+  M_text_length = MeasureText (text, 20);
 }
 
 void
@@ -98,12 +100,6 @@ ui8::text::min_request (int *req_width, int *req_height)
 {
   *req_width = M_text_length;
   *req_height = 20;
-}
-
-ui8::button_container::button_container (ui8::control &control)
-  : M_control{ &control }
-  , M_pressed{ -1 }
-{
 }
 
 void
@@ -143,14 +139,6 @@ ui8::button_container::min_request (int *req_width, int *req_height)
 
   *req_width = width + 8;
   *req_height = height + 8;
-}
-
-ui8::border::border (ui8::control &control)
-  : M_control{ &control }
-  , M_accent{ 0, 0, 0, 0 }
-  , M_dark{ 0, 0, 0, 0 }
-  , M_light{ 0, 0, 0, 0 }
-{
 }
 
 void
@@ -194,11 +182,6 @@ ui8::border::min_request (int *req_width, int *req_height)
 
   *req_width = width + 8;
   *req_height = height + 8;
-}
-
-ui8::center::center (ui8::control &control)
-  : M_control{ &control }
-{
 }
 
 void

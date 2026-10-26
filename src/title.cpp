@@ -5,12 +5,12 @@
 #include <stddef.h>
 
 title::title ()
-  : M_play_button{ "Play" }
-  , M_quit_button{ "Quit" }
-  , M_text{ "Pistoletos" }
-  , M_border{ M_text }
-  , M_center{ M_stack }
 {
+  M_play_button.set_text ("Play");
+  M_quit_button.set_text ("Quit");
+  M_text.set_text ("Pistoletos");
+
+  M_border.M_control = &M_text;
   M_border.accent_color (RED);
   M_border.dark_color (BLACK);
   M_border.light_color (WHITE);
@@ -18,6 +18,8 @@ title::title ()
   M_stack.push_nosel (M_border);
   M_stack.push (M_play_button);
   M_stack.push (M_quit_button);
+
+  M_center.M_control = &M_stack;
 }
 
 void

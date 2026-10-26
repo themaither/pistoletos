@@ -7,8 +7,8 @@
 static int S_selected = -1;
 
 level_select::level_select ()
-  : M_level_1{ "1" }
 {
+  M_level_1.set_text ("1");
 }
 
 void
