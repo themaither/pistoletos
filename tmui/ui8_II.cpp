@@ -44,9 +44,9 @@ ui8::control::min_request (int *req_width, int *req_height)
   *req_height = 8;
 }
 
-ui8::button::button (const char *text, void (*action)(void))
+ui8::button::button (const char *text)
   : M_text{ text }
-  , M_button_container{ M_text, action }
+  , M_button_container{ M_text }
 {
 }
 
@@ -74,6 +74,12 @@ ui8::text::text (const char *text)
 {
 }
 
+int
+ui8::button::pressed ()
+{
+  return M_button_container.pressed ();
+}
+
 void
 ui8::text::draw (int x, int y, int width, int height)
 {
@@ -94,9 +100,9 @@ ui8::text::min_request (int *req_width, int *req_height)
   *req_height = 20;
 }
 
-ui8::button_container::button_container (ui8::control &control, void (*action)(void))
+ui8::button_container::button_container (ui8::control &control)
   : M_control{ &control }
-  , M_action{ action }
+  , M_pressed{ -1 }
 {
 }
 
@@ -116,13 +122,15 @@ ui8::button_container::draw (int x, int y, int width, int height)
 void
 ui8::button_container::update (int x, int y, int width, int height)
 {
-  if (ui8::selected && IsBtnPressed ())
-    {
-      if (M_action)
-        M_action ();
-    }
+  M_pressed = ui8::selected && IsBtnPressed ();
 
   M_control->update (x + 4, y + 4, width - 8, height - 8);
+}
+
+int
+ui8::button_container::pressed ()
+{
+  return M_pressed;
 }
 
 void

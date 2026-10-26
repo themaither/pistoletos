@@ -126,7 +126,7 @@ main (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
 
-  title t{ [](){ whaton = 1; } };
+  title t;
   level_select ls;
   session s;
 
@@ -142,6 +142,10 @@ main (int argc, char **argv)
         {
           case 0:
             t.update (0, 0, 640, 400);
+            if (t.playing ())
+              {
+                whaton = 1;
+              }
             break;
           case 1:
             ls.update (0, 0, 640, 400);

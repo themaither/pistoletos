@@ -4,9 +4,9 @@
 #include <progmsg.h>
 #include <stddef.h>
 
-title::title (void (*play)(void))
-  : M_play_button{ "Play", play }
-  , M_quit_button{ "Quit", [](){ progmsg ("Quit"); } }
+title::title ()
+  : M_play_button{ "Play" }
+  , M_quit_button{ "Quit" }
   , M_text{ "Pistoletos" }
   , M_border{ M_text }
   , M_center{ M_stack }
@@ -41,4 +41,16 @@ title::min_request (int *req_width, int *req_height)
 {
   *req_width = 640;
   *req_height = 400;
+}
+
+int
+title::playing ()
+{
+  return M_play_button.pressed ();
+}
+
+int
+title::quitting ()
+{
+  return M_quit_button.pressed ();
 }

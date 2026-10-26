@@ -39,14 +39,15 @@ class button_container : public ui8::control
 {
 private:
   ui8::control *M_control;
-  void (*M_action)(void);
+  int M_pressed;
 
 public:
-  button_container (ui8::control &, void (*action)(void));
+  button_container (ui8::control &);
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+  int pressed ();
 };
 
 class button : public ui8::control
@@ -56,11 +57,12 @@ private:
   ui8::button_container M_button_container;
 
 public:
-  button (const char *text, void (*action)(void));
+  button (const char *text);
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+  int pressed ();
 };
 
 class border : public ui8::control

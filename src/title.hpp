@@ -17,11 +17,14 @@ private:
   ui8::center M_center;
 
 public:
-  title (void (*play)(void));
+  title ();
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
+
+  int playing ();
+  int quitting ();
 };
 
 #endif /* TITLE_HPP_INCLUDED */

@@ -7,7 +7,7 @@
 static int S_selected = -1;
 
 level_select::level_select ()
-  : M_level_1{ "1", [](){ S_selected = 1; } }
+  : M_level_1{ "1" }
 {
 }
 
@@ -25,6 +25,10 @@ level_select::update (int x, int y, int width, int height)
 {
   ui8::selected = 1;
   M_level_1.update (0, 50, 48, 48);
+  if (M_level_1.pressed ())
+    {
+      S_selected = 1;
+    }
   ui8::selected = 0;
 }
 
