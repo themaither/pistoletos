@@ -4,7 +4,8 @@
 
 #include <raylib.h>
 #include <btn.h>
-#include <math.h>
+#include <stdio.h>
+#include <imath.h>
 
 namespace ui8
 {
@@ -232,16 +233,32 @@ void
 ui8::stack::push (ui8::control &control)
 {
   M_controls.push_back (&control);
+  M_selids.push_back (M_whaton_cap);
+  ++M_whaton_cap;
+}
+
+void
+ui8::stack::push_nosel (ui8::control &control)
+{
+  M_controls.push_back (&control);
+  M_selids.push_back (-1);
 }
 
 void
 ui8::stack::draw (int x, int y, int width, int height)
 {
+  int selected = ui8::selected;
+
   int yofs = 0;
 
   for (size_t i = 0; i < M_controls.size (); ++i)
     {
+      if (selected && M_whaton == M_selids[i])
+        {
+          ui8::selected = 1;
+        }
       M_controls[i]->draw(x, y + yofs, width, height / M_controls.size ());
+      ui8::selected = 0;
       yofs += height / M_controls.size ();
     }
 }
@@ -249,13 +266,48 @@ ui8::stack::draw (int x, int y, int width, int height)
 void
 ui8::stack::update (int x, int y, int width, int height)
 {
+  int selected = ui8::selected;
+
   int yofs = 0;
 
   for (size_t i = 0; i < M_controls.size (); ++i)
     {
+      if (UsingMouse ())
+        {
+          int mx = GetMouseX ();
+          int my = GetMouseY ();
+
+          if (mx >= x && mx <= x + width)
+            if (my >= y + yofs && my <= y + yofs + height / M_controls.size ())
+            {
+              M_whaton = M_selids[i];
+            }
+        }
+
+      if (selected && M_whaton == M_selids[i])
+        {
+          ui8::selected = 1;
+        }
+
       M_controls[i]->update(x, y + yofs, width, height / M_controls.size ());
+      ui8::selected = 0;
+
       yofs += height / M_controls.size ();
     }
+
+  if (IsDirectionPressed (BTN_DIRECTION_DOWN))
+    {
+      BtnAbort ();
+      ++M_whaton;
+    }
+
+  if (IsDirectionPressed (BTN_DIRECTION_UP))
+    {
+      BtnAbort ();
+      --M_whaton;
+    }
+
+  M_whaton = clamp (M_whaton, 0, M_whaton_cap - 1);
 }
 
 void
@@ -270,7 +322,7 @@ ui8::stack::min_request (int *req_width, int *req_height)
   for (size_t i = 0; i < M_controls.size (); ++i)
     {
       M_controls[i]->min_request(&width, &height);
-      twidth = std::max (twidth, width);
+      twidth = max (twidth, width);
       theight += height;
     }
 

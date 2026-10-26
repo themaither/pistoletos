@@ -6,6 +6,7 @@
 
 title::title (void (*play)(void))
   : M_play_button{ "Play", play }
+  , M_quit_button{ "Quit", [](){ progmsg ("Quit"); } }
   , M_text{ "Pistoletos" }
   , M_border{ M_text }
   , M_center{ M_stack }
@@ -14,8 +15,9 @@ title::title (void (*play)(void))
   M_border.dark_color (BLACK);
   M_border.light_color (WHITE);
 
-  M_stack.push (M_border);
+  M_stack.push_nosel (M_border);
   M_stack.push (M_play_button);
+  M_stack.push (M_quit_button);
 }
 
 void

@@ -10,6 +10,7 @@ class title : public ui8::control
 {
 private:
   ui8::button M_play_button;
+  ui8::button M_quit_button;
   ui8::text M_text;
   ui8::border M_border;
   ui8::stack M_stack;

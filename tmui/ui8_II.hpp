@@ -6,6 +6,7 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 #include <raylib.h>
 #include <vector>
+#include <set>
 
 namespace ui8
 {
@@ -98,9 +99,13 @@ class stack : public ui8::control
 {
 private:
   std::vector<ui8::control *> M_controls;
+  std::vector<int> M_selids;
+  int M_whaton = 0;
+  int M_whaton_cap = 0;
 
 public:
   void push (ui8::control &control);
+  void push_nosel (ui8::control &control);
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
