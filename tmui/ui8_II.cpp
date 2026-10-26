@@ -248,13 +248,6 @@ ui8::stack::push (ui8::control &control)
 }
 
 void
-ui8::stack::push_nosel (ui8::control &control)
-{
-  M_controls.push_back (&control);
-  M_selids.push_back (-1);
-}
-
-void
 ui8::stack::draw (int x, int y, int width, int height)
 {
   int selected = ui8::selected;

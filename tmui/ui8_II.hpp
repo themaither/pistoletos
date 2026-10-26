@@ -86,7 +86,6 @@ struct stack : public ui8::control
   int M_whaton_cap = 0;
 
   void push (ui8::control &control);
-  void push_nosel (ui8::control &control);
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;
   void min_request (int *req_width, int *req_height) override;
