@@ -94,6 +94,18 @@ public:
   void min_request (int *req_width, int *req_height) override;
 };
 
+class stack : public ui8::control
+{
+private:
+  std::vector<ui8::control *> M_controls;
+
+public:
+  void push (ui8::control &control);
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
 } /* namespace ui8 */
 
 #endif /* UI8_II_H_INCLUDED */

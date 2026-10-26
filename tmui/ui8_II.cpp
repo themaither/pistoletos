@@ -4,6 +4,7 @@
 
 #include <raylib.h>
 #include <btn.h>
+#include <math.h>
 
 namespace ui8
 {
@@ -225,4 +226,54 @@ ui8::center::min_request (int *req_width, int *req_height)
 
   *req_width = width;
   *req_height = height;
+}
+
+void
+ui8::stack::push (ui8::control &control)
+{
+  M_controls.push_back (&control);
+}
+
+void
+ui8::stack::draw (int x, int y, int width, int height)
+{
+  int yofs = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      M_controls[i]->draw(x, y + yofs, width, height / M_controls.size ());
+      yofs += height / M_controls.size ();
+    }
+}
+
+void
+ui8::stack::update (int x, int y, int width, int height)
+{
+  int yofs = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      M_controls[i]->update(x, y + yofs, width, height / M_controls.size ());
+      yofs += height / M_controls.size ();
+    }
+}
+
+void
+ui8::stack::min_request (int *req_width, int *req_height)
+{
+  int width;
+  int height;
+
+  int twidth = 0;
+  int theight = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      M_controls[i]->min_request(&width, &height);
+      twidth = std::max (twidth, width);
+      theight += height;
+    }
+
+  *req_width = twidth;
+  *req_height = theight;
 }

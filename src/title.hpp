@@ -12,6 +12,7 @@ private:
   ui8::button M_play_button;
   ui8::text M_text;
   ui8::border M_border;
+  ui8::stack M_stack;
   ui8::center M_center;
 
 public:
