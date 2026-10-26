@@ -6,18 +6,17 @@
 #include <stddef.h>
 
 static int S_control;
-static int S_button;
-static int S_button2;
+static int S_play_button;
+static int S_playing = 0;
 
 title::title ()
 {
     ui8_begin_stack ();
-      ui8_text ("Hi");
+      ui8_text ("Play");
         ui8_button ();
-        S_button = ui8_hold ();
-      ui8_text ("Bye");
+        S_play_button = ui8_hold ();
+      ui8_text ("Quit");
         ui8_button ();
-        S_button2 = ui8_hold ();
     ui8_stack ();
   ui8_center ();
   S_control = ui8_hold ();
@@ -36,13 +35,9 @@ title::update (int x, int y, int width, int height)
 {
   ui8::selected = 1;
   ui8_update (S_control, x, y, width, height);
-  if (ui8_pressed (S_button))
+  if (ui8_pressed (S_play_button))
     {
-      progmsg ("ere");
-    }
-  if (ui8_pressed (S_button2))
-    {
-      progmsg ("ava");
+      S_playing = 1;
     }
   ui8::selected = 0;
 }
@@ -57,7 +52,7 @@ title::min_request (int *req_width, int *req_height)
 int
 title::playing ()
 {
-  return 0;
+  return S_playing;
 }
 
 int

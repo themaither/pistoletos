@@ -8,9 +8,6 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 class level_select : public ui8::control
 {
-private:
-  ui8::button M_level_1;
-
 public:
   level_select ();
   void draw (int x, int y, int width, int height) override;
