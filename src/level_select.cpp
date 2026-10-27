@@ -1,26 +1,36 @@
 #include <config.h>
 #include "level_select.hpp"
+#include <session.hpp>
 #include <raylib.h>
 #include <ui8_II.h>
 #include <progmsg.h>
 #include <stddef.h>
 
 static int S_level_1;
+static int S_level_2;
+static int S_top;
 static int S_selected = -1;
 
 level_select::level_select ()
 {
-  ui8_text ("Level 1");
-  ui8_button ();
-  S_level_1 = ui8_hold ();
+  ui8_begin_stack ();
+    ui8_text ("Select level");
+    ui8_text ("Level 1");
+    ui8_button ();
+    S_level_1 = ui8_hold ();
+    ui8_text ("Level 2");
+    ui8_button ();
+    S_level_2 = ui8_hold ();
+  ui8_stack ();
+  ui8_center ();
+  S_top = ui8_hold ();
 }
 
 void
 level_select::draw (int x, int y, int width, int height)
 {
-  DrawText ("Level Select", 0, 0, 20, WHITE);
   ui8::selected = 1;
-  ui8_draw (S_level_1, 0, 0, 640, 400);
+  ui8_draw (S_top, 0, 0, 640, 400);
   ui8::selected = 0;
 }
 
@@ -28,9 +38,15 @@ void
 level_select::update (int x, int y, int width, int height)
 {
   ui8::selected = 1;
-  ui8_update (S_level_1, 0, 50, 48, 48);
+  ui8_update (S_top, 0, 50, 48, 48);
   if (ui8_pressed (S_level_1))
     {
+#include <test.lvl.h>
+      S_selected = 1;
+    }
+  else if (ui8_pressed (S_level_2))
+    {
+#include <hard_1.lvl.h>
       S_selected = 1;
     }
   ui8::selected = 0;

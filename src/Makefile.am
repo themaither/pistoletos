@@ -7,13 +7,16 @@ pistoletos_SOURCES = main.cpp \
                      title.cpp title.hpp \
                      level_select.cpp level_select.hpp
 
-nodist_pistoletos_SOURCES = test.lvl.h
-
-BUILT_SOURCES = test.lvl.h
-CLEANFILES = test.lvl.h
+BUILT_SOURCES = test.lvl.h hard_1.lvl.h
+CLEANFILES = test.lvl.h hard_1.lvl.h
 
 test.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/test.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/test.lvl.dlf >test.lvl.h
+
+hard_1.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/hard_1.lvl.dlf
+	${srcdir}/levels/convert.pl <${srcdir}/levels/hard_1.lvl.dlf >hard_1.lvl.h
+
+nodist_pistoletos_SOURCES = test.lvl.h hard_1.lvl.h
 
 pistoletos_CPPFLAGS = -g -I${srcdir} \
                 ${RAYLIB_CFLAGS} \
@@ -35,7 +38,6 @@ pistoletos_LDADD = -lm $(HARD_LOCALE_LIB) $(LIBC32CONV) \
 pistoletos_DEPENDENCIES = ${RAYLIB_DEPENDENCIES} \
                           ../tm/libtm.a \
                           ../tmui/libtmui.a
-
 
 ../raylib/raylib/libraylib.a :
 	emcmake cmake ${srcdir}/../raylib -B ../raylib

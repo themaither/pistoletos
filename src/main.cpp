@@ -15,12 +15,6 @@
 #include <level_select.hpp>
 
 static void
-test_level ()
-{
-#include <test.lvl.h>
-}
-
-static void
 DrawRectangle3D(int x, int y, int width, int height,
                 Color accent, Color light, Color dark)
 {
@@ -151,7 +145,6 @@ main (int argc, char **argv)
             ls.update (0, 0, 640, 400);
             if (ls.selected () != -1)
               {
-                test_level ();
                 whaton = 2;
                 ls.reset ();
               }
