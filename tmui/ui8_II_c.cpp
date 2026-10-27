@@ -60,7 +60,8 @@ static stack<ui8::border> S_borders;
 static stack<int> S_stack_beginings;
 static stack<ui8::stack> S_stacks;
 
-static void (*S_action)(void) = NULL;
+static void (*S_action)(int) = NULL;
+static int S_note = 0;
 static Color S_accent = BLUE;
 static Color S_light  = WHITE;
 static Color S_dark   = BLACK;
@@ -69,6 +70,7 @@ static void
 args_reset (void)
 {
   S_action = NULL;
+  S_note   = 0;
   S_accent = BLUE;
   S_light  = WHITE;
   S_dark   = BLACK;
@@ -93,9 +95,10 @@ ui8_dark (Color color)
 }
 
 extern "C" void
-ui8_action (void (*action)(void))
+ui8_action (void (*action)(int), int note)
 {
   S_action = action;
+  S_note = note;
 }
 
 extern "C" int
@@ -138,6 +141,7 @@ ui8_button (void)
   ui8::button_container btn;
   btn.M_control = S_controls.pop ();
   btn.M_action  = S_action;
+  btn.M_note  = S_note;
   S_buttons.push (btn);
   S_controls.push (&S_buttons.top ());
   args_reset ();

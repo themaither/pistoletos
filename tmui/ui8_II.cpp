@@ -134,7 +134,7 @@ ui8::button_container::update (int x, int y, int width, int height)
 
   if (M_pressed && M_action)
     {
-      M_action ();
+      M_action (M_note);
     }
 
   M_control->update (x + 4, y + 4, width - 8, height - 8);

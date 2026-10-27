@@ -10,29 +10,26 @@
 static int S_top;
 
 static void
-no_level (void)
+level (int note)
 {
+  switch (note)
+    {
+    case 0:
+      break;
+    case 1:
+#include <test.lvl.h>
+      break;
+    case 2:
+#include <hard_1.lvl.h>
+      break;
+    }
   screen_host_push (0, session_update, session_draw, NULL);
 }
 
 static void
-back (void)
+back (int)
 {
   screen_host_pop ();
-}
-
-static void
-level_1 (void)
-{
-#include <test.lvl.h>
-  screen_host_push (0, session_update, session_draw, NULL);
-}
-
-static void
-level_2 (void)
-{
-#include <hard_1.lvl.h>
-  screen_host_push (0, session_update, session_draw, NULL);
 }
 
 void
@@ -43,19 +40,19 @@ level_select_init (void)
       ui8_text ("Select level");
 
         ui8_text ("Do not load level");
-        ui8_action (no_level);
+        ui8_action (level, 0);
       ui8_button ();
 
         ui8_text ("Level 1");
-        ui8_action (level_1);
+        ui8_action (level, 1);
       ui8_button ();
 
         ui8_text ("Level 2");
-        ui8_action (level_2);
+        ui8_action (level, 2);
       ui8_button ();
 
         ui8_text ("<-- Go Back");
-        ui8_action (back);
+        ui8_action (back, 0);
       ui8_button ();
 
     ui8_stack ();

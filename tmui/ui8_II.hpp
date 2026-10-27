@@ -36,7 +36,8 @@ struct button_container : public ui8::control
 {
   ui8::control *M_control;
   int M_pressed = 0;
-  void (*M_action)(void) = NULL;
+  int M_note = 0;
+  void (*M_action)(int) = NULL;
 
   void draw (int x, int y, int width, int height) override;
   void update (int x, int y, int width, int height) override;

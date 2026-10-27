@@ -10,7 +10,7 @@ static int S_control;
 static int S_playing = 0;
 
 static void
-play (void)
+play (int)
 {
   screen_host_push (0, level_select_update, level_select_draw, NULL);
 }
@@ -21,7 +21,7 @@ title_init (void)
     ui8_begin_stack ();
       ui8_text ("Pistoletos");
         ui8_text ("Play");
-        ui8_action (play);
+        ui8_action (play, 0);
       ui8_button ();
         ui8_text ("Quit");
       ui8_button ();

@@ -20,7 +20,7 @@ void ui8_begin_stack ();
 void ui8_stack ();
 
 /* Parameters */
-void ui8_action (void (*)(void));
+void ui8_action (void (*)(int), int note);
 void ui8_accent (Color);
 void ui8_light  (Color);
 void ui8_dark   (Color);
