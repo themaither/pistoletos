@@ -3,9 +3,9 @@ EXTRA_DIST = levels
 bin_PROGRAMS = pistoletos
 
 pistoletos_SOURCES = main.cpp \
-                     session.cpp session.hpp \
+                     session.cpp session.h \
                      title.c title.h \
-                     level_select.cpp level_select.hpp \
+                     level_select.c level_select.h \
                      screen_host.cpp screen_host.h
 
 BUILT_SOURCES = test.lvl.h hard_1.lvl.h

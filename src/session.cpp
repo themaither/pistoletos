@@ -1,7 +1,5 @@
 #include <config.h>
 
-#include "session.hpp"
-
 #include <ui8_II.hpp>
 #include <raylib.h>
 #include <math.h>
@@ -91,31 +89,31 @@ static float width;
 static float height;
 static int type;
 
-void
+extern "C" void
 level_x (float number)
 {
   x = number;
 }
 
-void
+extern "C" void
 level_y (float number)
 {
   y = number;
 }
 
-void
+extern "C" void
 level_width (float number)
 {
   width = number;
 }
 
-void
+extern "C" void
 level_height (float number)
 {
   height = number;
 }
 
-int
+extern "C" int
 level_tag (const char *field)
 {
   if (strcmp (field, "wall") == 0)
@@ -142,7 +140,7 @@ level_tag (const char *field)
   return 1;
 }
 
-void
+extern "C" void
 level_mkrectangle ()
 {
   switch (type)
@@ -278,8 +276,8 @@ cli ()
     }
 }
 
-void
-session::reset ()
+extern "C" void
+session_reset ()
 {
   S_done = 0;
   S_walls.clear ();
@@ -287,21 +285,16 @@ session::reset ()
   S_triggers.clear ();
 }
 
-session::session ()
+extern "C" void
+session_init ()
 {
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
 }
 
-int
-session::done ()
-{
-  return S_done;
-}
-
-void
-session::draw (int x, int y, int width, int height)
+extern "C" void
+session_draw (int)
 {
   ClearBackground (SKYBLUE);
 
@@ -323,8 +316,8 @@ session::draw (int x, int y, int width, int height)
     }
 }
 
-void
-session::update (int x, int y, int width, int height)
+extern "C" int
+session_update (int)
 {
   S_vertical = 0;
   S_horizontal = 0;
@@ -512,11 +505,6 @@ session::update (int x, int y, int width, int height)
 
   S_player.M_y += S_player.M_dy;
   S_player.M_dy = 0;
-}
 
-void
-session::min_request (int *req_width, int *req_height)
-{
-  *req_width = 640;
-  *req_height = 400;
+  return S_done;
 }

@@ -1,18 +1,19 @@
 #include <config.h>
-#include "level_select.hpp"
-#include <session.hpp>
+#include <session.h>
 #include <raylib.h>
 #include <ui8_II.h>
 #include <progmsg.h>
 #include <stddef.h>
+#include <session.h>
+#include <screen_host.h>
 
 static int S_level_1;
 static int S_level_2;
 static int S_no;
 static int S_top;
-static int S_selected = -1;
 
-level_select::level_select ()
+void
+level_select_init (void)
 {
     ui8_begin_stack ();
       ui8_text ("Select level");
@@ -31,46 +32,30 @@ level_select::level_select ()
 }
 
 void
-level_select::draw (int x, int y, int width, int height)
+level_select_draw (int)
 {
   ui8_draw (S_top, 0, 0, 640, 400);
 }
 
-void
-level_select::update (int x, int y, int width, int height)
+int
+level_select_update (int)
 {
   ui8_update (S_top, 0, 50, 48, 48);
   if (ui8_pressed (S_no))
     {
-      S_selected = 1;
+      screen_host_push (0, session_update, session_draw, NULL);
     }
   if (ui8_pressed (S_level_1))
     {
 #include <test.lvl.h>
-      S_selected = 1;
+      screen_host_push (0, session_update, session_draw, NULL);
     }
   else if (ui8_pressed (S_level_2))
     {
 #include <hard_1.lvl.h>
-      S_selected = 1;
+      screen_host_push (0, session_update, session_draw, NULL);
     }
+
+  return 0;
 }
 
-void
-level_select::min_request (int *req_width, int *req_height)
-{
-  *req_width = 640;
-  *req_height = 400;
-}
-
-int
-level_select::selected ()
-{
-  return S_selected;
-}
-
-void
-level_select::reset ()
-{
-  S_selected = -1;
-}

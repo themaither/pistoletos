@@ -10,10 +10,13 @@
 #include <math.h>
 #include <clibus.h>
 #include <string.h>
-#include <session.hpp>
+
+#include <session.h>
 #include <title.h>
-#include <level_select.hpp>
+#include <level_select.h>
+
 #include <screen_host.h>
+#include <ui8_II.hpp>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -122,11 +125,9 @@ main (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
 
   title_init ();
-
+  level_select_init ();
+  session_init ();
   screen_host_push (0, title_update, title_draw, NULL);
-
-  level_select ls;
-  session s;
 
   while (!WindowShouldClose ())
     {
