@@ -69,7 +69,7 @@ level_select_draw (int)
 int
 level_select_update (int)
 {
-  ui8_update (S_top, 0, 50, 48, 48);
+  ui8_update (S_top, 0, 0, 640, 400);
 
   return 0;
 }
