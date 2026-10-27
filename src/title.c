@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include <level_select.h>
 #include <screen_host.h>
+#include <clibus.h>
+#include <dlf.h>
+#include <string.h>
 
 static int S_control;
 static int S_playing = 0;
@@ -21,6 +24,44 @@ static void
 quit (int)
 {
   CloseWindow ();
+}
+
+static void
+cli ()
+{
+  const char *field;
+  float number;
+
+  field = dlgets ();
+  if (!field)
+    {
+      dlf_errorf ("Expected more fields. Type 'title help' for more info.");
+      return;
+    }
+  else if (strcmp (field, "help") == 0)
+    {
+      puts (".. Title screen commands ..");
+      puts ("  [NOTE] Next instructions only work inside title screen.");
+      puts ("  Using them outside may result in unexpected behaviour.");
+      puts ("title play --- Press 'Play' button");
+      puts ("title quit --- Press 'Quit' button");
+    }
+  else if (strcmp (field, "play") == 0)
+    {
+      play (0);
+      return;
+    }
+  else if (strcmp (field, "quit") == 0)
+    {
+      quit (0);
+      return;
+    }
+  else
+    {
+      dlf_errorf ("Unrecognized title directive '%s'. Type 'level help' for more info.",
+                  field);
+      return;
+    }
 }
 
 void
@@ -46,6 +87,10 @@ title_init (void)
     ui8_border ();
   ui8_center ();
   S_control = ui8_hold ();
+
+  clibus_doc ("   Title screen functionality");
+  clibus_usage ("title [COMMAND]...");
+  clibus_push ("title", cli);
 }
 
 void
