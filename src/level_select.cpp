@@ -8,6 +8,7 @@
 
 static int S_level_1;
 static int S_level_2;
+static int S_no;
 static int S_top;
 static int S_selected = -1;
 
@@ -15,6 +16,9 @@ level_select::level_select ()
 {
     ui8_begin_stack ();
       ui8_text ("Select level");
+        ui8_text ("Do not load level");
+      ui8_button ();
+      S_no = ui8_hold ();
         ui8_text ("Level 1");
       ui8_button ();
       S_level_1 = ui8_hold ();
@@ -36,6 +40,10 @@ void
 level_select::update (int x, int y, int width, int height)
 {
   ui8_update (S_top, 0, 50, 48, 48);
+  if (ui8_pressed (S_no))
+    {
+      S_selected = 1;
+    }
   if (ui8_pressed (S_level_1))
     {
 #include <test.lvl.h>

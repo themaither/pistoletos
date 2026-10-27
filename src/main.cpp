@@ -11,8 +11,9 @@
 #include <clibus.h>
 #include <string.h>
 #include <session.hpp>
-#include <title.hpp>
+#include <title.h>
 #include <level_select.hpp>
+#include <screen_host.h>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -120,7 +121,10 @@ main (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
 
-  title t;
+  title_init ();
+
+  screen_host_push (0, title_update, title_draw, NULL);
+
   level_select ls;
   session s;
 
@@ -133,50 +137,14 @@ main (int argc, char **argv)
       BtnReadEvents ();
 
       ui8::selected = 1;
-      switch (whaton)
-        {
-          case 0:
-            t.update (0, 0, 640, 400);
-            if (t.playing ())
-              {
-                whaton = 1;
-              }
-            break;
-          case 1:
-            ls.update (0, 0, 640, 400);
-            if (ls.selected () != -1)
-              {
-                whaton = 2;
-                ls.reset ();
-              }
-            break;
-          case 2:
-            s.update (0, 0, 640, 400);
-            if (s.done ())
-              {
-                whaton = 1;
-                s.reset ();
-              }
-            break;
-        }
+      screen_host_update ();
       ui8::selected = 0;
 
       BeginDrawing ();
       ClearBackground (BLUE);
 
       ui8::selected = 1;
-      switch (whaton)
-        {
-          case 0:
-            t.draw (0, 0, 640, 400);
-            break;
-          case 1:
-            ls.draw (0, 0, 640, 400);
-            break;
-          case 2:
-            s.draw (0, 0, 640, 400);
-            break;
-        }
+      screen_host_draw ();
       ui8::selected = 0;
 
       EndDrawing ();

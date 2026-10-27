@@ -70,7 +70,8 @@ enum
 {
   TYPE_WALL,
   TYPE_PLAYER,
-  TYPE_TRIGGER_NEXT
+  TYPE_TRIGGER_NEXT,
+  TYPE_TRIGGER_DEAD,
 };
 
 struct trigger
@@ -129,6 +130,10 @@ level_tag (const char *field)
     {
       type = TYPE_TRIGGER_NEXT;
     }
+  else if (strcmp (field, "trigger_dead") == 0)
+    {
+      type = TYPE_TRIGGER_DEAD;
+    }
   else
     {
       return 0;
@@ -161,6 +166,15 @@ level_mkrectangle ()
           M_width: width,
           M_height: height,
           M_type: TYPE_TRIGGER_NEXT
+        });
+        break;
+      case TYPE_TRIGGER_DEAD:
+        S_triggers.push_back({
+          M_x: x,
+          M_y: y,
+          M_width: width,
+          M_height: height,
+          M_type: TYPE_TRIGGER_DEAD
         });
         break;
     }
@@ -406,6 +420,9 @@ session::update (int x, int y, int width, int height)
             {
             case TYPE_TRIGGER_NEXT:
               S_done = 1;
+              break;
+            case TYPE_TRIGGER_DEAD:
+              S_done = 2;
               break;
             }
         }
