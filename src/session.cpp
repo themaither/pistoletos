@@ -288,6 +288,27 @@ session_reset ()
   S_triggers.clear ();
 }
 
+static int
+pause_menu_update (int)
+{
+  ui8_update (S_pause_ui, 0, 0, 640, 400);
+  if (IsKeyPressed (KEY_ESCAPE))
+    {
+      screen_host_kill (1);
+    }
+  return 0;
+}
+
+extern "C" void session_draw (int);
+
+static void
+pause_menu_draw (int)
+{
+  session_draw (0);
+  DrawRectangle (0, 0, 640, 400, {0, 0, 0, 127});
+  ui8_draw (S_pause_ui, 0, 0, 640, 400);
+}
+
 static void
 pause_quit (int)
 {
@@ -316,19 +337,6 @@ session_init ()
   S_pause_ui = ui8_hold ();
 }
 
-static int
-pause_menu_update (int)
-{
-  ui8_update (S_pause_ui, 0, 0, 640, 400);
-  return 0;
-}
-
-static void
-pause_menu_draw (int)
-{
-  ui8_draw (S_pause_ui, 0, 0, 640, 400);
-}
-
 extern "C" void
 session_draw (int)
 {
@@ -355,7 +363,6 @@ session_draw (int)
 extern "C" int
 session_update (int)
 {
-
   if (IsKeyPressed (KEY_ESCAPE))
     {
       screen_host_push (0, pause_menu_update, pause_menu_draw, NULL);
