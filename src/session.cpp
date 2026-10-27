@@ -326,13 +326,21 @@ session_init ()
 
     ui8_begin_stack ();
       ui8_text ("Pause menu");
-        ui8_text ("Resume");
-        ui8_action ([](int){ screen_host_kill (1); }, 0);
-      ui8_button ();
-        ui8_text ("Quit");
-        ui8_action (pause_quit, 0);
-      ui8_button ();
+          ui8_begin_stack ();
+              ui8_text ("Resume");
+              ui8_action ([](int){ screen_host_kill (1); }, 0);
+            ui8_button ();
+              ui8_text ("Quit");
+              ui8_action (pause_quit, 0);
+            ui8_button ();
+          ui8_stack ();
+        ui8_accent (DARKBLUE);
+        ui8_light (BLACK);
+        ui8_dark (WHITE);
+      ui8_border ();
     ui8_stack ();
+  ui8_border ();
+
   ui8_center ();
   S_pause_ui = ui8_hold ();
 }
