@@ -12,6 +12,8 @@
 #include <string.h>
 #include <screen_host.h>
 
+static int S_autodep_load_counter = 0;
+
 static float S_horizontal = 0;
 static float S_vertical = 0;
 
@@ -343,6 +345,15 @@ session_init ()
 
   ui8_center ();
   S_pause_ui = ui8_hold ();
+}
+
+extern "C" void
+autodep_session_init (void)
+{
+  if (S_autodep_load_counter == 0)
+    session_init ();
+
+  ++S_autodep_load_counter;
 }
 
 extern "C" void

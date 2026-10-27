@@ -9,6 +9,8 @@
 static int S_control;
 static int S_playing = 0;
 
+static int S_autodep_load_counter = 0;
+
 static void
 play (int)
 {
@@ -45,6 +47,18 @@ title_init (void)
   ui8_center ();
   S_control = ui8_hold ();
 }
+
+void
+autodep_title_init (void)
+{
+  autodep_level_select_init ();
+
+  if (S_autodep_load_counter == 0)
+    title_init ();
+
+  ++S_autodep_load_counter;
+}
+
 
 void
 title_draw (int)

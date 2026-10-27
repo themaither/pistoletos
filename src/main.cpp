@@ -125,9 +125,7 @@ main (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
   SetExitKey (0);
 
-  title_init ();
-  level_select_init ();
-  session_init ();
+  autodep_title_init ();
   screen_host_push (0, title_update, title_draw, NULL);
 
   while (!WindowShouldClose ())

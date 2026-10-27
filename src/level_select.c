@@ -7,6 +7,8 @@
 #include <session.h>
 #include <screen_host.h>
 
+static int S_autodep_load_counter = 0;
+
 static int S_top;
 
 static void
@@ -58,6 +60,17 @@ level_select_init (void)
     ui8_stack ();
   ui8_center ();
   S_top = ui8_hold ();
+}
+
+void
+autodep_level_select_init (void)
+{
+  autodep_session_init ();
+
+  if (S_autodep_load_counter == 0)
+    level_select_init ();
+
+  ++S_autodep_load_counter;
 }
 
 void
