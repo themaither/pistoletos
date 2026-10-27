@@ -131,7 +131,6 @@ int dlf_ln (void);
 /* Get field number. */
 int dlf_fn (void);
 
-
 /* Print an error message associated with previously read field. */
 void dlf_errorf (const char *fmt, ...);
 
