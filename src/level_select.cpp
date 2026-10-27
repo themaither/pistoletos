@@ -13,15 +13,15 @@ static int S_selected = -1;
 
 level_select::level_select ()
 {
-  ui8_begin_stack ();
-    ui8_text ("Select level");
-    ui8_text ("Level 1");
-    ui8_button ();
-    S_level_1 = ui8_hold ();
-    ui8_text ("Level 2");
-    ui8_button ();
-    S_level_2 = ui8_hold ();
-  ui8_stack ();
+    ui8_begin_stack ();
+      ui8_text ("Select level");
+        ui8_text ("Level 1");
+      ui8_button ();
+      S_level_1 = ui8_hold ();
+        ui8_text ("Level 2");
+      ui8_button ();
+      S_level_2 = ui8_hold ();
+    ui8_stack ();
   ui8_center ();
   S_top = ui8_hold ();
 }
@@ -29,15 +29,12 @@ level_select::level_select ()
 void
 level_select::draw (int x, int y, int width, int height)
 {
-  ui8::selected = 1;
   ui8_draw (S_top, 0, 0, 640, 400);
-  ui8::selected = 0;
 }
 
 void
 level_select::update (int x, int y, int width, int height)
 {
-  ui8::selected = 1;
   ui8_update (S_top, 0, 50, 48, 48);
   if (ui8_pressed (S_level_1))
     {
@@ -49,7 +46,6 @@ level_select::update (int x, int y, int width, int height)
 #include <hard_1.lvl.h>
       S_selected = 1;
     }
-  ui8::selected = 0;
 }
 
 void

@@ -26,21 +26,17 @@ title::title ()
 void
 title::draw (int x, int y, int width, int height)
 {
-  ui8::selected = 1;
   ui8_draw (S_control, x, y, width, height);
-  ui8::selected = 0;
 }
 
 void
 title::update (int x, int y, int width, int height)
 {
-  ui8::selected = 1;
   ui8_update (S_control, x, y, width, height);
   if (ui8_pressed (S_play_button))
     {
       S_playing = 1;
     }
-  ui8::selected = 0;
 }
 
 void

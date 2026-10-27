@@ -132,6 +132,7 @@ main (int argc, char **argv)
 #endif
       BtnReadEvents ();
 
+      ui8::selected = 1;
       switch (whaton)
         {
           case 0:
@@ -158,10 +159,12 @@ main (int argc, char **argv)
               }
             break;
         }
+      ui8::selected = 0;
 
       BeginDrawing ();
       ClearBackground (BLUE);
 
+      ui8::selected = 1;
       switch (whaton)
         {
           case 0:
@@ -174,6 +177,7 @@ main (int argc, char **argv)
             s.draw (0, 0, 640, 400);
             break;
         }
+      ui8::selected = 0;
 
       EndDrawing ();
     }
