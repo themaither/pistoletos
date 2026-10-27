@@ -62,24 +62,32 @@ static stack<ui8::stack> S_stacks;
 
 static void (*S_action)(int) = NULL;
 static int S_note = 0;
-static Color S_accent = BLUE;
-static Color S_light  = WHITE;
-static Color S_dark   = BLACK;
+static Color S_accent  = BLUE;
+static Color S_neutral = BLACK;
+static Color S_light   = WHITE;
+static Color S_dark    = BLACK;
 
 static void
 args_reset (void)
 {
-  S_action = NULL;
-  S_note   = 0;
-  S_accent = BLUE;
-  S_light  = WHITE;
-  S_dark   = BLACK;
+  S_action  = NULL;
+  S_note    = 0;
+  S_neutral = GRAY;
+  S_accent  = BLUE;
+  S_light   = WHITE;
+  S_dark    = BLACK;
 }
 
 extern "C" void
 ui8_accent (Color color)
 {
   S_accent = color;
+}
+
+extern "C" void
+ui8_neutral (Color color)
+{
+  S_neutral = color;
 }
 
 extern "C" void
@@ -142,6 +150,8 @@ ui8_button (void)
   btn.M_control = S_controls.pop ();
   btn.M_action  = S_action;
   btn.M_note  = S_note;
+  btn.M_accent = S_accent;
+  btn.M_neutral = S_neutral;
   S_buttons.push (btn);
   S_controls.push (&S_buttons.top ());
   args_reset ();

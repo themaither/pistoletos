@@ -118,11 +118,11 @@ void
 ui8::button_container::draw (int x, int y, int width, int height)
 {
   if (ui8::selected && IsBtnDown ())
-    DrawRectangle3D (x, y, width, height, DARKGREEN, BLACK, WHITE);
+    DrawRectangle3D (x, y, width, height, M_accent, BLACK, WHITE);
   else if (ui8::selected)
-    DrawRectangle3D (x, y, width, height, DARKGREEN, WHITE, BLACK);
+    DrawRectangle3D (x, y, width, height, M_accent, WHITE, BLACK);
   else
-    DrawRectangle3D (x, y, width, height, GRAY, WHITE, BLACK);
+    DrawRectangle3D (x, y, width, height, M_neutral, WHITE, BLACK);
 
   M_control->draw (x + 4, y + 4, width - 8, height - 8);
 }
