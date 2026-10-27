@@ -1,6 +1,6 @@
 #include <config.h>
 
-#include <ui8_II.hpp>
+#include <ui8_II.h>
 #include <raylib.h>
 #include <math.h>
 #include <imath.h>
@@ -19,6 +19,8 @@ static int S_grounded = 0;
 static int S_drag = 0;
 
 static int S_done = 0;
+
+static int S_pause_ui;
 
 struct player
 {
@@ -286,12 +288,45 @@ session_reset ()
   S_triggers.clear ();
 }
 
+static void
+pause_quit (int)
+{
+  screen_host_kill (1);
+  session_reset ();
+  screen_host_kill (1);
+}
+
 extern "C" void
 session_init ()
 {
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
+
+    ui8_begin_stack ();
+      ui8_text ("Pause menu");
+        ui8_text ("Resume");
+        ui8_action ([](int){ screen_host_kill (1); }, 0);
+      ui8_button ();
+        ui8_text ("Quit");
+        ui8_action (pause_quit, 0);
+      ui8_button ();
+    ui8_stack ();
+  ui8_center ();
+  S_pause_ui = ui8_hold ();
+}
+
+static int
+pause_menu_update (int)
+{
+  ui8_update (S_pause_ui, 0, 0, 640, 400);
+  return 0;
+}
+
+static void
+pause_menu_draw (int)
+{
+  ui8_draw (S_pause_ui, 0, 0, 640, 400);
 }
 
 extern "C" void
@@ -320,6 +355,12 @@ session_draw (int)
 extern "C" int
 session_update (int)
 {
+
+  if (IsKeyPressed (KEY_ESCAPE))
+    {
+      screen_host_push (0, pause_menu_update, pause_menu_draw, NULL);
+    }
+
   S_vertical = 0;
   S_horizontal = 0;
 
