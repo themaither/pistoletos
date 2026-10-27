@@ -10,6 +10,7 @@
 #include <clibus.h>
 #include <dlf.h>
 #include <string.h>
+#include <screen_host.h>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -412,10 +413,10 @@ session_update (int)
           switch (S_triggers[i].M_type)
             {
             case TYPE_TRIGGER_NEXT:
-              S_done = 1;
+              screen_host_kill (1);
               break;
             case TYPE_TRIGGER_DEAD:
-              S_done = 2;
+              screen_host_kill (2);
               break;
             }
         }
@@ -506,5 +507,5 @@ session_update (int)
   S_player.M_y += S_player.M_dy;
   S_player.M_dy = 0;
 
-  return S_done;
+  return 0;
 }
