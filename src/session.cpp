@@ -350,6 +350,8 @@ session_init ()
 extern "C" void
 autodep_session_init (void)
 {
+  autodep_dlf_init ();
+
   if (S_autodep_load_counter == 0)
     session_init ();
 

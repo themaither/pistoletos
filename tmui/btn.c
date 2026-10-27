@@ -4,12 +4,100 @@
 
 #include <raylib.h>
 #include <math.h>
+#include <clibus.h>
+#include <dlf.h>
+#include <string.h>
+
+static int S_autodep_load_counter = 0;
 
 static int press = -1;
 static int pressed = 0;
 static int abadoned = 0;
 
+static int M_emulated_press = 0;
+static int M_emulated_direction = -1;
+
 int mouse = 0;
+
+static void
+cli ()
+{
+  const char *field;
+  float number;
+
+  field = dlgets ();
+  if (!field)
+    {
+      dlf_errorf ("Expected more fields. Type 'btn help' for more info.");
+      return;
+    }
+  else if (strcmp (field, "help") == 0)
+    {
+      puts (".. User input emulation ..");
+      puts ("btn press --- Press a button");
+      puts ("btn left  |");
+      puts ("btn up    |");
+      puts ("btn down  |");
+      puts ("btn right | --- Press direction button");
+    }
+  else if (strcmp (field, "press") == 0)
+    {
+      M_emulated_press = 1;
+      return;
+    }
+  else if (strcmp (field, "left") == 0)
+    {
+      M_emulated_direction = BTN_DIRECTION_LEFT;
+      return;
+    }
+  else if (strcmp (field, "up") == 0)
+    {
+      M_emulated_direction = BTN_DIRECTION_UP;
+      return;
+    }
+  else if (strcmp (field, "down") == 0)
+    {
+      M_emulated_direction = BTN_DIRECTION_DOWN;
+      return;
+    }
+  else if (strcmp (field, "right") == 0)
+    {
+      M_emulated_direction = BTN_DIRECTION_RIGHT;
+      return;
+    }
+  else
+    {
+      dlf_errorf ("Unrecognized title directive '%s'. Type 'level help' for more info.",
+                  field);
+      return;
+    }
+}
+
+void
+Btn_init (void)
+{
+  clibus_doc ("   User input emulation");
+  clibus_usage ("btn [COMMAND]...");
+  clibus_push ("btn", cli);
+}
+
+void
+autodep_Btn_init (void)
+{
+  autodep_dlf_init ();
+
+  if (S_autodep_load_counter == 0)
+    Btn_init ();
+
+  ++S_autodep_load_counter;
+}
+
+void
+BtnReadEvents_early (void)
+{
+  M_emulated_direction = -1;
+  M_emulated_press = 0;
+}
 
 void
 BtnReadEvents (void)
@@ -69,6 +157,11 @@ UsingMouse (void)
 int
 IsBtnPressed (void)
 {
+  if (M_emulated_press)
+    {
+      M_emulated_press = 0;
+      return 1;
+    }
   return pressed;
 }
 
@@ -99,6 +192,11 @@ BtnAbort (void)
 int
 IsDirectionPressed (int direction)
 {
+  if (M_emulated_direction != -1 && M_emulated_direction == direction)
+    {
+      return 1;
+    }
+
   switch (direction)
     {
     case BTN_DIRECTION_LEFT:

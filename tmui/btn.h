@@ -11,8 +11,14 @@ extern "C"
 
 extern int mouse;
 
+void Btn_init (void);
+void autodep_Btn_init (void);
+
 /* should be called every frame before IsBtnPressed and IsBtnDown */
 void BtnReadEvents (void);
+
+/* Should be called before command processing */
+void BtnReadEvents_early (void);
 
 /* only registers if button was released after being pressed */
 int  IsBtnPressed (void);

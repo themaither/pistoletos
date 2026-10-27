@@ -97,6 +97,7 @@ void
 autodep_title_init (void)
 {
   autodep_level_select_init ();
+  autodep_dlf_init ();
 
   if (S_autodep_load_counter == 0)
     title_init ();

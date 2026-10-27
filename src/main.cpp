@@ -113,6 +113,7 @@ main (int argc, char **argv)
 
 #ifdef PROFILE_POSIX
   autodep_dlf_init ();
+  autodep_Btn_init ();
 
   dlf_async ();
 #endif
@@ -130,6 +131,7 @@ main (int argc, char **argv)
 
   while (!WindowShouldClose ())
     {
+      BtnReadEvents_early ();
 #ifdef PROFILE_POSIX
       if (cli () != 0)
         break;
