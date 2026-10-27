@@ -413,9 +413,11 @@ session_update (int)
           switch (S_triggers[i].M_type)
             {
             case TYPE_TRIGGER_NEXT:
+              session_reset ();
               screen_host_kill (1);
               break;
             case TYPE_TRIGGER_DEAD:
+              session_reset ();
               screen_host_kill (2);
               break;
             }
