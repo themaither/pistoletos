@@ -16,6 +16,12 @@ no_level (void)
 }
 
 static void
+back (void)
+{
+  screen_host_pop ();
+}
+
+static void
 level_1 (void)
 {
 #include <test.lvl.h>
@@ -46,6 +52,10 @@ level_select_init (void)
 
         ui8_text ("Level 2");
         ui8_action (level_2);
+      ui8_button ();
+
+        ui8_text ("<-- Go Back");
+        ui8_action (back);
       ui8_button ();
 
     ui8_stack ();
