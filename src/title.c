@@ -15,6 +15,12 @@ play (int)
   screen_host_push (0, level_select_update, level_select_draw, NULL);
 }
 
+static void
+quit (int)
+{
+  CloseWindow ();
+}
+
 void
 title_init (void)
 {
@@ -23,8 +29,11 @@ title_init (void)
         ui8_text ("Play");
         ui8_action (play, 0);
       ui8_button ();
+#ifndef PROFILE_WEB
         ui8_text ("Quit");
+        ui8_action (quit, 0);
       ui8_button ();
+#endif
     ui8_stack ();
   ui8_center ();
   S_control = ui8_hold ();
