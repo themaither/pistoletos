@@ -137,6 +137,7 @@ ui8_button (void)
 {
   ui8::button_container btn;
   btn.M_control = S_controls.pop ();
+  btn.M_action  = S_action;
   S_buttons.push (btn);
   S_controls.push (&S_buttons.top ());
   args_reset ();
