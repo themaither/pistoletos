@@ -5,8 +5,7 @@ bin_PROGRAMS = pistoletos
 pistoletos_SOURCES = main.cpp \
                      session.cpp session.h \
                      title.c title.h \
-                     level_select.c level_select.h \
-                     screen_host.cpp screen_host.h
+                     level_select.c level_select.h
 
 BUILT_SOURCES = test.lvl.h hard_1.lvl.h
 CLEANFILES = test.lvl.h hard_1.lvl.h
