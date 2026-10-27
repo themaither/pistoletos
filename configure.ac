@@ -64,7 +64,7 @@ AS_IF([test "x$PROFILE" = "xweb"],
 
     AC_DEFINE([TMLIB_OPTBUS], [0], [Disable or enable tmlib optbus library.])
 
-    [RAYLIB_CFLAGS="-I../raylib/src"]
+    [RAYLIB_CFLAGS="-I../../raylib/src"]
     [RAYLIB_LIBS="-L../raylib/raylib -lraylib"]
     AC_SUBST([RAYLIB_CFLAGS])
     AC_SUBST([RAYLIB_LIBS])

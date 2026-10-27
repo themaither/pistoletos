@@ -446,13 +446,6 @@ dlnext_async (void)
 
   if (r < 0 && errno != EINTR)
     {
-      perror ("rltest: select");
-
-      if (handler_installed)
-        {
-          rl_callback_handler_remove ();
-          handler_installed = 0;
-        }
       return DLNEXT_ERROR;
     }
 
