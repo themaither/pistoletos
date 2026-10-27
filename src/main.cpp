@@ -131,7 +131,6 @@ main (int argc, char **argv)
 
   while (!WindowShouldClose ())
     {
-      BtnReadEvents_early ();
 #ifdef PROFILE_POSIX
       if (cli () != 0)
         break;

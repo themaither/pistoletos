@@ -15,7 +15,10 @@ static int pressed = 0;
 static int abadoned = 0;
 
 static int M_emulated_press = 0;
-static int M_emulated_direction = -1;
+static int M_emulated_left = 0;
+static int M_emulated_up = 0;
+static int M_emulated_down = 0;
+static int M_emulated_right = 0;
 static int M_emulated_esc = 0;
 
 int mouse = 0;
@@ -54,27 +57,27 @@ cli ()
     }
   else if (strcmp (field, "left") == 0)
     {
-      M_emulated_direction = BTN_DIRECTION_LEFT;
+      M_emulated_left = 1;
       return;
     }
   else if (strcmp (field, "up") == 0)
     {
-      M_emulated_direction = BTN_DIRECTION_UP;
+      M_emulated_up = 1;
       return;
     }
   else if (strcmp (field, "down") == 0)
     {
-      M_emulated_direction = BTN_DIRECTION_DOWN;
+      M_emulated_down = 1;
       return;
     }
   else if (strcmp (field, "right") == 0)
     {
-      M_emulated_direction = BTN_DIRECTION_RIGHT;
+      M_emulated_right = 1;
       return;
     }
   else
     {
-      dlf_errorf ("Unrecognized title directive '%s'. Type 'level help' for more info.",
+      dlf_errorf ("Unrecognized directive '%s'. Type 'btn help' for more info.",
                   field);
       return;
     }
@@ -97,13 +100,6 @@ autodep_Btn_init (void)
     Btn_init ();
 
   ++S_autodep_load_counter;
-}
-
-void
-BtnReadEvents_early (void)
-{
-  M_emulated_direction = -1;
-  M_emulated_press = 0;
 }
 
 void
@@ -199,20 +195,35 @@ BtnAbort (void)
 int
 IsDirectionPressed (int direction)
 {
-  if (M_emulated_direction != -1 && M_emulated_direction == direction)
-    {
-      return 1;
-    }
-
   switch (direction)
     {
     case BTN_DIRECTION_LEFT:
+      if (M_emulated_left)
+        {
+          M_emulated_left = 0;
+          return 1;
+        }
       return IsKeyPressed (KEY_A) || IsKeyPressed (KEY_LEFT);
     case BTN_DIRECTION_DOWN:
+      if (M_emulated_down)
+        {
+          M_emulated_down = 0;
+          return 1;
+        }
       return IsKeyPressed (KEY_S) || IsKeyPressed (KEY_DOWN);
     case BTN_DIRECTION_UP:
+      if (M_emulated_up)
+        {
+          M_emulated_up = 0;
+          return 1;
+        }
       return IsKeyPressed (KEY_W) || IsKeyPressed (KEY_UP);
     case BTN_DIRECTION_RIGHT:
+      if (M_emulated_right)
+        {
+          M_emulated_right = 0;
+          return 1;
+        }
       return IsKeyPressed (KEY_D) || IsKeyPressed (KEY_RIGHT);
     }
 }
