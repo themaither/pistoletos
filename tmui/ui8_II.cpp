@@ -333,9 +333,9 @@ ui8::stack::min_request (int *req_width, int *req_height)
     {
       M_controls[i]->min_request(&width, &height);
       twidth = max (twidth, width);
-      theight += height;
+      theight = max (theight, height);
     }
 
   *req_width = twidth;
-  *req_height = theight;
+  *req_height = theight * M_controls.size ();
 }
