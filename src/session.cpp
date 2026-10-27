@@ -11,6 +11,7 @@
 #include <dlf.h>
 #include <string.h>
 #include <screen_host.h>
+#include <btn.h>
 
 static int S_autodep_load_counter = 0;
 
@@ -384,7 +385,7 @@ session_draw (int)
 extern "C" int
 session_update (int)
 {
-  if (IsKeyPressed (KEY_ESCAPE))
+  if (IsEscapePressed ())
     {
       screen_host_push (0, pause_menu_update, pause_menu_draw, NULL);
     }

@@ -36,6 +36,8 @@ enum {
   BTN_DIRECTION_RIGHT
 };
 
+int IsEscapePressed (void);
+
 /* should be called when you move focus out of a thing you clicked */
 void BtnAbort (void);
 

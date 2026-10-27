@@ -16,6 +16,7 @@ static int abadoned = 0;
 
 static int M_emulated_press = 0;
 static int M_emulated_direction = -1;
+static int M_emulated_esc = 0;
 
 int mouse = 0;
 
@@ -35,6 +36,7 @@ cli ()
     {
       puts (".. User input emulation ..");
       puts ("btn press --- Press a button");
+      puts ("btn esc --- Press escape");
       puts ("btn left  |");
       puts ("btn up    |");
       puts ("btn down  |");
@@ -43,6 +45,11 @@ cli ()
   else if (strcmp (field, "press") == 0)
     {
       M_emulated_press = 1;
+      return;
+    }
+  else if (strcmp (field, "esc") == 0)
+    {
+      M_emulated_esc = 1;
       return;
     }
   else if (strcmp (field, "left") == 0)
@@ -208,4 +215,15 @@ IsDirectionPressed (int direction)
     case BTN_DIRECTION_RIGHT:
       return IsKeyPressed (KEY_D) || IsKeyPressed (KEY_RIGHT);
     }
+}
+
+int
+IsEscapePressed (void)
+{
+  if (M_emulated_esc)
+    {
+      M_emulated_esc = 0;
+      return 1;
+    }
+  return IsKeyPressed (KEY_ESCAPE);
 }
