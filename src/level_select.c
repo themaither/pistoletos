@@ -29,7 +29,7 @@ level (int note)
 static void
 back (int)
 {
-  screen_host_pop ();
+  screen_host_kill (1);
 }
 
 void

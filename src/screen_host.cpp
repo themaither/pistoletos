@@ -36,6 +36,15 @@ void screen_host_pop (void)
 }
 
 extern "C"
+void screen_host_kill (int result)
+{
+  screen_host_pop ();
+  if (M_screens.size () != 0)
+    if (M_screens.back ().signal)
+      M_screens.back ().signal (M_screens.back ().descriptor, result);
+}
+
+extern "C"
 void screen_host_update (void)
 {
   M_popped = 0;
@@ -45,12 +54,7 @@ void screen_host_update (void)
   int result = M_screens.back ().update (M_screens.back ().descriptor);
 
   if (result != 0)
-    {
-      screen_host_pop ();
-      if (M_screens.size () != 0)
-        if (M_screens.back ().signal)
-          M_screens.back ().signal (M_screens.back ().descriptor, result);
-    }
+    screen_host_kill (result);
 }
 
 extern "C"

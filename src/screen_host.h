@@ -17,6 +17,7 @@ void screen_host_push (int desc,
                        void (*signal)(int, int));
 
 void screen_host_pop  (void);
+void screen_host_kill  (int);
 
 void screen_host_update (void);
 void screen_host_draw   (void);
