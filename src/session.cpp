@@ -382,6 +382,77 @@ session_draw (int)
     }
 }
 
+static Vector2
+CheckCollisionRecsPro (Rectangle rec1, Rectangle rec2)
+{
+  Rectangle intersection = GetCollisionRec (rec1, rec2);
+
+  Vector2 result;
+  if (!CheckCollisionRecs (rec1, rec2))
+    {
+      result.x = 0;
+      result.y = 0;
+      return result;
+    }
+
+  Vector2 rec1_center = { rec1.x + rec1.width / 2, rec1.y + rec1.height / 2};
+  Vector2 rec2_center = { rec2.x + rec2.width / 2, rec2.y + rec2.height / 2};
+
+  if (intersection.width < intersection.height)
+    {
+      result.x = intersection.width;
+      if (rec2_center.x - rec1_center.x < 0)
+        result.x = -result.x;
+      result.y = 0;
+      return result;
+    }
+  else
+    {
+      result.x = 0;
+      result.y = intersection.height;
+      if (rec2_center.y - rec1_center.y < 0)
+        result.y = -result.y;
+      return result;
+    }
+}
+static void
+collision_system_ULTRA (float sta_x, float sta_y, float sta_width, float sta_height,
+                        float dyn_x, float dyn_y, float dyn_width, float dyn_height,
+                        float dyn_dx, float dyn_dy, float *xcols, float *ycols)
+{
+  Rectangle wall;
+  Rectangle player;
+  wall.x = sta_x - sta_width / 2;
+  wall.y = sta_y - sta_height / 2;
+  wall.width = sta_width;
+  wall.height = sta_height;
+  player.x = dyn_x - dyn_width / 2;
+  player.y = dyn_y - dyn_height / 2;
+  player.width = dyn_width;
+  player.height = dyn_height;
+
+  player.x += dyn_dx;
+  Vector2 result_x = CheckCollisionRecsPro (wall, player);
+  player.x -= dyn_dx;
+
+  player.y += dyn_dy;
+  Vector2 result_y = CheckCollisionRecsPro (wall, player);
+  player.y -= dyn_dy;
+
+  *xcols = 0.f;
+  *ycols = 0.f;
+
+  if (result_y.y != 0)
+    {
+      *ycols = result_y.y;
+    }
+
+  if (result_x.x != 0)
+    {
+      *xcols = result_x.x;
+    }
+}
+
 extern "C" int
 session_update (int)
 {
@@ -556,17 +627,56 @@ session_update (int)
      the easiest collision system that i know, and also the jankiest. */
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
-      S_player.M_dx = collision_2rects (S_player.M_x, S_player.M_y,
-                                        S_player.M_width, S_player.M_height,
-                                        S_walls[i].M_x, S_walls[i].M_y,
-                                        S_walls[i].M_width, S_walls[i].M_height,
-                                        S_player.M_dx);
+      float colx = 0.f;
+      float coly = 0.f;
 
-      S_player.M_dy = collision_2rects (S_player.M_y, S_player.M_x,
-                                        S_player.M_height, S_player.M_width,
-                                        S_walls[i].M_y, S_walls[i].M_x,
-                                        S_walls[i].M_height, S_walls[i].M_width,
-                                        S_player.M_dy);
+      collision_system_ULTRA (S_walls[i].M_x, S_walls[i].M_y, S_walls[i].M_width, S_walls[i].M_height,
+                              S_player.M_x, S_player.M_y, 20, 20,
+                              S_player.M_dx, S_player.M_dy, &colx, &coly);
+
+      if (colx != 0.f)
+        {
+          S_player.M_x += colx;
+          S_player.M_sx = 0;
+        }
+
+      if (coly != 0.f)
+        {
+          S_player.M_y += coly;
+          S_player.M_sy = 0;
+        }
+      /*
+      Rectangle wall;
+      Rectangle player;
+      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
+      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
+      wall.width = S_walls[i].M_width;
+      wall.height = S_walls[i].M_height;
+      player.x = S_player.M_x - 10;
+      player.y = S_player.M_y - 10;
+      player.width = 20;
+      player.height = 20;
+
+      player.x += S_player.M_dx;
+      Vector2 result_x = CheckCollisionRecsPro (wall, player);
+      player.x -= S_player.M_dx;
+
+      player.y += S_player.M_dy;
+      Vector2 result_y = CheckCollisionRecsPro (wall, player);
+      player.y -= S_player.M_dy;
+
+      if (result_y.y != 0)
+        {
+          S_player.M_y += result_y.y;
+          S_player.M_sy = 0;
+        }
+
+      if (result_x.x != 0)
+        {
+          S_player.M_x += result_x.x;
+          S_player.M_sx = 0;
+        }
+      */
     }
 
   /* Very cheesy, but seems to work._. */
