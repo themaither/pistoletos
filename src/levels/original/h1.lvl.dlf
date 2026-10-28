@@ -1,0 +1,163 @@
+level x 60
+level y 350
+level width 20
+level height 20
+level tag player
+level mkrectangle
+level x -20
+level y -20
+level width 20
+level height 20
+level tag p_background_sprite
+level data bg0
+level mkrectangle
+level x 215
+level y 170
+level width 30
+level height 220
+level tag wall
+level mkrectangle
+level x 215
+level y 370
+level width 30
+level height 120
+level tag wall
+level mkrectangle
+level x 195
+level y 235
+level width 30
+level height 10
+level tag wall
+level mkrectangle
+level x 190
+level y 155
+level width 60
+level height 10
+level tag wall
+level mkrectangle
+level x 215
+level y 10
+level width 30
+level height 40
+level tag wall
+level mkrectangle
+level x 50
+level y 385
+level width 100
+level height 30
+level tag wall
+level mkrectangle
+level x 40
+level y 240
+level width 80
+level height 120
+level tag wall
+level mkrectangle
+level x 50
+level y 120
+level width 100
+level height 120
+level tag wall
+level mkrectangle
+level x 60
+level y 15
+level width 120
+level height 90
+level tag wall
+level mkrectangle
+level x 595
+level y 180
+level width 90
+level height 20
+level tag wall
+level mkrectangle
+level x 610
+level y 215
+level width 60
+level height 50
+level tag wall
+level mkrectangle
+level x 620
+level y 320
+level width 40
+level height 160
+level tag wall
+level mkrectangle
+level x 570
+level y 35
+level width 140
+level height 70
+level tag wall
+level mkrectangle
+level x 315
+level y 0
+level width 170
+level height 20
+level tag wall
+level mkrectangle
+level x 350
+level y 185
+level width 40
+level height 90
+level tag wall
+level mkrectangle
+level x 355
+level y 315
+level width 30
+level height 170
+level tag wall
+level mkrectangle
+level x 525
+level y 100
+level width 50
+level height 60
+level tag wall
+level mkrectangle
+level x 480
+level y 10
+level width 40
+level height 60
+level tag wall
+level mkrectangle
+level x 510
+level y 245
+level width 20
+level height 50
+level tag wall
+level mkrectangle
+level x 515
+level y 345
+level width 10
+level height 150
+level tag wall
+level mkrectangle
+level x -5
+level y 335
+level width 10
+level height 90
+level tag wall
+level mkrectangle
+level x 350
+level y 75
+level width 20
+level height 130
+level tag wall_breakable
+level mkrectangle
+level x 335
+level y 45
+level width 10
+level height 30
+level tag wall
+level mkrectangle
+level x 665
+level y 120
+level width 50
+level height 100
+level tag trigger_next
+level mkrectangle
+level x 325
+level y 490
+level width 910
+level height 60
+level tag trigger_dead
+level mkrectangle

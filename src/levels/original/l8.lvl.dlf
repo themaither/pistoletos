@@ -1,0 +1,54 @@
+level x 400
+level y 200
+level width 20
+level height 20
+level tag player
+level mkrectangle
+level x 330
+level y 480
+level width 1000
+level height 140
+level tag trigger_dead
+level mkrectangle
+level x 365
+level y 195
+level width 30
+level height 190
+level tag wall_breakable
+level mkrectangle
+level x 140
+level y 235
+level width 180
+level height 30
+level tag wall
+level mkrectangle
+level x 400
+level y 245
+level width 40
+level height 50
+level tag wall
+level mkrectangle
+level x 295
+level y 195
+level width 30
+level height 190
+level tag wall_breakable
+level mkrectangle
+level x 50
+level y 310
+level width 100
+level height 180
+level tag wall
+level mkrectangle
+level x 400
+level y 335
+level width 20
+level height 130
+level tag wall
+level mkrectangle
+level x -70
+level y 120
+level width 140
+level height 240
+level tag trigger_next
+level mkrectangle
