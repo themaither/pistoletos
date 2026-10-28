@@ -18,6 +18,7 @@ void ui8_center ();
 void ui8_border ();
 void ui8_begin_stack ();
 void ui8_stack ();
+void ui8_hstack ();
 
 /* Parameters */
 void ui8_action (void (*)(int), int note);

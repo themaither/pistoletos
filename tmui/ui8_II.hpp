@@ -96,6 +96,19 @@ struct stack : public ui8::control
   void min_request (int *req_width, int *req_height) override;
 };
 
+struct hstack : public ui8::control
+{
+  std::vector<ui8::control *> M_controls;
+  std::vector<int> M_selids;
+  int M_whaton = 0;
+  int M_whaton_cap = 0;
+
+  void push (ui8::control &control);
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
 } /* namespace ui8 */
 
 #endif /* UI8_II_HPP_INCLUDED */

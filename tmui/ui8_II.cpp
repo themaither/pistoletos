@@ -339,3 +339,106 @@ ui8::stack::min_request (int *req_width, int *req_height)
   *req_width = twidth;
   *req_height = theight * M_controls.size ();
 }
+
+void
+ui8::hstack::push (ui8::control &control)
+{
+  M_controls.push_back (&control);
+  if (control.interactive ())
+    {
+      M_selids.push_back (M_whaton_cap);
+      ++M_whaton_cap;
+    }
+  else
+    {
+      M_selids.push_back (-1);
+    }
+}
+
+void
+ui8::hstack::draw (int x, int y, int width, int height)
+{
+  int selected = ui8::selected;
+  ui8::selected = 0;
+
+  int xofs = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      if (selected && M_whaton == M_selids[i])
+        {
+          ui8::selected = 1;
+        }
+      M_controls[i]->draw(x + xofs, y, width / M_controls.size (), height);
+      ui8::selected = 0;
+      xofs += width / M_controls.size ();
+    }
+}
+
+void
+ui8::hstack::update (int x, int y, int width, int height)
+{
+  int selected = ui8::selected;
+  ui8::selected = 0;
+
+  int xofs = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      if (UsingMouse ())
+        {
+          int mx = GetMouseX ();
+          int my = GetMouseY ();
+
+          if (mx >= x + xofs && mx <= x + xofs + width / M_controls.size ())
+            if (my >= y && my <= y + height)
+            {
+              M_whaton = M_selids[i];
+            }
+        }
+
+      if (selected && M_whaton == M_selids[i])
+        {
+          ui8::selected = 1;
+        }
+
+      M_controls[i]->update(x + xofs, y, width / M_controls.size (), height);
+      ui8::selected = 0;
+
+      xofs += width / M_controls.size ();
+    }
+
+  if (IsDirectionPressed (BTN_DIRECTION_DOWN))
+    {
+      BtnAbort ();
+      ++M_whaton;
+    }
+
+  if (IsDirectionPressed (BTN_DIRECTION_UP))
+    {
+      BtnAbort ();
+      --M_whaton;
+    }
+
+  M_whaton = clamp (M_whaton, 0, M_whaton_cap - 1);
+}
+
+void
+ui8::hstack::min_request (int *req_width, int *req_height)
+{
+  int width;
+  int height;
+
+  int twidth = 0;
+  int theight = 0;
+
+  for (size_t i = 0; i < M_controls.size (); ++i)
+    {
+      M_controls[i]->min_request(&width, &height);
+      twidth = max (twidth, width);
+      theight = max (theight, height);
+    }
+
+  *req_width = twidth * M_controls.size ();;
+  *req_height = theight;
+}

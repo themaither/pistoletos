@@ -19,10 +19,52 @@ level (int note)
     case 0:
       break;
     case 1:
-#include <test.lvl.h>
+#include <l1.lvl.h>
       break;
     case 2:
-#include <hard_1.lvl.h>
+#include <l2.lvl.h>
+      break;
+    case 3:
+#include <l3.lvl.h>
+      break;
+    case 4:
+#include <l4.lvl.h>
+      break;
+    case 5:
+#include <l5.lvl.h>
+      break;
+    case 6:
+#include <l6.lvl.h>
+      break;
+    case 7:
+#include <l7.lvl.h>
+      break;
+    case 8:
+#include <l8.lvl.h>
+      break;
+    case 9:
+#include <l9.lvl.h>
+      break;
+    case 10:
+#include <l10.lvl.h>
+      break;
+    case 11:
+#include <l11.lvl.h>
+      break;
+    case 101:
+#include <h1.lvl.h>
+      break;
+    case 102:
+#include <h2.lvl.h>
+      break;
+    case 103:
+#include <h3.lvl.h>
+      break;
+    case 104:
+#include <h4.lvl.h>
+      break;
+    case 105:
+#include <h5.lvl.h>
       break;
     }
   screen_host_push (0, session_update, session_draw, NULL);
@@ -39,25 +81,87 @@ level_select_init (void)
 {
     ui8_begin_stack ();
 
-      ui8_text ("Select level");
+      ui8_begin_stack ();
+        ui8_text ("Select level");
 
-        ui8_text ("Do not load level");
-        ui8_action (level, 0);
-      ui8_button ();
+          ui8_text ("Do not load level");
+          ui8_action (level, 0);
+        ui8_button ();
 
-        ui8_text ("Level 1");
-        ui8_action (level, 1);
-      ui8_button ();
+          ui8_text ("Level 1");
+          ui8_action (level, 1);
+        ui8_button ();
 
-        ui8_text ("Level 2");
-        ui8_action (level, 2);
-      ui8_button ();
+          ui8_text ("Level 2");
+          ui8_action (level, 2);
+        ui8_button ();
 
-        ui8_text ("<-- Go Back");
-        ui8_action (back, 0);
-      ui8_button ();
+          ui8_text ("Level 3");
+          ui8_action (level, 3);
+        ui8_button ();
 
-    ui8_stack ();
+          ui8_text ("Level 4");
+          ui8_action (level, 4);
+        ui8_button ();
+
+          ui8_text ("Level 5");
+          ui8_action (level, 5);
+        ui8_button ();
+
+          ui8_text ("Level 6");
+          ui8_action (level, 6);
+        ui8_button ();
+
+          ui8_text ("Level 7");
+          ui8_action (level, 7);
+        ui8_button ();
+      ui8_stack ();
+
+      ui8_begin_stack ();
+          ui8_text ("Level 8");
+          ui8_action (level, 8);
+        ui8_button ();
+
+          ui8_text ("Level 9");
+          ui8_action (level, 9);
+        ui8_button ();
+
+          ui8_text ("Level 10");
+          ui8_action (level, 10);
+        ui8_button ();
+
+          ui8_text ("Level 11");
+          ui8_action (level, 11);
+        ui8_button ();
+
+          ui8_text ("Hard 1");
+          ui8_action (level, 101);
+        ui8_button ();
+
+          ui8_text ("Hard 2");
+          ui8_action (level, 102);
+        ui8_button ();
+
+          ui8_text ("Hard 3");
+          ui8_action (level, 103);
+        ui8_button ();
+      ui8_stack ();
+
+      ui8_begin_stack ();
+          ui8_text ("Hard 4");
+          ui8_action (level, 104);
+        ui8_button ();
+
+          ui8_text ("Hard 5");
+          ui8_action (level, 105);
+        ui8_button ();
+
+          ui8_text ("<-- Go Back");
+          ui8_action (back, 0);
+        ui8_button ();
+      ui8_stack ();
+
+    ui8_hstack ();
   ui8_center ();
   S_top = ui8_hold ();
 }
