@@ -645,38 +645,6 @@ session_update (int)
           S_player.M_y += coly;
           S_player.M_sy = 0;
         }
-      /*
-      Rectangle wall;
-      Rectangle player;
-      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
-      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
-      wall.width = S_walls[i].M_width;
-      wall.height = S_walls[i].M_height;
-      player.x = S_player.M_x - 10;
-      player.y = S_player.M_y - 10;
-      player.width = 20;
-      player.height = 20;
-
-      player.x += S_player.M_dx;
-      Vector2 result_x = CheckCollisionRecsPro (wall, player);
-      player.x -= S_player.M_dx;
-
-      player.y += S_player.M_dy;
-      Vector2 result_y = CheckCollisionRecsPro (wall, player);
-      player.y -= S_player.M_dy;
-
-      if (result_y.y != 0)
-        {
-          S_player.M_y += result_y.y;
-          S_player.M_sy = 0;
-        }
-
-      if (result_x.x != 0)
-        {
-          S_player.M_x += result_x.x;
-          S_player.M_sx = 0;
-        }
-      */
     }
 
   /* Very cheesy, but seems to work._. */
