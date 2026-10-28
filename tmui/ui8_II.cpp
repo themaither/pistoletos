@@ -10,7 +10,8 @@
 namespace ui8
 {
 
-int selected;
+int selected = 0;
+int handled = 0;
 
 }
 
@@ -305,15 +306,17 @@ ui8::stack::update (int x, int y, int width, int height)
       yofs += height / M_controls.size ();
     }
 
-  if (IsDirectionPressed (BTN_DIRECTION_DOWN))
+  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_DOWN))
     {
       BtnAbort ();
+      ui8::handled = 1;
       ++M_whaton;
     }
 
-  if (IsDirectionPressed (BTN_DIRECTION_UP))
+  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_UP))
     {
       BtnAbort ();
+      ui8::handled = 1;
       --M_whaton;
     }
 
@@ -408,15 +411,17 @@ ui8::hstack::update (int x, int y, int width, int height)
       xofs += width / M_controls.size ();
     }
 
-  if (IsDirectionPressed (BTN_DIRECTION_DOWN))
+  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_RIGHT))
     {
       BtnAbort ();
+      ui8::handled = 1;
       ++M_whaton;
     }
 
-  if (IsDirectionPressed (BTN_DIRECTION_UP))
+  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_LEFT))
     {
       BtnAbort ();
+      ui8::handled = 1;
       --M_whaton;
     }
 

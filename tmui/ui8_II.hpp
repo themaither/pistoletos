@@ -12,6 +12,7 @@ namespace ui8
 {
 
 extern int selected;
+extern int handled;
 
 struct control
 {
