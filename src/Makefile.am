@@ -1,3 +1,4 @@
+SUBDIRS = assets
 EXTRA_DIST = levels
 
 bin_PROGRAMS = pistoletos
@@ -23,6 +24,7 @@ pistoletos_CPPFLAGS = -g -I${srcdir} \
                 -I${srcdir}/../tm \
                 -I${srcdir}/../tmui \
                 -I../levels \
+                -Iassets \
                 $(READLINE_CFLAGS) \
                 -I${srcdir}/../lib -I../lib
 
@@ -32,12 +34,14 @@ pistoletos_LDADD = -lm $(HARD_LOCALE_LIB) $(LIBC32CONV) \
                -L../tmui -ltmui \
                -L../tm -ltm \
                -L../lib -lgnu \
+               -Lassets -lassets \
                $(READLINE_LIBS) \
                ${RAYLIB_LIBS}
 
 pistoletos_DEPENDENCIES = ${RAYLIB_DEPENDENCIES} \
                           ../tm/libtm.a \
-                          ../tmui/libtmui.a
+                          ../tmui/libtmui.a \
+                          assets/libassets.a
 
 ../raylib/raylib/libraylib.a :
 	emcmake cmake ${srcdir}/../raylib -B ../raylib

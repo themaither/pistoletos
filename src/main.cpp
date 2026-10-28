@@ -17,6 +17,17 @@
 
 #include <screen_host.h>
 #include <ui8_II.hpp>
+#include <assets/assets.h>
+
+
+static Texture2D
+LoadTextureFromMemory (unsigned char *data, int length)
+{
+  Image image = LoadImageFromMemory(".png", data, length);
+  Texture2D texture = LoadTextureFromImage (image);
+  UnloadImage (image);
+  return texture;
+}
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -93,6 +104,8 @@ cli ()
 
 static int whaton = 0;
 
+static Texture2D bg_texture;
+
 int
 main (int argc, char **argv)
 {
@@ -126,6 +139,8 @@ main (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
   SetExitKey (0);
 
+  bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
+
   autodep_title_init ();
   screen_host_push (0, title_update, title_draw, NULL);
 
@@ -142,7 +157,7 @@ main (int argc, char **argv)
       ui8::selected = 0;
 
       BeginDrawing ();
-      ClearBackground (BLUE);
+      DrawTexture (bg_texture, 0, 0, WHITE);
 
       ui8::selected = 1;
       screen_host_draw ();
