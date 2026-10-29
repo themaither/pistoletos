@@ -234,3 +234,15 @@ ui8_pressed (int idx)
 {
   return dynamic_cast<ui8::button_container *> (S_numerated.at (idx))->pressed ();
 }
+
+extern "C" void
+ui8_select (void)
+{
+  ui8::selected = 1;
+}
+
+extern "C" void
+ui8_deselect (void)
+{
+  ui8::selected = 0;
+}

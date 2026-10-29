@@ -13,12 +13,12 @@ extern "C"
 
 /* Controls. */
 void ui8_text (const char *text);
-void ui8_button ();
-void ui8_center ();
-void ui8_border ();
-void ui8_begin_stack ();
-void ui8_stack ();
-void ui8_hstack ();
+void ui8_button (void);
+void ui8_center (void);
+void ui8_border (void);
+void ui8_begin_stack (void);
+void ui8_stack (void);
+void ui8_hstack (void);
 
 /* Parameters */
 void ui8_action (void (*)(int), int note);
@@ -28,10 +28,12 @@ void ui8_light  (Color);
 void ui8_dark   (Color);
 
 /* Loops */
-int ui8_hold ();
+int ui8_hold (void);
 void ui8_update (int d, int x, int y, int width, int height);
 void ui8_draw (int d, int x, int y, int width, int height);
 void ui8_min_request (int *min_width, int *min_height);
+void ui8_select (void);
+void ui8_deselect (void);
 
 /* Queries */
 int ui8_pressed (int d);

@@ -14,6 +14,8 @@
 
 #include <screen_host.h>
 
+static int S_close_flag = 0;
+
 static void
 raylib_log (int level, const char *fmt, va_list ap)
 {
@@ -93,7 +95,6 @@ tmuilib_program_init (int argc, char **argv)
   autodep_Btn_init ();
   dlf_async ();
 
-
 #ifdef PROFILE_POSIX
   optbus_parse (argc, argv);
 #endif
@@ -114,6 +115,10 @@ tmuilib_loop (void (*update)(void), void (*draw)(void))
       BtnReadEvents ();
 
       update ();
+
+      if (S_close_flag)
+        break;
+
       BeginDrawing ();
       draw ();
       EndDrawing ();
@@ -123,5 +128,6 @@ tmuilib_loop (void (*update)(void), void (*draw)(void))
 void
 tmuilib_close ()
 {
+  S_close_flag = 1;
   CloseWindow ();
 }

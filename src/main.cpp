@@ -2,7 +2,7 @@
 
 #include <tmuiprogram.h>
 #include <raylib.h>
-#include <ui8_II.hpp>
+#include <ui8_II.h>
 #include <screen_host.h>
 #include <assets/assets.h>
 #include <title.h>
@@ -21,9 +21,9 @@ LoadTextureFromMemory (unsigned char *data, int length)
 static void
 update ()
 {
-  ui8::selected = 1;
+  ui8_select ();
   screen_host_update ();
-  ui8::selected = 0;
+  ui8_deselect ();
 }
 
 static void
@@ -31,9 +31,9 @@ draw ()
 {
   DrawTexture (bg_texture, 0, 0, WHITE);
 
-  ui8::selected = 1;
+  ui8_select ();
   screen_host_draw ();
-  ui8::selected = 0;
+  ui8_deselect ();
 }
 
 int
