@@ -18,15 +18,9 @@ LoadTextureFromMemory (unsigned char *data, int length)
   return texture;
 }
 
-static int S_control;
-
 static void
 update (void)
 {
-  ui8_select ();
-  ui8_update (S_control, 0, 0, 640, 400);
-  ui8_deselect ();
-
   screen_host_update ();
 }
 
@@ -34,10 +28,6 @@ static void
 draw (void)
 {
   DrawTexture (bg_texture, 0, 0, WHITE);
-
-  ui8_select ();
-  ui8_draw (S_control, 0, 0, 640, 400);
-  ui8_deselect ();
 
   screen_host_draw ();
 }
@@ -48,35 +38,14 @@ main (int argc, char **argv)
   int m;
   game_init (argc, argv);
 
-  ui8_begin_stack ();
-
-  ui8_begin_stack ();
-  ui8_text ("Hello world");
-  ui8_center ();
-  ui8_text ("1");
-  ui8_button ();
-  ui8_text ("2");
-  ui8_button ();
-  ui8_stack ();
-
-  ui8_begin_stack ();
-  ui8_text ("Hello world");
-  ui8_center ();
-  ui8_text ("1");
-  ui8_button ();
-  ui8_text ("2");
-  ui8_button ();
-  ui8_stack ();
-
-  ui8_hstack ();
-
-  ui8_center ();
-  S_control = ui8_hold ();
+  bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
 
   game_setdraw (draw);
   game_setupdate (update);
 
-  bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
+  autodep_title_init ();
+
+  screen_host_push (0, title_update, title_draw, NULL);
 
   game_loop ();
 
