@@ -52,9 +52,18 @@ void ui8_dark   (Color);
 
 /* Loops */
 int ui8_hold (void);
+
+/* Functions for controls got from 'ui8_hold' */
 void ui8_update (int d, int x, int y, int width, int height);
 void ui8_draw (int d, int x, int y, int width, int height);
 void ui8_min_request (int d, int *min_width, int *min_height);
+
+/* Functions for controls described in ui8_control_t */
+void ui8_cupdate (ui8_control_t, int x, int y, int width, int height);
+void ui8_cdraw (ui8_control_t, int x, int y, int width, int height);
+void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
+
+/* Does this control do important stuff on user input */
 void ui8_select (void);
 void ui8_deselect (void);
 

@@ -163,16 +163,6 @@ ui8_min_request (int idx, int *min_width, int *min_height)
 }
 
 extern "C" void
-ui8_center (void)
-{
-  ui8::center ctr;
-  ctr.M_control = S_controls.pop ();
-  S_centers.push (ctr);
-  S_controls.push (&S_centers.top ());
-  args_reset ();
-}
-
-extern "C" void
 ui8_border (void)
 {
   ui8::border ctr;
@@ -322,5 +312,34 @@ ui8_selected (void)
   return ui8::selected;
 }
 
+void
+ui8_cupdate (ui8_control_t control, int x, int y, int width, int height)
+{
+  if (control.M_update)
+    control.M_update (control.M_descriptor, x, y, width, height);
+}
+
+void
+ui8_cdraw (ui8_control_t control, int x, int y, int width, int height)
+{
+  if (control.M_draw)
+    control.M_draw (control.M_descriptor, x, y, width, height);
+}
+
+void
+ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
+{
+  if (control.M_min_request)
+    {
+      control.M_min_request (control.M_descriptor, min_width, min_height);
+    }
+  else
+    {
+      *min_width = 8;
+      *min_height = 8;
+    }
+}
+
 #include "ui8_II_button.hpp"
 #include "ui8_II_text.hpp"
+#include "ui8_II_center.hpp"
