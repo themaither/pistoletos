@@ -19,7 +19,7 @@ LoadTextureFromMemory (unsigned char *data, int length)
 }
 
 static void
-update ()
+update (void)
 {
   ui8_select ();
   screen_host_update ();
@@ -27,7 +27,7 @@ update ()
 }
 
 static void
-draw ()
+draw (void)
 {
   DrawTexture (bg_texture, 0, 0, WHITE);
 
@@ -41,12 +41,15 @@ main (int argc, char **argv)
 {
   game_init (argc, argv);
 
+  game_setdraw (draw);
+  game_setupdate (update);
+
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
 
   autodep_title_init ();
   screen_host_push (0, title_update, title_draw, NULL);
 
-  game_loop (update, draw);
+  game_loop ();
 
   game_close ();
 }

@@ -9,9 +9,13 @@ extern "C"
 {
 #endif
 
+
 void game_init (int argc, char **argv);
 
-void game_loop (void (*update)(void), void (*draw)(void));
+void game_setupdate (void (*update)(void));
+void game_setdraw (void (*draw)(void));
+
+void game_loop (void);
 
 void game_close (void);
 

@@ -16,6 +16,9 @@
 
 static int S_close_flag = 0;
 
+static void (*S_update)(void);
+static void (*S_draw)(void);
+
 static void
 raylib_log (int level, const char *fmt, va_list ap)
 {
@@ -105,7 +108,7 @@ game_init (int argc, char **argv)
 }
 
 void
-game_loop (void (*update)(void), void (*draw)(void))
+game_loop (void)
 {
   while (!WindowShouldClose ())
     {
@@ -114,23 +117,35 @@ game_loop (void (*update)(void), void (*draw)(void))
 #endif
       BtnReadEvents ();
 
-      update ();
+      S_update ();
 
       if (S_close_flag)
         break;
 
       BeginDrawing ();
-      draw ();
+      S_draw ();
       EndDrawing ();
     }
 }
 
 void
-game_close ()
+game_close (void)
 {
   if (S_close_flag)
     return;
 
   S_close_flag = 1;
   CloseWindow ();
+}
+
+void
+game_setupdate (void (*update)(void))
+{
+  S_update = update;
+}
+
+void
+game_setdraw (void (*draw)(void))
+{
+  S_draw = draw;
 }
