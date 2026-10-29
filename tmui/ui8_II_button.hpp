@@ -66,4 +66,5 @@ ui8_button (void)
     ui8_draw_fn (ui8_button_draw);
     ui8_min_request_fn (ui8_button_min_request);
   ui8_create (desc);
+  args_reset ();
 }

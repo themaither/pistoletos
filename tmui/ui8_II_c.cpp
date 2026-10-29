@@ -289,7 +289,8 @@ extern "C" ui8_control_t
 ui8_top (void)
 {
   ui8_control_t control;
-  ui8::custom *custom = dynamic_cast<ui8::custom *> (S_controls.top ());
+  ui8::control *top = S_controls.top ();
+  ui8::custom *custom = dynamic_cast<ui8::custom *> (top);
   control.M_descriptor = custom->M_descriptor;
   control.M_interactive = custom->M_interactive;
   control.M_update = custom->M_update;
