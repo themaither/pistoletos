@@ -60,6 +60,9 @@ void screen_host_update (void)
 extern "C"
 void screen_host_draw (void)
 {
+  if (M_screens.size () == 0)
+    return;
+
   if (M_popped)
     return;
 
