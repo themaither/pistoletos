@@ -1,0 +1,127 @@
+
+#include <config.h>
+
+#include <raylib.h>
+#include <optbus.h>
+#include <progmsg.h>
+#include <locale.h>
+#include <dlf.h>
+#include <btn.h>
+#include <imath.h>
+#include <math.h>
+#include <clibus.h>
+#include <string.h>
+
+#include <screen_host.h>
+
+static void
+raylib_log (int level, const char *fmt, va_list ap)
+{
+  switch (level)
+    {
+      case LOG_DEBUG:
+        break;
+      case LOG_INFO:
+        break;
+      case LOG_WARNING:
+        vprogmsg (fmt, ap);
+        break;
+      case LOG_ERROR:
+        vprogmsg (fmt, ap);
+        break;
+    }
+}
+
+#ifdef PROFILE_POSIX
+static int
+cli ()
+{
+  for (;;)
+    {
+      const char *field;
+      int result = dlnext ();
+
+      if (result == DLNEXT_EOF)
+        return 0;
+
+      if (result == DLNEXT_NOTAVAIL)
+        break;
+
+      field = dlgets ();
+
+      if (!field)
+        continue;
+
+      if (clibus_eval (field))
+        continue;
+
+      if (strcmp (field, "apropos") == 0 || strcmp (field, "help") == 0)
+        {
+          puts ("yield");
+          puts ("   Wait for the next game frame");
+          clibus_apropos ();
+          continue;
+        }
+
+      if (strcmp (field, "yield") == 0)
+        return 0;
+
+      dlf_errorf ("Unregonized command: '%s'. Run 'help' to list possible commands",
+                  field);
+    }
+
+  return 0;
+}
+#endif /* PROFILE_POSIX */
+
+void
+tmuilib_program_init (int argc, char **argv)
+{
+  progmsg_setname (argv[0]);
+  SetTraceLogCallback(raylib_log);
+
+  setlocale (LC_ALL, "");
+
+  autodep_dlf_init ();
+  autodep_optbus_init ();
+
+  optbus_push("interactive", "Show user friendly input prompt in console",
+              dlf_interactive);
+
+  optbus_push("noninteractive", "Disable interactive mode", dlf_noninteractive);
+
+  autodep_Btn_init ();
+  dlf_async ();
+
+
+#ifdef PROFILE_POSIX
+  optbus_parse (argc, argv);
+#endif
+
+  SetTargetFPS (60);
+  InitWindow (640, 400, PACKAGE_STRING);
+  SetExitKey (0);
+}
+
+void
+tmuilib_loop (void (*update)(void), void (*draw)(void))
+{
+  while (!WindowShouldClose ())
+    {
+#ifdef PROFILE_POSIX
+      cli ();
+#endif
+      BtnReadEvents ();
+
+      update ();
+      BeginDrawing ();
+      draw ();
+      EndDrawing ();
+    }
+}
+
+void
+tmuilib_close ()
+{
+  CloseWindow ();
+}
