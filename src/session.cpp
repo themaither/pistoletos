@@ -611,6 +611,7 @@ session_update (int)
 
               std::iter_swap (S_bullets.begin () + i, S_bullets.end () - 1);
               S_bullets.resize (S_bullets.size () - 1);
+              break;
             }
         }
     }
