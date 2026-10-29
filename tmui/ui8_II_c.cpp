@@ -79,17 +79,17 @@ static stack<int> S_stack_beginings;
 static stack<ui8::stack> S_stacks;
 static stack<ui8::hstack> S_hstacks;
 
-void (*S_action)(int) = NULL;
-int S_note = 0;
-Color S_accent  = BLUE;
-Color S_neutral = BLACK;
-Color S_light   = WHITE;
-Color S_dark    = BLACK;
+static void (*S_action)(int) = NULL;
+static int S_note = 0;
+static Color S_accent  = BLUE;
+static Color S_neutral = BLACK;
+static Color S_light   = WHITE;
+static Color S_dark    = BLACK;
 
-void (*S_update)(int, int, int, int, int) = NULL;
-void (*S_draw)(int, int, int, int, int) = NULL;
-void (*S_min_request)(int, int *, int *) = NULL;
-int S_interactive = 1;
+static void (*S_update)(int, int, int, int, int) = NULL;
+static void (*S_draw)(int, int, int, int, int) = NULL;
+static void (*S_min_request)(int, int *, int *) = NULL;
+static int S_interactive = 1;
 
 static void
 args_reset (void)
@@ -160,34 +160,6 @@ extern "C" void
 ui8_min_request (int idx, int *min_width, int *min_height)
 {
   S_numerated.at (idx)->min_request (min_width, min_height);
-}
-
-static void
-ui8_text_draw (int desc, int x, int y, int width, int height)
-{
-  S_texts.at (desc).draw (x, y, width, height);
-}
-
-static void
-ui8_text_min_request (int desc, int *mx, int *my)
-{
-  S_texts.at (desc).min_request (mx, my);
-}
-
-extern "C" void
-ui8_text (const char *txt)
-{
-  ui8::text text;
-  ui8::custom c;
-  text.set_text (txt);
-  int desc = S_texts.push (text);
-
-  ui8_noninteractive ();
-  ui8_draw_fn (ui8_text_draw);
-  ui8_min_request_fn (ui8_text_min_request);
-  ui8_create (desc);
-
-  args_reset ();
 }
 
 extern "C" void
@@ -351,3 +323,4 @@ ui8_selected (void)
 }
 
 #include "ui8_II_button.hpp"
+#include "ui8_II_text.hpp"
