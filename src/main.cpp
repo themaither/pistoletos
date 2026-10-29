@@ -49,6 +49,8 @@ main (int argc, char **argv)
   game_init (argc, argv);
 
   ui8_begin_stack ();
+
+  ui8_begin_stack ();
   ui8_text ("Hello world");
   ui8_center ();
   ui8_text ("1");
@@ -56,6 +58,18 @@ main (int argc, char **argv)
   ui8_text ("2");
   ui8_button ();
   ui8_stack ();
+
+  ui8_begin_stack ();
+  ui8_text ("Hello world");
+  ui8_center ();
+  ui8_text ("1");
+  ui8_button ();
+  ui8_text ("2");
+  ui8_button ();
+  ui8_stack ();
+
+  ui8_hstack ();
+
   ui8_center ();
   S_control = ui8_hold ();
 

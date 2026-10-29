@@ -72,8 +72,6 @@ static stack<ui8::control *> S_numerated;
 
 static stack<ui8::custom> S_customs;
 
-static stack<ui8::hstack> S_hstacks;
-
 static void (*S_action)(int) = NULL;
 static int S_note = 0;
 static Color S_accent  = BLUE;
@@ -155,29 +153,6 @@ extern "C" void
 ui8_min_request (int idx, int *min_width, int *min_height)
 {
   S_numerated.at (idx)->min_request (min_width, min_height);
-}
-
-extern "C" void
-ui8_hstack (void)
-{
-  /*
-  ui8::hstack st;
-  for (size_t i = S_stack_beginings.top (); i < S_controls.size (); ++i)
-    {
-      st.push (*S_controls.at (i));
-    }
-
-  while (S_controls.size () != S_stack_beginings.top ())
-    {
-      S_controls.pop ();
-    }
-
-  S_stack_beginings.pop ();
-
-  S_hstacks.push (st);
-  S_controls.push (&S_hstacks.top ());
-  args_reset ();
-  */
 }
 
 extern "C" int
