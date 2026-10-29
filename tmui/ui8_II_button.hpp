@@ -20,8 +20,7 @@ ui8_button_update (int desc, int x, int y, int width, int height)
       S_c_buttons.at (desc).M_action (S_c_buttons.at (desc).M_note);
     }
 
-  if (control.M_update)
-    control.M_update (control.M_descriptor, x + 4, y + 4, width - 8, height - 8);
+  ui8_cupdate (control, x + 4, y + 4, width - 8, height - 8);
 }
 
 static void
@@ -36,8 +35,7 @@ ui8_button_draw (int desc, int x, int y, int width, int height)
   else
     DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_neutral, WHITE, BLACK);
 
-  if (control.M_draw)
-    control.M_draw (control.M_descriptor, x + 4, y + 4, width - 8, height - 8);
+  ui8_cdraw (control, x + 4, y + 4, width - 8, height - 8);
 }
 
 static void
@@ -48,8 +46,7 @@ ui8_button_min_request (int desc, int *mx, int *my)
   int width = 0;
   int height = 0;
 
-  if (control.M_min_request)
-    control.M_min_request(control.M_descriptor, &width, &height);
+  ui8_cmin_request (control, &width, &height);
 
   *mx = width + 8;
   *my = height + 8;
