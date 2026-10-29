@@ -58,6 +58,10 @@ ui8_center (void)
   struct center btn;
   btn.M_control = ui8_pop ();
   int desc = S_c_centers.push (btn);
+    if (btn.M_control.M_interactive)
+      ui8_interactive ();
+    else
+      ui8_noninteractive ();
     ui8_update_fn (ui8_center_update);
     ui8_draw_fn (ui8_center_draw);
     ui8_min_request_fn (ui8_center_min_request);

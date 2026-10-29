@@ -38,7 +38,11 @@ typedef struct {
 
 ui8_control_t ui8_top (void);
 ui8_control_t ui8_pop (void);
-int ui8_selected (void);
+
+int           ui8_iter_mark (void);
+void          ui8_iter_begin (int mark);
+ui8_control_t ui8_iter_next (void);
+void          ui8_iter_kill (int mark);
 
 /* Custom control */
 void ui8_create (int desc);
@@ -66,6 +70,7 @@ void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
 /* Does this control do important stuff on user input */
 void ui8_select (void);
 void ui8_deselect (void);
+int ui8_selected (void);
 
 /* Queries */
 int ui8_pressed (int d);

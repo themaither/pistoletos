@@ -6,6 +6,7 @@
 #include <assert.h>
 #include <raylib.h>
 #include <btn.h>
+#include <imath.h>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -71,8 +72,6 @@ static stack<ui8::control *> S_numerated;
 
 static stack<ui8::custom> S_customs;
 
-static stack<int> S_stack_beginings;
-static stack<ui8::stack> S_stacks;
 static stack<ui8::hstack> S_hstacks;
 
 static void (*S_action)(int) = NULL;
@@ -159,35 +158,9 @@ ui8_min_request (int idx, int *min_width, int *min_height)
 }
 
 extern "C" void
-ui8_begin_stack (void)
-{
-  S_stack_beginings.push (S_controls.next ());
-}
-
-extern "C" void
-ui8_stack (void)
-{
-  ui8::stack st;
-  for (size_t i = S_stack_beginings.top (); i < S_controls.size (); ++i)
-    {
-      st.push (*S_controls.at (i));
-    }
-
-  while (S_controls.size () != S_stack_beginings.top ())
-    {
-      S_controls.pop ();
-    }
-
-  S_stack_beginings.pop ();
-
-  S_stacks.push (st);
-  S_controls.push (&S_stacks.top ());
-  args_reset ();
-}
-
-extern "C" void
 ui8_hstack (void)
 {
+  /*
   ui8::hstack st;
   for (size_t i = S_stack_beginings.top (); i < S_controls.size (); ++i)
     {
@@ -204,6 +177,7 @@ ui8_hstack (void)
   S_hstacks.push (st);
   S_controls.push (&S_hstacks.top ());
   args_reset ();
+  */
 }
 
 extern "C" int
@@ -325,7 +299,53 @@ ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
     }
 }
 
+static int S_iter_pos = -1;
+
+int
+ui8_iter_mark (void)
+{
+  return S_controls.next ();
+}
+
+void
+ui8_iter_begin (int mark)
+{
+  S_iter_pos = mark;
+}
+
+int
+ui8_iter_next (ui8_control_t *out)
+{
+  if (S_iter_pos >= S_controls.size ())
+    return 0;
+
+  assert (("Did you forget to call 'ui8_iter_begin'", S_iter_pos != -1));
+
+  ui8::control *at = S_controls.at (S_iter_pos++);
+  ui8::custom *custom = dynamic_cast<ui8::custom *> (at);
+
+  (*out).M_descriptor = custom->M_descriptor;
+  (*out).M_interactive = custom->M_interactive;
+  (*out).M_update = custom->M_update;
+  (*out).M_draw = custom->M_draw;
+  (*out).M_min_request = custom->M_min_request;
+
+  return 1;
+}
+
+void
+ui8_iter_kill (int mark)
+{
+  int count = S_controls.size () - mark;
+
+  for (size_t i = 0; i < count; ++i)
+    {
+      S_controls.pop ();
+    }
+}
+
 #include "ui8_II_button.hpp"
 #include "ui8_II_text.hpp"
 #include "ui8_II_center.hpp"
 #include "ui8_II_border.hpp"
+#include "ui8_II_stack.hpp"

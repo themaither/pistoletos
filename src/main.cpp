@@ -45,12 +45,18 @@ draw (void)
 int
 main (int argc, char **argv)
 {
+  int m;
   game_init (argc, argv);
 
+  ui8_begin_stack ();
   ui8_text ("Hello world");
-  ui8_button ();
   ui8_center ();
-  ui8_border ();
+  ui8_text ("1");
+  ui8_button ();
+  ui8_text ("2");
+  ui8_button ();
+  ui8_stack ();
+  ui8_center ();
   S_control = ui8_hold ();
 
   game_setdraw (draw);

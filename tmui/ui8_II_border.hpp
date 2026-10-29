@@ -1,3 +1,5 @@
+#include <progmsg.h>
+
 struct border
 {
   ui8_control_t M_control;
@@ -52,6 +54,10 @@ ui8_border (void)
   btn.M_dark = S_dark;
   btn.M_light = S_light;
   int desc = S_c_borders.push (btn);
+    if (btn.M_control.M_interactive)
+      ui8_interactive ();
+    else
+      ui8_noninteractive ();
     ui8_update_fn (ui8_border_update);
     ui8_draw_fn (ui8_border_draw);
     ui8_min_request_fn (ui8_border_min_request);

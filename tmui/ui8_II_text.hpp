@@ -33,6 +33,7 @@ ui8_text (const char *txt)
   c.M_text_length = MeasureText (txt, 20);
 
   int desc = S_c_texts.push (c);
+    ui8_noninteractive ();
     ui8_draw_fn (ui8_text_draw);
     ui8_min_request_fn (ui8_text_min_request);
   ui8_create (desc);
