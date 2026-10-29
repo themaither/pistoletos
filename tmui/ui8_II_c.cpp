@@ -2,11 +2,13 @@
 
 #include "ui8_II.h"
 
-#include <ui8_II.hpp>
+#include <stddef.h>
 #include <assert.h>
 #include <raylib.h>
 #include <btn.h>
 #include <imath.h>
+
+#include <vector>
 
 static void
 DrawRectangle3D(int x, int y, int width, int height,
@@ -70,10 +72,8 @@ struct stack
 static int S_selected = 0;
 static int S_handled = 0;
 
-static stack<ui8::control *> S_controls;
-static stack<ui8::control *> S_numerated;
-
-static stack<ui8::custom> S_customs;
+static stack<ui8_control_t> S_controls;
+static stack<ui8_control_t> S_numerated;
 
 static void (*S_action)(int) = NULL;
 static int S_note = 0;
@@ -143,19 +143,19 @@ ui8_hold (void)
 extern "C" void
 ui8_update (int idx, int x, int y, int width, int height)
 {
-  S_numerated.at (idx)->update (x, y, width, height);
+  ui8_cupdate (S_numerated.at (idx), x, y, width, height);
 }
 
 extern "C" void
 ui8_draw (int idx, int x, int y, int width, int height)
 {
-  S_numerated.at (idx)->draw (x, y, width, height);
+  ui8_cdraw (S_numerated.at (idx), x, y, width, height);
 }
 
 extern "C" void
 ui8_min_request (int idx, int *min_width, int *min_height)
 {
-  S_numerated.at (idx)->min_request (min_width, min_height);
+  ui8_cmin_request (S_numerated.at (idx), min_width, min_height);
 }
 
 extern "C" int
@@ -210,29 +210,20 @@ ui8_noninteractive ()
 extern "C" void
 ui8_create (int descriptor)
 {
-  ui8::custom ctr;
+  ui8_control_t ctr;
   ctr.M_descriptor = descriptor;
   ctr.M_update = S_update;
   ctr.M_draw = S_draw;
   ctr.M_min_request = S_min_request;
   ctr.M_interactive = S_interactive;
-  S_customs.push (ctr);
-  S_controls.push (&S_customs.top ());
+  S_controls.push (ctr);
   args_reset ();
 }
 
 extern "C" ui8_control_t
 ui8_top (void)
 {
-  ui8_control_t control;
-  ui8::control *top = S_controls.top ();
-  ui8::custom *custom = dynamic_cast<ui8::custom *> (top);
-  control.M_descriptor = custom->M_descriptor;
-  control.M_interactive = custom->M_interactive;
-  control.M_update = custom->M_update;
-  control.M_draw = custom->M_draw;
-  control.M_min_request = custom->M_min_request;
-  return control;
+  return S_controls.top ();
 }
 
 extern "C" ui8_control_t
@@ -299,14 +290,13 @@ ui8_iter_next (ui8_control_t *out)
 
   assert (("Did you forget to call 'ui8_iter_begin'", S_iter_pos != -1));
 
-  ui8::control *at = S_controls.at (S_iter_pos++);
-  ui8::custom *custom = dynamic_cast<ui8::custom *> (at);
+  ui8_control_t at = S_controls.at (S_iter_pos++);
 
-  (*out).M_descriptor = custom->M_descriptor;
-  (*out).M_interactive = custom->M_interactive;
-  (*out).M_update = custom->M_update;
-  (*out).M_draw = custom->M_draw;
-  (*out).M_min_request = custom->M_min_request;
+  (*out).M_descriptor = at.M_descriptor;
+  (*out).M_interactive = at.M_interactive;
+  (*out).M_update = at.M_update;
+  (*out).M_draw = at.M_draw;
+  (*out).M_min_request = at.M_min_request;
 
   return 1;
 }

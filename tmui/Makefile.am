@@ -1,6 +1,5 @@
 noinst_LIBRARIES = libtmui.a
 libtmui_a_SOURCES = btn.c btn.h \
-                    ui8_II.cpp ui8_II.hpp \
                     ui8_II_c.cpp ui8_II.h \
                     screen_host.cpp screen_host.h \
                     game.c game.h \
