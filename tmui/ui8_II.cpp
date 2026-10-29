@@ -312,8 +312,8 @@ ui8_iter_kill (int mark)
     }
 }
 
-#include "ui8_II_button.hpp"
-#include "ui8_II_text.hpp"
-#include "ui8_II_center.hpp"
-#include "ui8_II_border.hpp"
-#include "ui8_II_stack.hpp"
+#include "bits/ui8_II/button.hpp"
+#include "bits/ui8_II/text.hpp"
+#include "bits/ui8_II/center.hpp"
+#include "bits/ui8_II/border.hpp"
+#include "bits/ui8_II/stack.hpp"
