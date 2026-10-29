@@ -77,7 +77,7 @@ cli ()
 #endif /* PROFILE_POSIX */
 
 void
-tmuilib_program_init (int argc, char **argv)
+game_init (int argc, char **argv)
 {
   progmsg_setname (argv[0]);
   SetTraceLogCallback(raylib_log);
@@ -105,7 +105,7 @@ tmuilib_program_init (int argc, char **argv)
 }
 
 void
-tmuilib_loop (void (*update)(void), void (*draw)(void))
+game_loop (void (*update)(void), void (*draw)(void))
 {
   while (!WindowShouldClose ())
     {
@@ -126,7 +126,7 @@ tmuilib_loop (void (*update)(void), void (*draw)(void))
 }
 
 void
-tmuilib_close ()
+game_close ()
 {
   if (S_close_flag)
     return;

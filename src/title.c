@@ -8,7 +8,7 @@
 #include <clibus.h>
 #include <dlf.h>
 #include <string.h>
-#include <tmuiprogram.h>
+#include <game.h>
 
 static int S_control;
 static int S_playing = 0;
@@ -24,7 +24,7 @@ play (int)
 static void
 quit (int)
 {
-  tmuilib_close ();
+  game_close ();
 }
 
 static void

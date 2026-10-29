@@ -1,6 +1,6 @@
 #include <config.h>
 
-#include <tmuiprogram.h>
+#include <game.h>
 #include <raylib.h>
 #include <ui8_II.h>
 #include <screen_host.h>
@@ -39,15 +39,15 @@ draw ()
 int
 main (int argc, char **argv)
 {
-  tmuilib_program_init (argc, argv);
+  game_init (argc, argv);
 
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
 
   autodep_title_init ();
   screen_host_push (0, title_update, title_draw, NULL);
 
-  tmuilib_loop (update, draw);
+  game_loop (update, draw);
 
-  tmuilib_close ();
+  game_close ();
 }
 

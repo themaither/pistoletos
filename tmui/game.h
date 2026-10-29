@@ -9,11 +9,11 @@ extern "C"
 {
 #endif
 
-void tmuilib_program_init (int argc, char **argv);
+void game_init (int argc, char **argv);
 
-void tmuilib_loop (void (*update)(void), void (*draw)(void));
+void game_loop (void (*update)(void), void (*draw)(void));
 
-void tmuilib_close (void);
+void game_close (void);
 
 #ifdef __cplusplus
 }
