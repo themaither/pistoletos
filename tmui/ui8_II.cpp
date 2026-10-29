@@ -451,3 +451,30 @@ ui8::hstack::min_request (int *req_width, int *req_height)
   *req_width = twidth * M_controls.size ();;
   *req_height = theight;
 }
+
+void
+ui8::custom::draw (int x, int y, int width, int height)
+{
+  if (!M_draw)
+    return;
+
+  M_draw (M_descriptor, x, y, width, height);
+}
+
+void
+ui8::custom::update (int x, int y, int width, int height)
+{
+  if (!M_update)
+    return;
+
+  M_update (M_descriptor, x, y, width, height);
+}
+
+void
+ui8::custom::min_request (int *req_width, int *req_height)
+{
+  if (!M_min_request)
+    return ui8::control::min_request (req_width, req_height);
+
+  return M_min_request (M_descriptor, req_width, req_height);
+}

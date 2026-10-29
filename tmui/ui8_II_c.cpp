@@ -56,6 +56,7 @@ static stack<ui8::text> S_texts;
 static stack<ui8::button_container> S_buttons;
 static stack<ui8::center> S_centers;
 static stack<ui8::border> S_borders;
+static stack<ui8::custom> S_customs;
 
 static stack<int> S_stack_beginings;
 static stack<ui8::stack> S_stacks;
@@ -68,6 +69,10 @@ static Color S_neutral = BLACK;
 static Color S_light   = WHITE;
 static Color S_dark    = BLACK;
 
+void (*S_update)(int, int, int, int, int) = NULL;
+void (*S_draw)(int, int, int, int, int) = NULL;
+void (*S_min_request)(int, int *, int *) = NULL;
+
 static void
 args_reset (void)
 {
@@ -77,6 +82,10 @@ args_reset (void)
   S_accent  = BLUE;
   S_light   = WHITE;
   S_dark    = BLACK;
+
+  S_update      = NULL;
+  S_draw        = NULL;
+  S_min_request = NULL;
 }
 
 extern "C" void
@@ -245,4 +254,35 @@ extern "C" void
 ui8_deselect (void)
 {
   ui8::selected = 0;
+}
+
+extern "C" void
+ui8_update_fn (void (*fn)(int, int, int, int, int))
+{
+  S_update = fn;
+}
+
+extern "C" void
+ui8_draw_fn (void (*fn)(int, int, int, int, int))
+{
+  S_draw = fn;
+}
+
+extern "C" void
+ui8_min_request_fn (void (*fn)(int, int *, int *))
+{
+  S_min_request = fn;
+}
+
+extern "C" void
+ui8_create (int descriptor)
+{
+  ui8::custom ctr;
+  ctr.M_descriptor = descriptor;
+  ctr.M_update = S_update;
+  ctr.M_draw = S_draw;
+  ctr.M_min_request = S_min_request;
+  S_customs.push (ctr);
+  S_controls.push (&S_customs.top ());
+  args_reset ();
 }

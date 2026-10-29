@@ -110,6 +110,17 @@ struct hstack : public ui8::control
   void min_request (int *req_width, int *req_height) override;
 };
 
+struct custom : public ui8::control
+{
+  int M_descriptor;
+  void (*M_update)(int, int, int, int, int);
+  void (*M_draw)(int, int, int, int, int);
+  void (*M_min_request)(int, int *, int *);
+  void draw (int x, int y, int width, int height) override;
+  void update (int x, int y, int width, int height) override;
+  void min_request (int *req_width, int *req_height) override;
+};
+
 } /* namespace ui8 */
 
 #endif /* UI8_II_HPP_INCLUDED */

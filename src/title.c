@@ -71,9 +71,11 @@ title_init (void)
       ui8_begin_stack ();
         ui8_text (PACKAGE_STRING);
             ui8_begin_stack ();
+
                 ui8_text ("Play");
                 ui8_action (play, 0);
               ui8_button ();
+
 #ifndef PROFILE_WEB
                 ui8_text ("Quit");
                 ui8_action (quit, 0);
