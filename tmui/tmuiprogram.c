@@ -128,6 +128,9 @@ tmuilib_loop (void (*update)(void), void (*draw)(void))
 void
 tmuilib_close ()
 {
+  if (S_close_flag)
+    return;
+
   S_close_flag = 1;
   CloseWindow ();
 }

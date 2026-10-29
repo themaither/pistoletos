@@ -48,6 +48,6 @@ main (int argc, char **argv)
 
   tmuilib_loop (update, draw);
 
-  CloseWindow ();
+  tmuilib_close ();
 }
 
