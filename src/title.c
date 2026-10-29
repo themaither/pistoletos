@@ -110,12 +110,16 @@ autodep_title_init (void)
 void
 title_draw (int)
 {
+  ui8_select ();
   ui8_draw (S_control, 0, 0, 640, 400);
+  ui8_deselect ();
 }
 
 int
 title_update (int)
 {
+  ui8_select ();
   ui8_update (S_control, 0, 0, 640, 400);
+  ui8_deselect ();
   return 0;
 }

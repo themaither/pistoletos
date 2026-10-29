@@ -180,13 +180,17 @@ autodep_level_select_init (void)
 void
 level_select_draw (int)
 {
+  ui8_select ();
   ui8_draw (S_top, 0, 0, 640, 400);
+  ui8_deselect ();
 }
 
 int
 level_select_update (int)
 {
+  ui8_select ();
   ui8_update (S_top, 0, 0, 640, 400);
+  ui8_deselect ();
 
   return 0;
 }

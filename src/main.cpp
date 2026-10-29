@@ -2,7 +2,6 @@
 
 #include <game.h>
 #include <raylib.h>
-#include <ui8_II.h>
 #include <screen_host.h>
 #include <assets/assets.h>
 #include <title.h>
@@ -21,9 +20,7 @@ LoadTextureFromMemory (unsigned char *data, int length)
 static void
 update (void)
 {
-  ui8_select ();
   screen_host_update ();
-  ui8_deselect ();
 }
 
 static void
@@ -31,9 +28,7 @@ draw (void)
 {
   DrawTexture (bg_texture, 0, 0, WHITE);
 
-  ui8_select ();
   screen_host_draw ();
-  ui8_deselect ();
 }
 
 int
