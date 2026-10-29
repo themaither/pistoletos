@@ -22,68 +22,6 @@ struct control
   virtual int interactive ();
 };
 
-struct text : public ui8::control
-{
-  const char *M_text;
-  int M_text_length;
-  void set_text (const char *);
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-  int interactive () override;
-};
-
-struct button_container : public ui8::control
-{
-  ui8::control *M_control;
-  int M_pressed = 0;
-  int M_note = 0;
-  Color M_neutral = GRAY;
-  Color M_accent = BLUE;
-  void (*M_action)(int) = NULL;
-
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-  int pressed ();
-};
-
-struct button : public ui8::control
-{
-  ui8::text M_text;
-  ui8::button_container M_button_container;
-
-  void set_text (const char *);
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-  int pressed ();
-};
-
-struct border : public ui8::control
-{
-  ui8::control *M_control;
-  Color M_accent;
-  Color M_light;
-  Color M_dark;
-
-  void accent_color (Color);
-  void light_color (Color);
-  void dark_color (Color);
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-};
-
-struct center : public ui8::control
-{
-  ui8::control *M_control;
-
-  void draw (int x, int y, int width, int height) override;
-  void update (int x, int y, int width, int height) override;
-  void min_request (int *req_width, int *req_height) override;
-};
-
 struct stack : public ui8::control
 {
   std::vector<ui8::control *> M_controls;

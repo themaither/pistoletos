@@ -209,7 +209,8 @@ ui8_hstack (void)
 extern "C" int
 ui8_pressed (int idx)
 {
-  return dynamic_cast<ui8::button_container *> (S_numerated.at (idx))->pressed ();
+  /* TODO: do something */
+  return 0;
 }
 
 extern "C" void
