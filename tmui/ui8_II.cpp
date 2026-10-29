@@ -277,6 +277,7 @@ void
 ui8::stack::update (int x, int y, int width, int height)
 {
   int selected = ui8::selected;
+  int old_handled = ui8::handled;
   ui8::selected = 0;
 
   int yofs = 0;
@@ -321,6 +322,7 @@ ui8::stack::update (int x, int y, int width, int height)
     }
 
   M_whaton = clamp (M_whaton, 0, M_whaton_cap - 1);
+  ui8::handled = old_handled;
 }
 
 void
@@ -381,6 +383,7 @@ ui8::hstack::draw (int x, int y, int width, int height)
 void
 ui8::hstack::update (int x, int y, int width, int height)
 {
+  int old_handled = ui8::handled;
   int selected = ui8::selected;
   ui8::selected = 0;
 
@@ -426,6 +429,7 @@ ui8::hstack::update (int x, int y, int width, int height)
     }
 
   M_whaton = clamp (M_whaton, 0, M_whaton_cap - 1);
+  ui8::handled = old_handled;
 }
 
 void

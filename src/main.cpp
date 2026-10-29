@@ -21,7 +21,6 @@ LoadTextureFromMemory (unsigned char *data, int length)
 static void
 update ()
 {
-  ui8::handled = 0;
   ui8::selected = 1;
   screen_host_update ();
   ui8::selected = 0;
