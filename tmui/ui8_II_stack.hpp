@@ -20,9 +20,9 @@ ui8_stack_update (int desc, int x, int y, int width, int height)
 {
   struct cont_stack &self = S_c_stacks.at (desc);
 
-  int selected = ui8::selected;
-  int old_handled = ui8::handled;
-  ui8::selected = 0;
+  int selected = S_selected;
+  int old_handled = S_handled;
+  S_selected = 0;
 
   int yofs = 0;
 
@@ -42,34 +42,34 @@ ui8_stack_update (int desc, int x, int y, int width, int height)
 
       if (selected && self.M_whaton == self.M_selids[i])
         {
-          ui8::selected = 1;
+          S_selected = 1;
         }
 
 
       ui8_cupdate (self.M_controls[i],
                    x, y + yofs, width, height / self.M_controls.size ());
 
-      ui8::selected = 0;
+      S_selected = 0;
 
       yofs += height / self.M_controls.size ();
     }
 
-  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_DOWN))
+  if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_DOWN))
     {
       BtnAbort ();
-      ui8::handled = 1;
+      S_handled = 1;
       ++self.M_whaton;
     }
 
-  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_UP))
+  if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_UP))
     {
       BtnAbort ();
-      ui8::handled = 1;
+      S_handled = 1;
       --self.M_whaton;
     }
 
   self.M_whaton = clamp (self.M_whaton, 0, self.M_whaton_cap - 1);
-  ui8::handled = old_handled;
+  S_handled = old_handled;
 }
 
 static void
@@ -77,8 +77,8 @@ ui8_stack_draw (int desc, int x, int y, int width, int height)
 {
   struct cont_stack &self = S_c_stacks.at (desc);
 
-  int selected = ui8::selected;
-  ui8::selected = 0;
+  int selected = S_selected;
+  S_selected = 0;
 
   int yofs = 0;
 
@@ -86,11 +86,11 @@ ui8_stack_draw (int desc, int x, int y, int width, int height)
     {
       if (selected && self.M_whaton == self.M_selids[i])
         {
-          ui8::selected = 1;
+          S_selected = 1;
         }
       ui8_cdraw (self.M_controls[i],
                  x, y + yofs, width, height / self.M_controls.size ());
-      ui8::selected = 0;
+      S_selected = 0;
       yofs += height / self.M_controls.size ();
     }
 }
@@ -158,9 +158,9 @@ ui8_hstack_update (int desc, int x, int y, int width, int height)
 {
   struct cont_stack &self = S_c_stacks.at (desc);
 
-  int selected = ui8::selected;
-  int old_handled = ui8::handled;
-  ui8::selected = 0;
+  int selected = S_selected;
+  int old_handled = S_handled;
+  S_selected = 0;
 
   int xofs = 0;
 
@@ -180,33 +180,33 @@ ui8_hstack_update (int desc, int x, int y, int width, int height)
 
       if (selected && self.M_whaton == self.M_selids[i])
         {
-          ui8::selected = 1;
+          S_selected = 1;
         }
 
       ui8_cupdate (self.M_controls[i],
                    x + xofs, y, width / self.M_controls.size (), height);
 
-      ui8::selected = 0;
+      S_selected = 0;
 
       xofs += width / self.M_controls.size ();
     }
 
-  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_RIGHT))
+  if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_RIGHT))
     {
       BtnAbort ();
-      ui8::handled = 1;
+      S_handled = 1;
       ++self.M_whaton;
     }
 
-  if (!ui8::handled && selected && IsDirectionPressed (BTN_DIRECTION_LEFT))
+  if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_LEFT))
     {
       BtnAbort ();
-      ui8::handled = 1;
+      S_handled = 1;
       --self.M_whaton;
     }
 
   self.M_whaton = clamp (self.M_whaton, 0, self.M_whaton_cap - 1);
-  ui8::handled = old_handled;
+  S_handled = old_handled;
 }
 
 static void
@@ -214,8 +214,8 @@ ui8_hstack_draw (int desc, int x, int y, int width, int height)
 {
   struct cont_stack &self = S_c_stacks.at (desc);
 
-  int selected = ui8::selected;
-  ui8::selected = 0;
+  int selected = S_selected;
+  S_selected = 0;
 
   int xofs = 0;
 
@@ -223,11 +223,11 @@ ui8_hstack_draw (int desc, int x, int y, int width, int height)
     {
       if (selected && self.M_whaton == self.M_selids[i])
         {
-          ui8::selected = 1;
+          S_selected = 1;
         }
       ui8_cdraw (self.M_controls[i],
                  x + xofs, y, width / self.M_controls.size (), height);
-      ui8::selected = 0;
+      S_selected = 0;
       xofs += width / self.M_controls.size ();
     }
 }

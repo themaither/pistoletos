@@ -67,6 +67,9 @@ struct stack
   }
 };
 
+static int S_selected = 0;
+static int S_handled = 0;
+
 static stack<ui8::control *> S_controls;
 static stack<ui8::control *> S_numerated;
 
@@ -165,13 +168,13 @@ ui8_pressed (int idx)
 extern "C" void
 ui8_select (void)
 {
-  ui8::selected = 1;
+  S_selected = 1;
 }
 
 extern "C" void
 ui8_deselect (void)
 {
-  ui8::selected = 0;
+  S_selected = 0;
 }
 
 extern "C" void
@@ -243,7 +246,7 @@ ui8_pop (void)
 extern "C" int
 ui8_selected (void)
 {
-  return ui8::selected;
+  return S_selected;
 }
 
 void
