@@ -5,6 +5,7 @@
 #include <screen_host.h>
 #include <assets/assets.h>
 #include <title.h>
+#include <ui8_II.h>
 
 static Texture2D bg_texture;
 
@@ -17,9 +18,15 @@ LoadTextureFromMemory (unsigned char *data, int length)
   return texture;
 }
 
+static int S_control;
+
 static void
 update (void)
 {
+  ui8_select ();
+  ui8_update (S_control, 0, 0, 640, 400);
+  ui8_deselect ();
+
   screen_host_update ();
 }
 
@@ -27,6 +34,10 @@ static void
 draw (void)
 {
   DrawTexture (bg_texture, 0, 0, WHITE);
+
+  ui8_select ();
+  ui8_draw (S_control, 0, 0, 640, 400);
+  ui8_deselect ();
 
   screen_host_draw ();
 }
@@ -36,13 +47,15 @@ main (int argc, char **argv)
 {
   game_init (argc, argv);
 
+  ui8_text ("Hello world");
+  ui8_button ();
+  ui8_center ();
+  S_control = ui8_hold ();
+
   game_setdraw (draw);
   game_setupdate (update);
 
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
-
-  autodep_title_init ();
-  screen_host_push (0, title_update, title_draw, NULL);
 
   game_loop ();
 

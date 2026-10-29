@@ -11,7 +11,7 @@ extern "C"
 {
 #endif
 
-/* Controls. */
+/* Default controls. */
 void ui8_text (const char *text);
 void ui8_button (void);
 void ui8_center (void);
@@ -19,6 +19,28 @@ void ui8_border (void);
 void ui8_begin_stack (void);
 void ui8_stack (void);
 void ui8_hstack (void);
+
+/* Custom controls parameters */
+void ui8_update_fn (void (*)(int d, int x, int y, int width, int height));
+void ui8_draw_fn (void (*)(int d, int x, int y, int width, int height));
+void ui8_interactive (void);
+void ui8_noninteractive (void);
+void ui8_min_request_fn (void (*)(int d, int *min_width, int *min_height));
+
+/* Custom control implementation interface */
+typedef struct {
+  int M_descriptor;
+  int M_interactive;
+  void (*M_update)(int, int, int, int, int);
+  void (*M_draw)(int, int, int, int, int);
+  void (*M_min_request)(int, int *, int *);
+} ui8_control_t;
+
+ui8_control_t ui8_top (void);
+ui8_control_t ui8_pop (void);
+int ui8_selected (void);
+
+/* Custom control */
 void ui8_create (int desc);
 
 /* Parameters */
@@ -27,13 +49,6 @@ void ui8_accent (Color);
 void ui8_neutral (Color);
 void ui8_light  (Color);
 void ui8_dark   (Color);
-
-/* Custom controls parameters */
-void ui8_update_fn (void (*)(int d, int x, int y, int width, int height));
-void ui8_draw_fn (void (*)(int d, int x, int y, int width, int height));
-void ui8_interactive (void);
-void ui8_noninteractive (void);
-void ui8_min_request_fn (void (*)(int d, int *min_width, int *min_height));
 
 /* Loops */
 int ui8_hold (void);
