@@ -478,3 +478,9 @@ ui8::custom::min_request (int *req_width, int *req_height)
 
   return M_min_request (M_descriptor, req_width, req_height);
 }
+
+int
+ui8::custom::interactive ()
+{
+  return M_interactive;
+}

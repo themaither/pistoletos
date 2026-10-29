@@ -27,15 +27,19 @@ void ui8_accent (Color);
 void ui8_neutral (Color);
 void ui8_light  (Color);
 void ui8_dark   (Color);
+
+/* Custom controls parameters */
 void ui8_update_fn (void (*)(int d, int x, int y, int width, int height));
 void ui8_draw_fn (void (*)(int d, int x, int y, int width, int height));
+void ui8_interactive (void);
+void ui8_noninteractive (void);
 void ui8_min_request_fn (void (*)(int d, int *min_width, int *min_height));
 
 /* Loops */
 int ui8_hold (void);
 void ui8_update (int d, int x, int y, int width, int height);
 void ui8_draw (int d, int x, int y, int width, int height);
-void ui8_min_request (int *min_width, int *min_height);
+void ui8_min_request (int d, int *min_width, int *min_height);
 void ui8_select (void);
 void ui8_deselect (void);
 
