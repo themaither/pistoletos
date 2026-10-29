@@ -68,11 +68,7 @@ struct stack
 
 static stack<ui8::control *> S_controls;
 static stack<ui8::control *> S_numerated;
-static stack<ui8::text> S_texts;
 
-static stack<ui8::button_container> S_buttons;
-static stack<ui8::center> S_centers;
-static stack<ui8::border> S_borders;
 static stack<ui8::custom> S_customs;
 
 static stack<int> S_stack_beginings;
@@ -160,19 +156,6 @@ extern "C" void
 ui8_min_request (int idx, int *min_width, int *min_height)
 {
   S_numerated.at (idx)->min_request (min_width, min_height);
-}
-
-extern "C" void
-ui8_border (void)
-{
-  ui8::border ctr;
-  ctr.accent_color (S_accent);
-  ctr.light_color (S_light);
-  ctr.dark_color (S_dark);
-  ctr.M_control = S_controls.pop ();
-  S_borders.push (ctr);
-  S_controls.push (&S_borders.top ());
-  args_reset ();
 }
 
 extern "C" void
@@ -344,3 +327,4 @@ ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
 #include "ui8_II_button.hpp"
 #include "ui8_II_text.hpp"
 #include "ui8_II_center.hpp"
+#include "ui8_II_border.hpp"

@@ -1,6 +1,9 @@
 struct border
 {
   ui8_control_t M_control;
+  Color M_accent;
+  Color M_light;
+  Color M_dark;
 };
 
 static stack<struct border> S_c_borders;

@@ -50,6 +50,7 @@ main (int argc, char **argv)
   ui8_text ("Hello world");
   ui8_button ();
   ui8_center ();
+  ui8_border ();
   S_control = ui8_hold ();
 
   game_setdraw (draw);
