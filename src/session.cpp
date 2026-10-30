@@ -75,6 +75,7 @@ enum
 {
   TYPE_WALL,
   TYPE_WALL_BREAKABLE,
+  TYPE_WALL_ICE,
   TYPE_PLAYER,
   TYPE_TRIGGER_NEXT,
   TYPE_TRIGGER_DEAD,
@@ -132,6 +133,10 @@ level_tag (const char *field)
     {
       type = TYPE_WALL_BREAKABLE;
     }
+  else if (strcmp (field, "wall_ice") == 0)
+    {
+      type = TYPE_WALL_ICE;
+    }
   else if (strcmp (field, "player") == 0)
     {
       type = TYPE_PLAYER;
@@ -174,6 +179,16 @@ level_mkrectangle ()
           M_height: height,
           M_color: BROWN,
           M_breakable: 1,
+        });
+        break;
+      case TYPE_WALL_ICE:
+        S_walls.push_back({
+          M_x: x,
+          M_y: y,
+          M_width: width,
+          M_height: height,
+          M_color: BLUE,
+          M_slippery: 1,
         });
         break;
       case TYPE_PLAYER:
