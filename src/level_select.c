@@ -14,6 +14,7 @@ static int S_top;
 static void
 level (int note)
 {
+  level_reset ();
   switch (note)
     {
     case 0:
@@ -68,6 +69,8 @@ level (int note)
       break;
     }
   screen_host_push (0, session_update, session_draw, NULL);
+  session_clear ();
+  session_start ();
 }
 
 static void

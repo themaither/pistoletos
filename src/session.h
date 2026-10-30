@@ -21,6 +21,10 @@ void level_width  (float);
 void level_height (float);
 int level_tag (const char *);
 void level_mkrectangle (void);
+void level_reset (void);
+
+void session_start (void);
+void session_clear (void);
 
 #ifdef __cplusplus
 }

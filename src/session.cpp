@@ -97,6 +97,13 @@ struct trigger
 
 static std::vector<trigger> S_triggers;
 
+static struct
+{
+  player M_player;
+  std::vector<wall> M_walls;
+  std::vector<trigger> M_triggers;
+} S_level;
+
 static float x;
 static float y;
 static float width;
@@ -168,7 +175,7 @@ level_mkrectangle ()
   switch (type)
     {
       case TYPE_WALL:
-        S_walls.push_back({
+        S_level.M_walls.push_back({
           M_x: x,
           M_y: y,
           M_width: width,
@@ -177,7 +184,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_WALL_BREAKABLE:
-        S_walls.push_back({
+        S_level.M_walls.push_back({
           M_x: x,
           M_y: y,
           M_width: width,
@@ -187,7 +194,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_WALL_ICE:
-        S_walls.push_back({
+        S_level.M_walls.push_back({
           M_x: x,
           M_y: y,
           M_width: width,
@@ -197,11 +204,11 @@ level_mkrectangle ()
         });
         break;
       case TYPE_PLAYER:
-        S_player.M_x = x;
-        S_player.M_y = y;
+        S_level.M_player.M_x = x;
+        S_level.M_player.M_y = y;
         break;
       case TYPE_TRIGGER_NEXT:
-        S_triggers.push_back({
+        S_level.M_triggers.push_back({
           M_x: x,
           M_y: y,
           M_width: width,
@@ -210,7 +217,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_TRIGGER_DEAD:
-        S_triggers.push_back({
+        S_level.M_triggers.push_back({
           M_x: x,
           M_y: y,
           M_width: width,
@@ -221,6 +228,41 @@ level_mkrectangle ()
     }
 
   type = 0;
+}
+
+extern "C" void
+level_reset (void)
+{
+  S_level.M_player.M_x = 320;
+  S_level.M_player.M_y = 200;
+
+  S_level.M_walls.clear ();
+  S_level.M_triggers.clear ();
+}
+
+extern "C" void
+session_clear (void)
+{
+  S_player.M_x = 320;
+  S_player.M_y = 200;
+  S_player.M_sx = 0;
+  S_player.M_sy = 0;
+
+  S_walls.clear ();
+  S_triggers.clear ();
+}
+
+extern "C" void
+session_start (void)
+{
+  session_clear ();
+  S_player.M_x = S_level.M_player.M_x;
+  S_player.M_y = S_level.M_player.M_y;
+  S_player.M_sx = 0;
+  S_player.M_sy = 0;
+
+  S_walls = S_level.M_walls;
+  S_triggers = S_level.M_triggers;
 }
 
 static void
