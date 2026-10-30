@@ -40,7 +40,6 @@ main (int argc, char **argv)
   game_init (argc, argv);
 
   sound_init ();
-  sound_enable ();
 
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
 

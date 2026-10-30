@@ -21,7 +21,7 @@ static int S_enabled;
 void
 sound_init (void)
 {
-  S_enabled = 1;
+  S_enabled = 0;
   S_playing = NULL;
   Wave win_wave = LoadWaveFromMemory(".wav", assets_win_cue, assets_win_cue_len);
   sound_win_cue = LoadSoundFromWave (win_wave);
@@ -71,7 +71,10 @@ sound_play_music (Sound *s)
     {
       SetSoundVolume(*S_playing, 1.f);
 
-      PlaySound (*S_playing);
+      if (S_enabled)
+      {
+        PlaySound (*S_playing);
+      }
     }
 }
 
