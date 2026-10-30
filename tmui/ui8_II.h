@@ -14,14 +14,61 @@ extern "C"
 #endif
 
 /* Default controls. */
+
+/*
+   'ui8_text'
+*/
 void ui8_text (const char *text);
-void ui8_button (delegate_t);
+
+/*
+   '* any ui8 control *'
+   ( 'ui8_accent' | 'ui8_neutral' )*
+   'ui8_button'
+*/
+void ui8_button (delegate_t action);
+
+/*
+   '* any ui8 control *'
+   'ui8_center'
+*/
 void ui8_center (void);
+
+/*
+   '* any ui8 control *'
+   ( 'ui8_accent' | 'ui8_dark' | 'ui8_light' )*
+   'ui8_border'
+*/
 void ui8_border (void);
+
 void ui8_begin_stack (void);
+
+/*
+   'ui8_begin_stack'
+   ('* any ui8 control *')+
+   'ui8_stack'
+*/
 void ui8_stack (void);
+
+/*
+   'ui8_begin_stack'
+   ('* any ui8 control *')+
+   'ui8_hstack'
+*/
 void ui8_hstack (void);
+
+/*
+   '* any ui8 control *' ; Primary control
+   '* any ui8 control *' ; Appended control which going to be rendered with
+                           minimal height
+   'ui8_append_top'
+*/
 void ui8_append_top (void);
+
+/*
+   '* any ui8 control *' ; When condition evaluates to false
+   '* any ui8 control *' ; When condition evaluates to true
+   'ui8_replace_if'
+*/
 void ui8_replace_if (int (*condition)(void));
 
 /* Custom controls parameters */
@@ -49,6 +96,12 @@ int  ui8_iter_next (ui8_control_t *);
 void ui8_iter_kill (int mark);
 
 /* Custom control */
+
+/*
+  ( 'ui8_update_fn' | 'ui8_draw_fn' | 'ui8_min_request_fn' |
+    'ui8_interactive' | 'ui8_noninteractive' )*
+  'ui8_create'
+*/
 void ui8_create (int desc);
 
 /* Parameters */
