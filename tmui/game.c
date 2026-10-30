@@ -105,6 +105,8 @@ game_init (int argc, char **argv)
   SetTargetFPS (60);
   InitWindow (640, 400, PACKAGE_STRING);
   SetExitKey (0);
+
+  InitAudioDevice ();
 }
 
 void
@@ -135,6 +137,7 @@ game_close (void)
     return;
 
   S_close_flag = 1;
+  CloseAudioDevice ();
   CloseWindow ();
 }
 

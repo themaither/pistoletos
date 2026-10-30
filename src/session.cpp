@@ -12,6 +12,7 @@
 #include <string.h>
 #include <screen_host.h>
 #include <btn.h>
+#include <assets/assets.h>
 
 static int S_autodep_load_counter = 0;
 
@@ -24,7 +25,7 @@ static int S_drag = 0;
 static int S_done = 0;
 
 static int S_timer_enable = 0;
-static int S_timer = 1.0f;
+static float S_timer = 1.0f;
 static int S_timer_cond = 0;
 
 static int S_pause_ui;
@@ -360,9 +361,17 @@ pause_quit (int)
   screen_host_kill (1);
 }
 
+static Sound S_win_que;
+static Sound S_death_que;
+
 extern "C" void
 session_init ()
 {
+  Wave win_wave = LoadWaveFromMemory(".wav", assets_que1, assets_que1_len);
+  S_win_que = LoadSoundFromWave (win_wave);
+  Wave death_wave = LoadWaveFromMemory(".wav", assets_que2, assets_que2_len);
+  S_death_que = LoadSoundFromWave (death_wave);
+
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
@@ -500,7 +509,6 @@ session_update (int)
 {
   if (S_timer_enable && S_timer <= 0)
     {
-      puts ("T");
       if (S_timer_cond == 1)
         {
           session_reset ();
@@ -618,13 +626,19 @@ session_update (int)
           switch (S_triggers[i].M_type)
             {
             case TYPE_TRIGGER_NEXT:
-              S_timer = 1.f;
+              if (S_timer_cond != 0)
+                break;
               S_timer_cond = 2;
+              PlaySound (S_win_que);
+              S_timer = 0.3f;
               S_timer_enable = 1;
               break;
             case TYPE_TRIGGER_DEAD:
-              S_timer = 1.f;
+              if (S_timer_cond != 0)
+                break;
               S_timer_cond = 1;
+              PlaySound (S_death_que);
+              S_timer = 0.3f;
               S_timer_enable = 1;
               break;
             }
