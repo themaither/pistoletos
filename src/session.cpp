@@ -572,7 +572,7 @@ collision_system_ULTRA (float sta_x, float sta_y, float sta_width, float sta_hei
 extern "C" int
 session_update (int)
 {
-  sound_play_music (&sound_roll);
+  sound_play_music (NULL);
 
   if (S_timer_enable && S_timer <= 0)
     {

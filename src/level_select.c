@@ -192,7 +192,7 @@ level_select_draw (int)
 int
 level_select_update (int)
 {
-  sound_play_music (&sound_assignment);
+  sound_play_music (&sound_title);
 
   ui8_select ();
   ui8_update (S_top, 0, 0, 640, 400);

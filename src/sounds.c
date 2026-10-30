@@ -67,9 +67,12 @@ sound_play_music (Sound *s)
 
   S_playing = s;
 
-  SetSoundVolume(*S_playing, 1.f);
+  if (S_playing)
+    {
+      SetSoundVolume(*S_playing, 1.f);
 
-  PlaySound (*S_playing);
+      PlaySound (*S_playing);
+    }
 }
 
 void
@@ -77,7 +80,8 @@ sound_play_cue (Sound s)
 {
   S_que = s;
   S_que_playing = 1;
-  SetSoundVolume(*S_playing, 0.3f);
+  if (S_playing)
+    SetSoundVolume(*S_playing, 0.3f);
   if (S_enabled)
     PlaySound (s);
 }
@@ -88,6 +92,7 @@ sound_update (void)
   if (S_que_playing && !IsSoundPlaying(S_que))
     {
       S_que_playing = 0;
-      SetSoundVolume(*S_playing, 1.f);
+      if (S_playing)
+        SetSoundVolume(*S_playing, 1.f);
     }
 }
