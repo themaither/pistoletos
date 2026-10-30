@@ -75,7 +75,7 @@ level (int note)
 }
 
 static void
-back (int)
+back (void)
 {
   screen_host_kill (1);
 }
@@ -149,7 +149,7 @@ level_select_init (void)
         ui8_button (mkdelegate_note (level, 105));
 
           ui8_text ("<-- Go Back");
-        ui8_button (mkdelegate_note (back, 0));
+        ui8_button (mkdelegate (back));
 
       ui8_stack ();
 

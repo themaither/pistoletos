@@ -15,18 +15,6 @@
 #include <assets/assets.h>
 #include <sounds.h>
 
-static void
-sound_enable_i (int)
-{
-  sound_enable ();
-}
-
-static void
-sound_disable_i (int)
-{
-  sound_disable ();
-}
-
 static int S_autodep_load_counter = 0;
 
 static float S_horizontal = 0;
@@ -422,22 +410,21 @@ pause_menu_draw (int)
   ui8_deselect ();
 }
 
-
 static void
-pause_resume (int)
+pause_resume (void)
 {
   screen_host_kill (1);
 }
 
 static void
-pause_restart (int)
+pause_restart (void)
 {
   session_start ();
-  pause_resume (0);
+  pause_resume ();
 }
 
 static void
-pause_quit (int)
+pause_quit (void)
 {
   screen_host_kill (1);
   session_reset ();
@@ -453,20 +440,20 @@ session_init ()
 
         ui8_begin_stack ();
             ui8_text ("Resume");
-          ui8_button (mkdelegate_note (pause_resume, 0));
+          ui8_button (mkdelegate (pause_resume));
             ui8_text ("Restart");
-          ui8_button (mkdelegate_note (pause_restart, 0));
+          ui8_button (mkdelegate (pause_restart));
 
           ui8_text ("Sound: off");
-          ui8_button (mkdelegate_note (sound_enable_i, 0));
+          ui8_button (mkdelegate (sound_enable));
 
           ui8_text ("Sound: on");
-          ui8_button (mkdelegate_note (sound_disable_i, 0));
+          ui8_button (mkdelegate (sound_disable));
 
           ui8_replace_if (sound_enabled);
 
             ui8_text ("Quit");
-          ui8_button (mkdelegate_note (pause_quit, 0));
+          ui8_button (mkdelegate (pause_quit));
 
         ui8_stack ();
       ui8_accent (DARKBLUE);

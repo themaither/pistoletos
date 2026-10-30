@@ -18,19 +18,19 @@ static int S_playing = 0;
 static int S_autodep_load_counter = 0;
 
 static void
-play (int)
+play (void)
 {
   screen_host_push (0, level_select_update, level_select_draw, NULL);
 }
 
 static void
-quit (int)
+quit (void)
 {
   game_close ();
 }
 
 static void
-cli ()
+cli (void)
 {
   const char *field;
   float number;
@@ -51,12 +51,12 @@ cli ()
     }
   else if (strcmp (field, "play") == 0)
     {
-      play (0);
+      play ();
       return;
     }
   else if (strcmp (field, "quit") == 0)
     {
-      quit (0);
+      quit ();
       return;
     }
   else
@@ -67,37 +67,25 @@ cli ()
     }
 }
 
-static void
-sound_enable_i (int)
-{
-  sound_enable ();
-}
-
-static void
-sound_disable_i (int)
-{
-  sound_disable ();
-}
-
 void
 title_init (void)
 {
   ui8_begin_stack ();
 
   ui8_text ("Play");
-  ui8_button (mkdelegate_note (play, 0));
+  ui8_button (mkdelegate (play));
 
   ui8_text ("Sound: off");
-  ui8_button (mkdelegate_note (sound_enable_i, 0));
+  ui8_button (mkdelegate (sound_enable));
 
   ui8_text ("Sound: on");
-  ui8_button (mkdelegate_note (sound_disable_i, 0));
+  ui8_button (mkdelegate (sound_disable));
 
   ui8_replace_if (sound_enabled);
 
 #ifndef PROFILE_WEB
   ui8_text ("Quit");
-  ui8_button (mkdelegate_note (quit, 0));
+  ui8_button (mkdelegate (quit));
 #endif
 
   ui8_stack ();
@@ -131,7 +119,6 @@ autodep_title_init (void)
 
   ++S_autodep_load_counter;
 }
-
 
 void
 title_draw (int)
