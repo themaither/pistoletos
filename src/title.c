@@ -94,6 +94,13 @@ title_init (void)
 
   ui8_border ();
   ui8_center ();
+
+  ui8_text ("1");
+  ui8_button ();
+  ui8_text ("Appe");
+  ui8_button ();
+  ui8_append_top ();
+
   S_control = ui8_hold ();
 
   clibus_doc ("   Title screen functionality");
@@ -125,9 +132,12 @@ title_draw (int)
 int
 title_update (int)
 {
-  ui8_select ();
   sound_play_music (&sound_title);
+  ui8_nav_reset ();
+  ui8_select ();
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_deselect ();
+  if (ui8_nav_handled ())
+    puts ("handled");
   return 0;
 }

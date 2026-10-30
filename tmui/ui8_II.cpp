@@ -240,21 +240,21 @@ ui8_selected (void)
   return S_selected;
 }
 
-void
+extern "C" void
 ui8_cupdate (ui8_control_t control, int x, int y, int width, int height)
 {
   if (control.M_update)
     control.M_update (control.M_descriptor, x, y, width, height);
 }
 
-void
+extern "C" void
 ui8_cdraw (ui8_control_t control, int x, int y, int width, int height)
 {
   if (control.M_draw)
     control.M_draw (control.M_descriptor, x, y, width, height);
 }
 
-void
+extern "C" void
 ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
 {
   if (control.M_min_request)
@@ -281,19 +281,19 @@ ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
 
 static int S_iter_pos = -1;
 
-int
+extern "C" int
 ui8_iter_mark (void)
 {
   return S_controls.next ();
 }
 
-void
+extern "C" void
 ui8_iter_begin (int mark)
 {
   S_iter_pos = mark;
 }
 
-int
+extern "C" int
 ui8_iter_next (ui8_control_t *out)
 {
   if (S_iter_pos >= S_controls.size ())
@@ -312,7 +312,7 @@ ui8_iter_next (ui8_control_t *out)
   return 1;
 }
 
-void
+extern "C" void
 ui8_iter_kill (int mark)
 {
   int count = S_controls.size () - mark;
@@ -321,6 +321,24 @@ ui8_iter_kill (int mark)
     {
       S_controls.pop ();
     }
+}
+
+extern "C" void
+ui8_nav_reset (void)
+{
+  S_handled = 0;
+}
+
+extern "C" int
+ui8_nav_handled (void)
+{
+  return S_handled;
+}
+
+extern "C" void
+ui8_nav_handle (void)
+{
+  S_handled = 1;
 }
 
 #include "bits/ui8_II/button.hpp"

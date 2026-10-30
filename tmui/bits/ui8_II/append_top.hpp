@@ -10,9 +10,7 @@ static stack<struct append> S_appends;
 static void
 ui8_append_top_update (int desc, int x, int y, int width, int height)
 {
-
   int selected = S_selected;
-  int handled = S_handled;
   S_handled = 0;
   struct append &self = S_appends.at (desc);
 
@@ -62,22 +60,27 @@ ui8_append_top_update (int desc, int x, int y, int width, int height)
     {
       if (IsDirectionPressed (BTN_DIRECTION_DOWN))
         {
-          BtnAbort ();
-          S_handled = 1;
-          ++self.M_whaton;
+          if (self.M_whaton != 1)
+            {
+              BtnAbort ();
+              ++self.M_whaton;
+              ui8_nav_handle ();
+            }
         }
 
       if (IsDirectionPressed (BTN_DIRECTION_UP))
         {
-          BtnAbort ();
-          S_handled = 1;
-          --self.M_whaton;
+          if (self.M_whaton != 0)
+            {
+              BtnAbort ();
+              --self.M_whaton;
+              ui8_nav_handle ();
+            }
         }
     }
 
   self.M_whaton = clamp (self.M_whaton, 0, 1);
   S_selected = selected;
-  S_handled = handled;
 }
 
 static void

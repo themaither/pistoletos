@@ -21,7 +21,6 @@ ui8_stack_update (int desc, int x, int y, int width, int height)
   struct cont_stack &self = S_c_stacks.at (desc);
 
   int selected = S_selected;
-  int old_handled = S_handled;
   S_selected = 0;
 
   int yofs = 0;
@@ -56,20 +55,25 @@ ui8_stack_update (int desc, int x, int y, int width, int height)
 
   if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_DOWN))
     {
-      BtnAbort ();
-      S_handled = 1;
-      ++self.M_whaton;
+      if (self.M_whaton != self.M_whaton_cap - 1)
+      {
+        BtnAbort ();
+        ++self.M_whaton;
+        ui8_nav_handle ();
+      }
     }
 
   if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_UP))
     {
-      BtnAbort ();
-      S_handled = 1;
-      --self.M_whaton;
+      if (self.M_whaton != 0)
+      {
+        BtnAbort ();
+        --self.M_whaton;
+        ui8_nav_handle ();
+      }
     }
 
   self.M_whaton = clamp (self.M_whaton, 0, self.M_whaton_cap - 1);
-  S_handled = old_handled;
 }
 
 static void
@@ -159,7 +163,6 @@ ui8_hstack_update (int desc, int x, int y, int width, int height)
   struct cont_stack &self = S_c_stacks.at (desc);
 
   int selected = S_selected;
-  int old_handled = S_handled;
   S_selected = 0;
 
   int xofs = 0;
@@ -193,20 +196,25 @@ ui8_hstack_update (int desc, int x, int y, int width, int height)
 
   if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_RIGHT))
     {
-      BtnAbort ();
-      S_handled = 1;
-      ++self.M_whaton;
+      if (self.M_whaton != self.M_whaton_cap - 1)
+      {
+        BtnAbort ();
+        ++self.M_whaton;
+        ui8_nav_handle ();
+      }
     }
 
   if (!S_handled && selected && IsDirectionPressed (BTN_DIRECTION_LEFT))
     {
-      BtnAbort ();
-      S_handled = 1;
-      --self.M_whaton;
+      if (self.M_whaton != 0)
+      {
+        BtnAbort ();
+        --self.M_whaton;
+        ui8_nav_handle ();
+      }
     }
 
   self.M_whaton = clamp (self.M_whaton, 0, self.M_whaton_cap - 1);
-  S_handled = old_handled;
 }
 
 static void

@@ -41,10 +41,10 @@ typedef struct {
 ui8_control_t ui8_top (void);
 ui8_control_t ui8_pop (void);
 
-int           ui8_iter_mark (void);
-void          ui8_iter_begin (int mark);
-ui8_control_t ui8_iter_next (void);
-void          ui8_iter_kill (int mark);
+int  ui8_iter_mark (void);
+void ui8_iter_begin (int mark);
+int  ui8_iter_next (ui8_control_t *);
+void ui8_iter_kill (int mark);
 
 /* Custom control */
 void ui8_create (int desc);
@@ -73,6 +73,15 @@ void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
 void ui8_select (void);
 void ui8_deselect (void);
 int ui8_selected (void);
+
+/* Prepare navigation state for next operation */
+void ui8_nav_reset (void);
+
+/* Check if navigation event was handled already */
+int ui8_nav_handled (void);
+
+/* Indicate that you handled navigation event */
+void ui8_nav_handle (void);
 
 /* Queries */
 int ui8_pressed (int d);
