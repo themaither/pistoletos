@@ -35,7 +35,6 @@ draw (void)
 int
 main (int argc, char **argv)
 {
-  int m;
   game_init (argc, argv);
 
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
