@@ -54,6 +54,7 @@ struct wall
   float M_height = 0;
   Color M_color = BLACK;
   int M_slippery = 0;
+  int M_breakable = 0;
   /* hit: () => { ... } */
   /* id: object.data (int?) */
   /* action: () => { ... } */
@@ -73,6 +74,7 @@ static std::vector<bullet> S_bullets;
 enum
 {
   TYPE_WALL,
+  TYPE_WALL_BREAKABLE,
   TYPE_PLAYER,
   TYPE_TRIGGER_NEXT,
   TYPE_TRIGGER_DEAD,
@@ -126,6 +128,10 @@ level_tag (const char *field)
     {
       type = TYPE_WALL;
     }
+  else if (strcmp (field, "wall_breakable") == 0)
+    {
+      type = TYPE_WALL_BREAKABLE;
+    }
   else if (strcmp (field, "player") == 0)
     {
       type = TYPE_PLAYER;
@@ -157,6 +163,17 @@ level_mkrectangle ()
           M_y: y,
           M_width: width,
           M_height: height,
+          M_color: BLACK,
+        });
+        break;
+      case TYPE_WALL_BREAKABLE:
+        S_walls.push_back({
+          M_x: x,
+          M_y: y,
+          M_width: width,
+          M_height: height,
+          M_color: BROWN,
+          M_breakable: 1,
         });
         break;
       case TYPE_PLAYER:
@@ -372,6 +389,8 @@ session_draw (int)
                  S_player.M_y - 10, 20, 20, RED);
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
+      if (S_walls[i].M_breakable == 2)
+        continue;
       /* self.dctx.fillStyle = wall.color; */
       DrawRectangle (S_walls[i].M_x - S_walls[i].M_width / 2.f,
                      S_walls[i].M_y - S_walls[i].M_height / 2.f,
@@ -579,6 +598,9 @@ session_update (int)
          about it having O(n^2) time complexity or something. */
       for (size_t j = 0; j < S_walls.size (); ++j)
         {
+          if (S_walls[j].M_breakable == 2)
+            continue;
+
           Vector2 bullet;
           Rectangle wall;
           bullet.x = S_bullets[i].M_x;
@@ -591,6 +613,11 @@ session_update (int)
 
           if (CheckCollisionPointRec (bullet, wall))
             {
+              if (S_walls[j].M_breakable == 1)
+                {
+                  S_walls[j].M_breakable = 2;
+                }
+
               if (!hit)
                 {
                   /* Weird calculations for bullet jumping */
@@ -615,6 +642,7 @@ session_update (int)
 
               std::iter_swap (S_bullets.begin () + i, S_bullets.end () - 1);
               S_bullets.resize (S_bullets.size () - 1);
+
               break;
             }
         }
@@ -632,6 +660,11 @@ session_update (int)
      the easiest collision system that i know, and also the jankiest. */
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
+      if (S_walls[i].M_breakable == 2)
+      {
+        continue;
+      }
+
       float colx = 0.f;
       float coly = 0.f;
 
