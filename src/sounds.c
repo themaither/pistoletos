@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <raylib.h>
 #include <assets/assets.h>
+#include <stdio.h>
 
 Sound sound_win_cue;
 Sound sound_death_cue;
@@ -12,6 +13,8 @@ Sound sound_assignment;
 Sound sound_roll;
 
 static Sound *S_playing;
+static int S_que_playing;
+static Sound S_que;
 
 static int S_enabled;
 
@@ -57,9 +60,14 @@ sound_play_music (Sound *s)
     return;
 
   if (S_playing)
-    StopSound (*S_playing);
+    {
+      StopSound (*S_playing);
+      SetSoundVolume(*S_playing, 1.f);
+    }
 
   S_playing = s;
+
+  SetSoundVolume(*S_playing, 1.f);
 
   PlaySound (*S_playing);
 }
@@ -67,6 +75,19 @@ sound_play_music (Sound *s)
 void
 sound_play_cue (Sound s)
 {
+  S_que = s;
+  S_que_playing = 1;
+  SetSoundVolume(*S_playing, 0.3f);
   if (S_enabled)
     PlaySound (s);
+}
+
+int
+sound_update (void)
+{
+  if (S_que_playing && !IsSoundPlaying(S_que))
+    {
+      S_que_playing = 0;
+      SetSoundVolume(*S_playing, 1.f);
+    }
 }

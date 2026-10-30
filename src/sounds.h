@@ -18,6 +18,8 @@ extern Sound sound_roll;
 
 void sound_init (void);
 
+void sound_update (void);
+
 void sound_enable (void);
 
 void sound_disable (void);

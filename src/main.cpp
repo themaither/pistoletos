@@ -22,6 +22,7 @@ LoadTextureFromMemory (unsigned char *data, int length)
 static void
 update (void)
 {
+  sound_update ();
   screen_host_update ();
 }
 
