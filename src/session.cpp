@@ -395,6 +395,20 @@ pause_menu_draw (int)
   ui8_deselect ();
 }
 
+
+static void
+pause_resume (int)
+{
+  screen_host_kill (1);
+}
+
+static void
+pause_restart (int)
+{
+  session_start ();
+  pause_resume (0);
+}
+
 static void
 pause_quit (int)
 {
@@ -422,7 +436,10 @@ session_init ()
       ui8_text ("Pause menu");
           ui8_begin_stack ();
               ui8_text ("Resume");
-              ui8_action ([](int){ screen_host_kill (1); }, 0);
+              ui8_action (pause_resume, 0);
+            ui8_button ();
+              ui8_text ("Restart");
+              ui8_action (pause_restart, 0);
             ui8_button ();
               ui8_text ("Quit");
               ui8_action (pause_quit, 0);
@@ -553,8 +570,7 @@ session_update (int)
     {
       if (S_timer_cond == 1)
         {
-          session_reset ();
-          screen_host_kill (2);
+          session_start ();
         }
       else if (S_timer_cond == 2)
         {
