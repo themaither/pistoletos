@@ -436,9 +436,9 @@ static Sound S_death_que;
 extern "C" void
 session_init ()
 {
-  Wave win_wave = LoadWaveFromMemory(".wav", assets_que1, assets_que1_len);
+  Wave win_wave = LoadWaveFromMemory(".wav", assets_win_que, assets_win_que_len);
   S_win_que = LoadSoundFromWave (win_wave);
-  Wave death_wave = LoadWaveFromMemory(".wav", assets_que2, assets_que2_len);
+  Wave death_wave = LoadWaveFromMemory(".wav", assets_death_que, assets_death_que_len);
   S_death_que = LoadSoundFromWave (death_wave);
 
   clibus_doc ("   Operate on current level");
