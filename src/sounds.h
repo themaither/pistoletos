@@ -24,7 +24,7 @@ void sound_disable (void);
 
 int sound_enabled (void);
 
-void sound_play_music (Sound s);
+void sound_play_music (Sound *s);
 
 void sound_play_cue (Sound s);
 

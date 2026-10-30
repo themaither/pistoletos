@@ -9,6 +9,7 @@
 #include <dlf.h>
 #include <string.h>
 #include <game.h>
+#include <sounds.h>
 
 static int S_control;
 static int S_playing = 0;
@@ -121,6 +122,7 @@ int
 title_update (int)
 {
   ui8_select ();
+  sound_play_music (&sound_title);
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_deselect ();
   return 0;

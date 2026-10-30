@@ -1,4 +1,6 @@
 #include <config.h>
+
+#include <stddef.h>
 #include <raylib.h>
 #include <assets/assets.h>
 
@@ -9,12 +11,15 @@ Sound sound_title;
 Sound sound_assignment;
 Sound sound_roll;
 
+static Sound *S_playing;
+
 static int S_enabled;
 
 void
 sound_init (void)
 {
   S_enabled = 1;
+  S_playing = NULL;
   Wave win_wave = LoadWaveFromMemory(".wav", assets_win_cue, assets_win_cue_len);
   sound_win_cue = LoadSoundFromWave (win_wave);
   Wave death_wave = LoadWaveFromMemory(".wav", assets_death_cue, assets_death_cue_len);
@@ -46,8 +51,17 @@ sound_enabled (void)
 }
 
 void
-sound_play_music (Sound s)
+sound_play_music (Sound *s)
 {
+  if (S_playing == s)
+    return;
+
+  if (S_playing)
+    StopSound (*S_playing);
+
+  S_playing = s;
+
+  PlaySound (*S_playing);
 }
 
 void
