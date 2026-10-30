@@ -7,6 +7,7 @@
 #include <title.h>
 #include <ui8_II.h>
 #include <sounds.h>
+#include <delegate.h>
 
 static Texture2D bg_texture;
 
@@ -54,4 +55,3 @@ main (int argc, char **argv)
 
   game_close ();
 }
-
