@@ -50,7 +50,6 @@ main (int argc, char **argv)
 
   screen_host_push (0, title_update, title_draw, NULL);
 
-
   game_loop ();
 
   game_close ();

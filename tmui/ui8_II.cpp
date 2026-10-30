@@ -347,3 +347,4 @@ ui8_nav_handle (void)
 #include "bits/ui8_II/border.hpp"
 #include "bits/ui8_II/stack.hpp"
 #include "bits/ui8_II/append_top.hpp"
+#include "bits/ui8_II/replace_if.hpp"

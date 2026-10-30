@@ -45,6 +45,11 @@ void
 sound_disable (void)
 {
   S_enabled = 0;
+  if (S_playing)
+    {
+      StopSound (*S_playing);
+      SetSoundVolume(*S_playing, 1.f);
+    }
 }
 
 int

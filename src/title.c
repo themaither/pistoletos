@@ -67,6 +67,18 @@ cli ()
     }
 }
 
+static void
+sound_enable_i (int)
+{
+  sound_enable ();
+}
+
+static void
+sound_disable_i (int)
+{
+  sound_disable ();
+}
+
 void
 title_init (void)
 {
@@ -75,6 +87,16 @@ title_init (void)
   ui8_text ("Play");
   ui8_action (play, 0);
   ui8_button ();
+
+  ui8_text ("Sound: off");
+  ui8_action (sound_enable_i, 0);
+  ui8_button ();
+
+  ui8_text ("Sound: on");
+  ui8_action (sound_disable_i, 0);
+  ui8_button ();
+
+  ui8_replace_if (sound_enabled);
 
 #ifndef PROFILE_WEB
   ui8_text ("Quit");
@@ -94,6 +116,7 @@ title_init (void)
 
   ui8_border ();
   ui8_center ();
+
   S_control = ui8_hold ();
 
   clibus_doc ("   Title screen functionality");

@@ -21,6 +21,7 @@ void ui8_begin_stack (void);
 void ui8_stack (void);
 void ui8_hstack (void);
 void ui8_append_top (void);
+void ui8_replace_if (int (*condition)(void));
 
 /* Custom controls parameters */
 void ui8_update_fn (void (*)(int d, int x, int y, int width, int height));
