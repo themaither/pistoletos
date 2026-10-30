@@ -1,11 +1,10 @@
 struct button
 {
   ui8_control_t M_control;
+  delegate_t M_action;
   int M_pressed;
-  int M_note;
   Color M_neutral;
   Color M_accent;
-  void (*M_action)(int);
 };
 
 static stack<struct button> S_c_buttons;
@@ -15,9 +14,9 @@ ui8_button_update (int desc, int x, int y, int width, int height)
 {
   ui8_control_t control = S_c_buttons.at (desc).M_control;
 
-  if (ui8_selected () && IsBtnPressed () && S_c_buttons.at (desc).M_action)
+  if (ui8_selected () && IsBtnPressed ())
     {
-      S_c_buttons.at (desc).M_action (S_c_buttons.at (desc).M_note);
+      delegate_call (S_c_buttons.at (desc).M_action);
     }
 
   ui8_cupdate (control, x + 4, y + 4, width - 8, height - 8);
@@ -53,12 +52,11 @@ ui8_button_min_request (int desc, int *mx, int *my)
 }
 
 extern "C" void
-ui8_button (void)
+ui8_button (delegate_t action)
 {
   struct button btn;
   btn.M_control = ui8_pop ();
-  btn.M_action = S_action;
-  btn.M_note = S_note;
+  btn.M_action = action;
   btn.M_accent = S_accent;
   btn.M_neutral = S_neutral;
   int desc = S_c_buttons.push (btn);

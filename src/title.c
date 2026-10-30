@@ -85,23 +85,19 @@ title_init (void)
   ui8_begin_stack ();
 
   ui8_text ("Play");
-  ui8_action (play, 0);
-  ui8_button ();
+  ui8_button (mkdelegate_note (play, 0));
 
   ui8_text ("Sound: off");
-  ui8_action (sound_enable_i, 0);
-  ui8_button ();
+  ui8_button (mkdelegate_note (sound_enable_i, 0));
 
   ui8_text ("Sound: on");
-  ui8_action (sound_disable_i, 0);
-  ui8_button ();
+  ui8_button (mkdelegate_note (sound_disable_i, 0));
 
   ui8_replace_if (sound_enabled);
 
 #ifndef PROFILE_WEB
   ui8_text ("Quit");
-  ui8_action (quit, 0);
-  ui8_button ();
+  ui8_button (mkdelegate_note (quit, 0));
 #endif
 
   ui8_stack ();

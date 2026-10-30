@@ -6,6 +6,7 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 #include <raylib.h>
 #include <stdio.h>
+#include <delegate.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -14,7 +15,7 @@ extern "C"
 
 /* Default controls. */
 void ui8_text (const char *text);
-void ui8_button (void);
+void ui8_button (delegate_t);
 void ui8_center (void);
 void ui8_border (void);
 void ui8_begin_stack (void);
@@ -51,7 +52,6 @@ void ui8_iter_kill (int mark);
 void ui8_create (int desc);
 
 /* Parameters */
-void ui8_action (void (*)(int), int note);
 void ui8_accent (Color);
 void ui8_neutral (Color);
 void ui8_light  (Color);
