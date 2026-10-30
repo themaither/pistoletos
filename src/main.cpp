@@ -6,6 +6,7 @@
 #include <assets/assets.h>
 #include <title.h>
 #include <ui8_II.h>
+#include <sounds.h>
 
 static Texture2D bg_texture;
 
@@ -36,6 +37,9 @@ int
 main (int argc, char **argv)
 {
   game_init (argc, argv);
+
+  sound_init ();
+  sound_enable ();
 
   bg_texture = LoadTextureFromMemory (assets_bg, assets_bg_len);
 

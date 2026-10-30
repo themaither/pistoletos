@@ -6,7 +6,8 @@ bin_PROGRAMS = pistoletos
 pistoletos_SOURCES = main.cpp \
                      session.cpp session.h \
                      title.c title.h \
-                     level_select.c level_select.h
+                     level_select.c level_select.h \
+                     sounds.c sounds.h
 
 BUILT_SOURCES = test.lvl.h hard_1.lvl.h \
                 l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
