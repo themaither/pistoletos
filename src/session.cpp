@@ -344,6 +344,13 @@ cli ()
       if (!level_tag (field))
         {
           dlf_errorf ("Tag '%s' unsupported", field);
+          fprintf (stderr, "Possible tags:\n");
+          fprintf (stderr, " wall --- An ordinary wall\n");
+          fprintf (stderr, " wall_breakable --- wall which breaks on bullet hit\n");
+          fprintf (stderr, " wall_ice --- wall which does not apply ground drag\n");
+          fprintf (stderr, " player --- use rectangle x and y as player position\n");
+          fprintf (stderr, " trigger_next --- trigger for completing the level\n");
+          fprintf (stderr, " trigger_dead --- trigger for failing the level\n");
           return;
         }
 
