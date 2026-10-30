@@ -89,6 +89,10 @@ sound_play_cue (Sound s)
 int
 sound_update (void)
 {
+  if (S_playing && S_enabled && !IsSoundPlaying(*S_playing))
+    {
+      PlaySound (*S_playing);
+    }
   if (S_que_playing && !IsSoundPlaying(S_que))
     {
       S_que_playing = 0;
