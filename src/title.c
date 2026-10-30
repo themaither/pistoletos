@@ -130,7 +130,5 @@ title_update (int)
   ui8_select ();
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_deselect ();
-  if (ui8_nav_handled ())
-    puts ("handled");
   return 0;
 }

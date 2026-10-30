@@ -387,6 +387,7 @@ session_reset ()
 static int
 pause_menu_update (int)
 {
+  ui8_nav_reset ();
   ui8_select ();
   ui8_update (S_pause_ui, 0, 0, 640, 400);
   ui8_deselect ();

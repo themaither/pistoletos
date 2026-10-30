@@ -194,6 +194,7 @@ level_select_update (int)
 {
   sound_play_music (&sound_title);
 
+  ui8_nav_reset ();
   ui8_select ();
   ui8_update (S_top, 0, 0, 640, 400);
   ui8_deselect ();
