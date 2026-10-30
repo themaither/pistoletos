@@ -10,7 +10,7 @@ static stack<struct append> S_appends;
 static void
 ui8_append_top_update (int desc, int x, int y, int width, int height)
 {
-  int selected = S_selected;
+  int selected = ui8_selected ();
   S_handled = 0;
   struct append &self = S_appends.at (desc);
 
@@ -46,12 +46,12 @@ ui8_append_top_update (int desc, int x, int y, int width, int height)
     }
 
   ui8_deselect ();
-  if (self.M_whaton == 0)
+  if (selected && self.M_whaton == 0)
     ui8_select ();
   ui8_cupdate (self.M_appended, x, y, width, aheight);
   ui8_deselect ();
 
-  if (self.M_whaton == 1)
+  if (selected && self.M_whaton == 1)
     ui8_select ();
   ui8_cupdate (self.M_primary, x, y + aheight, width, height - aheight);
   ui8_deselect ();
@@ -86,6 +86,7 @@ ui8_append_top_update (int desc, int x, int y, int width, int height)
 static void
 ui8_append_top_draw (int desc, int x, int y, int width, int height)
 {
+  int selected = ui8_selected ();
   struct append &self = S_appends.at (desc);
 
   int aheight;
@@ -93,12 +94,12 @@ ui8_append_top_draw (int desc, int x, int y, int width, int height)
   ui8_cmin_request (self.M_appended, NULL, &aheight);
 
   ui8_deselect ();
-  if (self.M_whaton == 0)
+  if (selected && self.M_whaton == 0)
     ui8_select ();
   ui8_cdraw (self.M_appended, x, y, width, aheight);
   ui8_deselect ();
 
-  if (self.M_whaton == 1)
+  if (selected && self.M_whaton == 1)
     ui8_select ();
   ui8_cdraw (self.M_primary, x, y + aheight, width, height - aheight);
   ui8_deselect ();

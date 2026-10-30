@@ -94,13 +94,6 @@ title_init (void)
 
   ui8_border ();
   ui8_center ();
-
-  ui8_text ("1");
-  ui8_button ();
-  ui8_text ("Appe");
-  ui8_button ();
-  ui8_append_top ();
-
   S_control = ui8_hold ();
 
   clibus_doc ("   Title screen functionality");
