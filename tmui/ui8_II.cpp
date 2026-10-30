@@ -259,12 +259,23 @@ ui8_cmin_request (ui8_control_t control, int *min_width, int *min_height)
 {
   if (control.M_min_request)
     {
-      control.M_min_request (control.M_descriptor, min_width, min_height);
+      int temp_w;
+      int temp_h;
+      control.M_min_request (control.M_descriptor, &temp_w, &temp_h);
+
+      if (min_width)
+        *min_width = temp_w;
+
+      if (min_height)
+        *min_height = temp_h;
     }
   else
     {
-      *min_width = 8;
-      *min_height = 8;
+      if (min_width)
+        *min_width = 8;
+
+      if (min_height)
+        *min_height = 8;
     }
 }
 
@@ -317,3 +328,4 @@ ui8_iter_kill (int mark)
 #include "bits/ui8_II/center.hpp"
 #include "bits/ui8_II/border.hpp"
 #include "bits/ui8_II/stack.hpp"
+#include "bits/ui8_II/append_top.hpp"

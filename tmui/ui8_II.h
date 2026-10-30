@@ -5,6 +5,7 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 #define UI8_H_INCLUDED
 
 #include <raylib.h>
+#include <stdio.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -19,6 +20,7 @@ void ui8_border (void);
 void ui8_begin_stack (void);
 void ui8_stack (void);
 void ui8_hstack (void);
+void ui8_append_top (void);
 
 /* Custom controls parameters */
 void ui8_update_fn (void (*)(int d, int x, int y, int width, int height));

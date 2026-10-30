@@ -10,6 +10,7 @@
 #include <string.h>
 #include <game.h>
 #include <sounds.h>
+#include <imath.h>
 
 static int S_control;
 static int S_playing = 0;
@@ -69,26 +70,29 @@ cli ()
 void
 title_init (void)
 {
-      ui8_begin_stack ();
-        ui8_text (PACKAGE_STRING);
-            ui8_begin_stack ();
+  ui8_begin_stack ();
 
-                ui8_text ("Play");
-                ui8_action (play, 0);
-              ui8_button ();
+  ui8_text ("Play");
+  ui8_action (play, 0);
+  ui8_button ();
 
 #ifndef PROFILE_WEB
-                ui8_text ("Quit");
-                ui8_action (quit, 0);
-              ui8_button ();
+  ui8_text ("Quit");
+  ui8_action (quit, 0);
+  ui8_button ();
 #endif
-            ui8_stack ();
-          ui8_accent (DARKBLUE);
-          ui8_light (BLACK);
-          ui8_dark (WHITE);
-        ui8_border ();
-      ui8_stack ();
-    ui8_border ();
+
+  ui8_stack ();
+
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
+  ui8_border ();
+
+  ui8_text (PACKAGE_STRING);
+  ui8_append_top ();
+
+  ui8_border ();
   ui8_center ();
   S_control = ui8_hold ();
 

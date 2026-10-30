@@ -6,7 +6,8 @@ libtmui_a_SOURCES = btn.c btn.h \
                     impl_tools.hpp \
                     bits/ui8_II/text.hpp bits/ui8_II/button.hpp \
                     bits/ui8_II/center.hpp \
-                    bits/ui8_II/border.hpp bits/ui8_II/stack.hpp
+                    bits/ui8_II/border.hpp bits/ui8_II/stack.hpp \
+                    bits/ui8_II/append_top.hpp
 
 libtmui_a_DEPENDENCIES = ../lib/libgnu.a ../tm/libtm.a ${RAYLIB_DEPENDENCIES}
 libtmui_a_CPPFLAGS = ${RAYLIB_CFLAGS} \
