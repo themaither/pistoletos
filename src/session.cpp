@@ -23,6 +23,10 @@ static int S_drag = 0;
 
 static int S_done = 0;
 
+static int S_timer_enable = 0;
+static int S_timer = 1.0f;
+static int S_timer_cond = 0;
+
 static int S_pause_ui;
 
 struct player
@@ -494,6 +498,28 @@ collision_system_ULTRA (float sta_x, float sta_y, float sta_width, float sta_hei
 extern "C" int
 session_update (int)
 {
+  if (S_timer_enable && S_timer <= 0)
+    {
+      puts ("T");
+      if (S_timer_cond == 1)
+        {
+          session_reset ();
+          screen_host_kill (2);
+        }
+      else if (S_timer_cond == 2)
+        {
+          session_reset ();
+          screen_host_kill (1);
+        }
+      S_timer_cond = 0;
+      S_timer_enable = 0;
+    }
+
+  if (S_timer_enable)
+    {
+      S_timer -= GetFrameTime ();
+    }
+
   if (IsEscapePressed ())
     {
       screen_host_push (0, pause_menu_update, pause_menu_draw, NULL);
@@ -592,12 +618,14 @@ session_update (int)
           switch (S_triggers[i].M_type)
             {
             case TYPE_TRIGGER_NEXT:
-              session_reset ();
-              screen_host_kill (1);
+              S_timer = 1.f;
+              S_timer_cond = 2;
+              S_timer_enable = 1;
               break;
             case TYPE_TRIGGER_DEAD:
-              session_reset ();
-              screen_host_kill (2);
+              S_timer = 1.f;
+              S_timer_cond = 1;
+              S_timer_enable = 1;
               break;
             }
         }
