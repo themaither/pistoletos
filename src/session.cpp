@@ -15,6 +15,18 @@
 #include <assets/assets.h>
 #include <sounds.h>
 
+static void
+sound_enable_i (int)
+{
+  sound_enable ();
+}
+
+static void
+sound_disable_i (int)
+{
+  sound_disable ();
+}
+
 static int S_autodep_load_counter = 0;
 
 static float S_horizontal = 0;
@@ -439,24 +451,35 @@ session_init ()
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
 
-    ui8_begin_stack ();
-      ui8_text ("Pause menu");
-          ui8_begin_stack ();
-              ui8_text ("Resume");
-              ui8_action (pause_resume, 0);
-            ui8_button ();
-              ui8_text ("Restart");
-              ui8_action (pause_restart, 0);
-            ui8_button ();
-              ui8_text ("Quit");
-              ui8_action (pause_quit, 0);
-            ui8_button ();
-          ui8_stack ();
-        ui8_accent (DARKBLUE);
-        ui8_light (BLACK);
-        ui8_dark (WHITE);
-      ui8_border ();
-    ui8_stack ();
+        ui8_begin_stack ();
+            ui8_text ("Resume");
+            ui8_action (pause_resume, 0);
+          ui8_button ();
+            ui8_text ("Restart");
+            ui8_action (pause_restart, 0);
+          ui8_button ();
+
+          ui8_text ("Sound: off");
+          ui8_action (sound_enable_i, 0);
+          ui8_button ();
+
+          ui8_text ("Sound: on");
+          ui8_action (sound_disable_i, 0);
+          ui8_button ();
+
+          ui8_replace_if (sound_enabled);
+
+            ui8_text ("Quit");
+            ui8_action (pause_quit, 0);
+          ui8_button ();
+
+        ui8_stack ();
+      ui8_accent (DARKBLUE);
+      ui8_light (BLACK);
+      ui8_dark (WHITE);
+    ui8_border ();
+    ui8_text ("Game paused");
+    ui8_append_top ();
   ui8_border ();
 
   ui8_center ();
