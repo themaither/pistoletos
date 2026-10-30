@@ -629,7 +629,8 @@ session_update (int)
   S_player.M_dy = 0;
 
   if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
-        || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER))
+        || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
+        || IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
     {
       if (S_horizontal != 0)
       {
