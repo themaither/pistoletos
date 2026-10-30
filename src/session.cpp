@@ -286,6 +286,7 @@ cli ()
       puts ("level height <NUMBER> --- Set height to <NUMBER>");
       puts ("level tag <STRING> --- Set a tag to <STRING>");
       puts ("level mkrectangle --- Create game object using previously set values");
+      puts ("level reset --- Clear level information");
     }
   else if (strcmp (field, "x") == 0)
     {
@@ -351,6 +352,11 @@ cli ()
   else if (strcmp (field, "mkrectangle") == 0)
     {
       level_mkrectangle ();
+      return;
+    }
+  else if (strcmp (field, "reset") == 0)
+    {
+      level_reset ();
       return;
     }
   else
