@@ -1,5 +1,7 @@
 #include <config.h>
 
+#include "progmsg.h"
+
 #include <stdio.h>
 #include <stdarg.h>
 

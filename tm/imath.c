@@ -1,5 +1,7 @@
 #include <config.h>
 
+#include "imath.h"
+
 int
 min (int lhs, int rhs)
 {

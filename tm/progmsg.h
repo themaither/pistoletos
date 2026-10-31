@@ -1,8 +1,10 @@
 /* progmsg.h: logging
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef PROGMSG_H_INCLUDED
-#define PROGMSG_H_INCLUDED
+#ifndef TMLIB_PROGMSG_H_INCLUDED
+#define TMLIB_PROGMSG_H_INCLUDED
+
+#include <stdarg.h>
 
 #ifdef __cplusplus
 extern "C"
@@ -25,5 +27,5 @@ void vprogmsg (const char *fmt, va_list);
 }
 #endif
 
-#endif /* PROGMSG_H_INCLUDED */
+#endif /* TMLIB_PROGMSG_H_INCLUDED */
 

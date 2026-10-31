@@ -1,5 +1,6 @@
-
 #include <config.h>
+
+#include "game.h"
 
 #include <raylib.h>
 #include <optbus.h>
@@ -11,7 +12,6 @@
 #include <math.h>
 #include <clibus.h>
 #include <string.h>
-
 #include <screen_host.h>
 
 static int S_close_flag = 0;

@@ -1,4 +1,4 @@
-/* impl_tools.hpp: Tools for implementations
+/* impl_tools.hpp: Tools for creating library implementations
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 #ifndef TMUILIB_IMPL_TOOLS_HPP_INCLUDED

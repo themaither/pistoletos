@@ -1,8 +1,8 @@
-/* ui8_II.h: c
+/* ui8_II.h: UI components
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef UI8_H_INCLUDED
-#define UI8_H_INCLUDED
+#ifndef TMUILIB_UI8_H_INCLUDED
+#define TMUILIB_UI8_H_INCLUDED
 
 #include <raylib.h>
 #include <stdio.h>
@@ -146,4 +146,4 @@ int ui8_pressed (int d);
 }
 #endif
 
-#endif /* UI8_H_INCLUDED */
+#endif /* TMUILIB_UI8_H_INCLUDED */

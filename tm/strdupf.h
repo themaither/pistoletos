@@ -1,4 +1,4 @@
-/* string.h: Definition of 'strdupf'
+/* strdupf.h: Definition of 'strdupf'
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 #ifndef TMLIB_STRDUPF_H_INCLUDED

@@ -1,5 +1,7 @@
 #include <config.h>
 
+#include "dlf_getline.h"
+
 #include <dlf.h>
 #include <stdio.h>
 

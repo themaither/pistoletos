@@ -1,8 +1,8 @@
-/* screen_host.h: Stack of screens
+/* screen_host.h: Library for composing program screens in stack-based manner
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef TMLIB_SCREEN_HOST_H_INCLUDED
-#define TMLIB_SCREEN_HOST_H_INCLUDED
+#ifndef TMUILIB_SCREEN_HOST_H_INCLUDED
+#define TMUILIB_SCREEN_HOST_H_INCLUDED
 
 #include <stdio.h>
 
@@ -12,12 +12,12 @@ extern "C"
 #endif
 
 void screen_host_push (int desc,
-                       int (*update)(int),
-                       void (*draw)(int),
-                       void (*signal)(int, int));
+                       int  (*update)(int desc),
+                       void (*draw)  (int desc),
+                       void (*signal)(int desc, int signal));
 
 void screen_host_pop  (void);
-void screen_host_kill  (int);
+void screen_host_kill (int);
 
 void screen_host_update (void);
 void screen_host_draw   (void);
@@ -26,4 +26,4 @@ void screen_host_draw   (void);
 }
 #endif
 
-#endif /* TMLIB_SCREEN_HOST_H_INCLUDED */
+#endif /* TMUILIB_SCREEN_HOST_H_INCLUDED */

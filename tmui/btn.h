@@ -1,15 +1,13 @@
 /* btn.h: button clicking logic with proper abort mechanism
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef BTN_H_INCLUDED
-#define BTN_H_INCLUDED
+#ifndef TMUILIB_BTN_H_INCLUDED
+#define TMUILIB_BTN_H_INCLUDED
 
 #ifdef __cplusplus
 extern "C"
 {
 #endif
-
-extern int mouse;
 
 void Btn_init (void);
 void autodep_Btn_init (void);
@@ -44,4 +42,4 @@ int UsingMouse (void);
 }
 #endif
 
-#endif /* BTN_H_INCLUDED */
+#endif /* TMUILIB_BTN_H_INCLUDED */

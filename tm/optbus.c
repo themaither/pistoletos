@@ -3,6 +3,8 @@
 
 #include <config.h>
 
+#include "optbus.h"
+
 #include <stdio.h>
 #include <progmsg.h>
 

@@ -1,5 +1,7 @@
 #include <config.h>
 
+#include "dlf_readline.h"
+
 #ifndef TMLIB_USE_READLINE
 #define TMLIB_USE_READLINE 1
 #endif /* TMLIB_USE_READLINE */

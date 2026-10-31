@@ -1,8 +1,8 @@
 /* imath.h: max min and clamp over integers
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
-#ifndef IMATH_H_INCLUDED
-#define IMATH_H_INCLUDED
+#ifndef TMLIB_IMATH_H_INCLUDED
+#define TMLIB_IMATH_H_INCLUDED
 
 #ifdef __cplusplus
 extern "C"
@@ -35,4 +35,4 @@ float collision_2rects (float dyn_x, float dyn_y, float dyn_width,
 }
 #endif
 
-#endif /* IMATH_H_INCLUDED */
+#endif /* TMLIB_IMATH_H_INCLUDED */

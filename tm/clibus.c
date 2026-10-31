@@ -1,5 +1,7 @@
 #include <config.h>
 
+#include "clibus.h"
+
 #include <string.h>
 #include <dlf.h>
 

@@ -1,9 +1,9 @@
 #include <config.h>
 
+#include "screen_host.h"
+
 #include <vector>
 #include <assert.h>
-
-static int M_popped = 0;
 
 struct screen
 {
@@ -13,6 +13,7 @@ struct screen
   void (*signal)(int, int);
 };
 
+static int M_popped = 0;
 static std::vector<screen> M_screens;
 
 extern "C"
