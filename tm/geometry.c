@@ -17,6 +17,16 @@ float M_width;
 float M_height;
 
 void
+space_reset (void)
+{
+  S_space.M_x = 0.f;
+  S_space.M_y = 0.f;
+  S_space.M_width = 1.f;
+  S_space.M_height = 1.f;
+  S_space.M_transposed = 0;
+}
+
+void
 set_x (float v)
 {
   M_x = v;
@@ -130,69 +140,120 @@ scaled_scale_y (float v)
 
 
 
-
-float
-x (void)
+static float
+transposed_x (void)
 {
   if (!S_space.M_transposed)
     return scaled_x ();
   else
     return scaled_y ();
+}
+
+static float
+transposed_y (void)
+{
+  if (!S_space.M_transposed)
+    return scaled_y ();
+  else
+    return scaled_x ();
+}
+
+static float
+transposed_width (void)
+{
+  if (!S_space.M_transposed)
+    return scaled_width ();
+  else
+    return scaled_height ();
+}
+
+static float
+transposed_height (void)
+{
+  if (!S_space.M_transposed)
+    return scaled_height ();
+  else
+    return scaled_width ();
+}
+
+static void
+transposed_move_x (float v)
+{
+  if (!S_space.M_transposed)
+    scaled_move_x (v);
+  else
+    scaled_move_y (v);
+}
+
+static void
+transposed_move_y (float v)
+{
+  if (!S_space.M_transposed)
+    scaled_move_y (v);
+  else
+    scaled_move_x (v);
+}
+
+static void
+transposed_scale_x (float v)
+{
+  if (!S_space.M_transposed)
+    scaled_scale_x (v);
+  else
+    scaled_scale_y (v);
+}
+
+static void
+transposed_scale_y (float v)
+{
+  if (!S_space.M_transposed)
+    scaled_scale_y (v);
+  else
+    scaled_scale_x (v);
+}
+
+static void
+transposed_transpose (void)
+{
+  S_space.M_transposed = !S_space.M_transposed;
+}
+
+
+
+float
+x (void)
+{
+  return transposed_x ();
 }
 
 float
 y (void)
 {
-  if (!S_space.M_transposed)
-    return scaled_y ();
-  else
-    return scaled_x ();
+  return transposed_y ();
 }
 
 float
 width (void)
 {
-  if (!S_space.M_transposed)
-    return scaled_width ();
-  else
-    return scaled_height ();
+  return transposed_width ();
 }
 
 float
 height (void)
 {
-  if (!S_space.M_transposed)
-    return scaled_height ();
-  else
-    return scaled_width ();
-}
-
-void
-space_reset (void)
-{
-  S_space.M_x = 0.f;
-  S_space.M_y = 0.f;
-  S_space.M_width = 1.f;
-  S_space.M_height = 1.f;
-  S_space.M_transposed = 0;
+  return transposed_height ();
 }
 
 void
 space_move_x (float v)
 {
-  if (!S_space.M_transposed)
-    scaled_move_x (v);
-  else
-    scaled_move_y (v);
+  transposed_move_x (v);
 }
 
 void
 space_move_y (float v)
 {
-  if (!S_space.M_transposed)
-    scaled_move_y (v);
-  else
-    scaled_move_x (v);
+  transposed_move_y (v);
 }
 
 void
@@ -205,19 +266,13 @@ space_move (float x, float y)
 void
 space_scale_x (float v)
 {
-  if (!S_space.M_transposed)
-    scaled_scale_x (v);
-  else
-    scaled_scale_y (v);
+  transposed_scale_x (v);
 }
 
 void
 space_scale_y (float v)
 {
-  if (!S_space.M_transposed)
-    scaled_scale_y (v);
-  else
-    scaled_scale_x (v);
+  transposed_scale_y (v);
 }
 
 void
@@ -230,5 +285,5 @@ space_scale (float v)
 void
 space_transpose (void)
 {
-  S_space.M_transposed = !S_space.M_transposed;
+  transposed_transpose ();
 }
