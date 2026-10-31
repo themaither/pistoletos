@@ -9,10 +9,15 @@ extern "C"
 {
 #endif
 
-float x (float);
-float y (float);
-float width  (float);
-float height (float);
+void set_x (float);
+void set_y (float);
+void set_width  (float);
+void set_height (float);
+
+float x (void);
+float y (void);
+float width  (void);
+float height (void);
 
 void space_reset (void);
 
@@ -23,6 +28,8 @@ void space_move_y (float);
 void space_scale (float);
 void space_scale_x (float);
 void space_scale_y (float);
+
+void space_transpose (void);
 
 #ifdef __cplusplus
 }
