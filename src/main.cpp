@@ -29,19 +29,27 @@ update (void)
 }
 
 static void
+draw_rectangle (int _x, int _y, int _width, int _height)
+{
+  set_x (_x);
+  set_y (_y);
+  int x0 = x ();
+  int y0 = y ();
+
+  set_x (_x + _width);
+  set_y (_y + _height);
+  int x1 = x ();
+  int y1 = y ();
+
+  DrawRectangle (x0, y0, x1 - x0, y1 - y0, RED);
+}
+
+static void
 draw_image (void)
 {
-  set_x (0);
-  set_y (0);
-  set_width (16);
-  set_height (16);
-  DrawRectangle (x (), y (), width (), height (), RED);
+  draw_rectangle (0, 0, 16, 16);
 
-  set_x (16);
-  set_y (0);
-  set_width (16);
-  set_height (16);
-  DrawRectangle (x (), y (), width (), height (), GREEN);
+  draw_rectangle (16, 16, 16, 16);
 }
 
 static void
@@ -51,19 +59,7 @@ draw (void)
 
   DrawTexture (bg_texture, 0, 0, WHITE);
 
-  space_move_x (-8);
-  space_move_y (-16);
-  space_scale_x (0.5);
-  space_move_y (-2);
-  space_transpose ();
-  space_move_x (-12);
-  space_scale_x (0.5);
-  space_scale_y (0.25);
-  space_transpose ();
-  space_move_x (64);
-  space_move_y (64);
   draw_image ();
-
 
   // screen_host_draw ();
 }
