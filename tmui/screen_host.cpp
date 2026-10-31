@@ -7,14 +7,14 @@
 
 struct screen
 {
-  int descriptor;
-  int (*update)(int);
-  void (*draw)(int);
-  void (*signal)(int, int);
+  int M_descriptor;
+  int  (*M_update)(int);
+  void (*M_draw)  (int);
+  void (*M_signal)(int, int);
 };
 
-static int M_popped = 0;
-static std::vector<screen> M_screens;
+static int S_popped = 0;
+static std::vector<screen> S_screens;
 
 extern "C"
 void
@@ -24,35 +24,35 @@ screen_host_push (int desc,
                   void (*signal)(int, int))
 {
   assert (update != NULL);
-  M_screens.push_back (screen{ desc, update, draw, signal });
-  M_popped = 1;
+  S_screens.push_back (screen{ desc, update, draw, signal });
+  S_popped = 1;
 }
 
 extern "C"
 void screen_host_pop (void)
 {
-  assert (M_screens.size () != 0);
-  M_screens.pop_back ();
-  M_popped = 1;
+  assert (S_screens.size () != 0);
+  S_screens.pop_back ();
+  S_popped = 1;
 }
 
 extern "C"
 void screen_host_kill (int result)
 {
   screen_host_pop ();
-  if (M_screens.size () != 0)
-    if (M_screens.back ().signal)
-      M_screens.back ().signal (M_screens.back ().descriptor, result);
+  if (S_screens.size () != 0)
+    if (S_screens.back ().M_signal)
+      S_screens.back ().M_signal (S_screens.back ().M_descriptor, result);
 }
 
 extern "C"
 void screen_host_update (void)
 {
-  M_popped = 0;
-  if (M_screens.size () == 0)
+  S_popped = 0;
+  if (S_screens.size () == 0)
     return;
 
-  int result = M_screens.back ().update (M_screens.back ().descriptor);
+  int result = S_screens.back ().M_update (S_screens.back ().M_descriptor);
 
   if (result != 0)
     screen_host_kill (result);
@@ -61,9 +61,9 @@ void screen_host_update (void)
 extern "C"
 void screen_host_draw (void)
 {
-  if (M_screens.size () == 0)
+  if (S_screens.size () == 0)
     return;
 
-  if (M_screens.back ().draw)
-    M_screens.back ().draw (M_screens.back ().descriptor);
+  if (S_screens.back ().M_draw)
+    S_screens.back ().M_draw (S_screens.back ().M_descriptor);
 }
