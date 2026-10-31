@@ -60,6 +60,8 @@ draw (void)
   space_scale_x (0.5);
   space_scale_y (0.25);
   space_transpose ();
+  space_move_x (64);
+  space_move_y (64);
   draw_image ();
 
 
