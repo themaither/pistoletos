@@ -15,6 +15,7 @@
 #include <screen_host.h>
 
 static int S_close_flag = 0;
+static int S_manual_update = 0;
 
 static void (*S_update)(void);
 static void (*S_draw)(void);
@@ -69,7 +70,11 @@ cli ()
         }
 
       if (strcmp (field, "yield") == 0)
-        return 0;
+        {
+          if (S_manual_update)
+            S_update ();
+          return 0;
+        }
 
       dlf_errorf ("Unregonized command: '%s'. Run 'help' to list possible commands",
                   field);
@@ -79,6 +84,12 @@ cli ()
 }
 #endif /* PROFILE_POSIX */
 
+static void
+game_manual_frames (void)
+{
+  S_manual_update = 1;
+}
+
 void
 game_init (int argc, char **argv)
 {
@@ -87,15 +98,22 @@ game_init (int argc, char **argv)
 
   setlocale (LC_ALL, "");
 
-  autodep_dlf_init ();
-  autodep_optbus_init ();
+  dlf_init ();
+  optbus_init ();
+  Btn_init ();
 
-  optbus_push("interactive", "Show user friendly input prompt in console",
+  optbus_push("interactive",
+              "Show user friendly input prompt in console",
               dlf_interactive);
 
-  optbus_push("noninteractive", "Disable interactive mode", dlf_noninteractive);
+  optbus_push("noninteractive",
+              "Disable interactive mode",
+              dlf_noninteractive);
 
-  autodep_Btn_init ();
+  optbus_push("manual-update",
+              "Game state is not updated automatically",
+              game_manual_frames);
+
   dlf_async ();
 
 #ifdef PROFILE_POSIX
@@ -119,7 +137,8 @@ game_loop (void)
 #endif
       BtnReadEvents ();
 
-      S_update ();
+      if (!S_manual_update)
+        S_update ();
 
       if (S_close_flag)
         break;
@@ -139,6 +158,7 @@ game_close (void)
   S_close_flag = 1;
   CloseAudioDevice ();
   CloseWindow ();
+  dlf_close ();
 }
 
 void

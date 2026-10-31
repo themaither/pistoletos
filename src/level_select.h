@@ -10,7 +10,6 @@ extern "C"
 #endif
 
 void level_select_init (void);
-void autodep_level_select_init (void);
 int level_select_update (int);
 void level_select_draw (int);
 

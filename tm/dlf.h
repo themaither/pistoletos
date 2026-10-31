@@ -14,9 +14,6 @@ extern "C"
 /* Should be called before any further functions. */
 void dlf_init (void);
 
-/* Automatically import all dependencies and init. */
-void autodep_dlf_init (void);
-
 void dlf_close (void);
 
 void autodep_dlf_close (void);

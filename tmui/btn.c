@@ -8,8 +8,6 @@
 #include <dlf.h>
 #include <string.h>
 
-static int S_autodep_load_counter = 0;
-
 static int S_press = -1;
 static int S_pressed = 0;
 static int S_abadoned = 0;
@@ -89,17 +87,6 @@ Btn_init (void)
   clibus_doc ("   User input emulation");
   clibus_usage ("btn [COMMAND]...");
   clibus_push ("btn", cli);
-}
-
-void
-autodep_Btn_init (void)
-{
-  autodep_dlf_init ();
-
-  if (S_autodep_load_counter == 0)
-    Btn_init ();
-
-  ++S_autodep_load_counter;
 }
 
 void

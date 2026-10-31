@@ -10,7 +10,6 @@ extern "C"
 #endif
 
 void session_init (void);
-void autodep_session_init (void);
 void session_draw (int);
 int session_update (int);
 void session_reset (void);

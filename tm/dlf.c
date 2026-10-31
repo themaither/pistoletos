@@ -18,8 +18,6 @@
 #include <readline/history.h>
 #endif /* TMLIB_USE_READLINE */
 
-static int autodep_load_counter = 0;
-
 struct source_state
 {
   int manual;
@@ -177,17 +175,6 @@ dlf_init (void)
   handler_installed = 0;
   using_history ();
 #endif /* TMLIB_USE_READLINE */
-}
-
-void
-autodep_dlf_init (void)
-{
-  if (autodep_load_counter == 0)
-    {
-      dlf_init ();
-    }
-
-  ++autodep_load_counter;
 }
 
 static void
@@ -790,15 +777,4 @@ dlf_close (void)
       handler_installed = 0;
     }
 #endif /* TMLIB_USE_READLINE */
-}
-
-void
-autodep_dlf_close (void)
-{
-  --autodep_load_counter;
-
-  if (autodep_load_counter == 0)
-    {
-      dlf_close ();
-    }
 }

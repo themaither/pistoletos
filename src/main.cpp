@@ -5,6 +5,8 @@
 #include <screen_host.h>
 #include <assets/assets.h>
 #include <title.h>
+#include <level_select.h>
+#include <session.h>
 #include <ui8_II.h>
 #include <sounds.h>
 #include <delegate.h>
@@ -47,7 +49,9 @@ main (int argc, char **argv)
   game_setdraw (draw);
   game_setupdate (update);
 
-  autodep_title_init ();
+  session_init ();
+  level_select_init ();
+  title_init ();
 
   screen_host_push (0, title_update, title_draw, NULL);
 

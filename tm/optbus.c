@@ -86,20 +86,6 @@ optbus_init (void)
 }
 
 void
-autodep_optbus_init (void)
-{
-#if TMLIB_OPTBUS
-  static int imported = 0;
-
-  if (imported)
-    return;
-
-  optbus_init ();
-  imported = 1;
-#endif /* TMLIB_OPTBUS */
-}
-
-void
 optbus_doc (const char *doc)
 {
 #if TMLIB_OPTBUS

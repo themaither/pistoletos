@@ -160,17 +160,6 @@ level_select_init (void)
 }
 
 void
-autodep_level_select_init (void)
-{
-  autodep_session_init ();
-
-  if (S_autodep_load_counter == 0)
-    level_select_init ();
-
-  ++S_autodep_load_counter;
-}
-
-void
 level_select_draw (int)
 {
   ui8_select ();

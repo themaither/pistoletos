@@ -15,8 +15,6 @@
 static int S_control;
 static int S_playing = 0;
 
-static int S_autodep_load_counter = 0;
-
 static void
 play (void)
 {
@@ -106,18 +104,6 @@ title_init (void)
   clibus_doc ("   Title screen functionality");
   clibus_usage ("title [COMMAND]...");
   clibus_push ("title", cli);
-}
-
-void
-autodep_title_init (void)
-{
-  autodep_level_select_init ();
-  autodep_dlf_init ();
-
-  if (S_autodep_load_counter == 0)
-    title_init ();
-
-  ++S_autodep_load_counter;
 }
 
 void

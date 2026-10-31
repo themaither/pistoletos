@@ -12,9 +12,6 @@ extern "C"
 /* Should be called before library is used. */
 void optbus_init (void);
 
-/* Automatically import all dependencies and init */
-void autodep_optbus_init (void);
-
 /* Sets a message shown if --help is called. */
 void optbus_doc (const char *doc);
 

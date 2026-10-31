@@ -10,7 +10,6 @@ extern "C"
 #endif
 
 void Btn_init (void);
-void autodep_Btn_init (void);
 
 /* should be called every frame before IsBtnPressed and IsBtnDown */
 void BtnReadEvents (void);

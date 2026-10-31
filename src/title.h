@@ -10,7 +10,6 @@ extern "C"
 #endif
 
 void title_init (void);
-void autodep_title_init (void);
 void title_draw (int);
 int title_update (int);
 
