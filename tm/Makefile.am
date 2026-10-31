@@ -7,6 +7,7 @@ libtm_a_SOURCES = dlf.c dlf.h \
                   strdupf.c strdupf.h \
                   progmsg.c progmsg.h \
                   imath.c imath.h \
-                  delegate.c delegate.h
+                  delegate.c delegate.h \
+                  geometry.c geometry.h
 libtm_a_DEPENDENCIES = ../lib/libgnu.a
 libtm_a_CFLAGS = -I$(srcdir)/../lib -I../lib
