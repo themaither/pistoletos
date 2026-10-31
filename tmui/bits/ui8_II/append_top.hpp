@@ -137,6 +137,9 @@ ui8_append_top (void)
   self.M_primary = ui8_pop ();
   self.M_whaton = 0;
 
+  if (!self.M_appended.M_interactive)
+    self.M_whaton = 1;
+
   int desc = S_appends.push (self);
 
     ui8_noninteractive ();
