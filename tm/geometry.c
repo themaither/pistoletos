@@ -40,22 +40,62 @@ set_height (float v)
   M_height = v;
 }
 
+
+
+static float
+moved_x (void)
+{
+  return (M_x - S_space.M_x);
+}
+
+static float
+moved_y (void)
+{
+  return (M_y - S_space.M_y);
+}
+
+static float
+moved_width (void)
+{
+  return M_width;
+}
+
+static float
+moved_height (void)
+{
+  return M_height;
+}
+
+static void
+moved_move_x (float v)
+{
+  S_space.M_x += v;
+}
+
+static void
+moved_move_y (float v)
+{
+  S_space.M_y += v;
+}
+
+
+
 float
 x (void)
 {
   if (!S_space.M_transposed)
-    return (M_x - S_space.M_x) / S_space.M_width;
+    return moved_x () / S_space.M_width;
   else
-    return (M_y - S_space.M_y) / S_space.M_height;
+    return moved_y () / S_space.M_height;
 }
 
 float
 y (void)
 {
   if (!S_space.M_transposed)
-    return (M_y - S_space.M_y) / S_space.M_height;
+    return moved_y () / S_space.M_height;
   else
-    return (M_x - S_space.M_x) / S_space.M_width;
+    return moved_x () / S_space.M_width;
 }
 
 float
@@ -87,35 +127,28 @@ space_reset (void)
 }
 
 void
+space_move_x (float v)
+{
+  if (!S_space.M_transposed)
+    moved_move_x (v * S_space.M_width);
+  else
+    moved_move_y (v * S_space.M_height);
+}
+
+void
+space_move_y (float v)
+{
+  if (!S_space.M_transposed)
+    moved_move_y (v * S_space.M_height);
+  else
+    moved_move_x (v * S_space.M_width);
+}
+
+void
 space_move (float x, float y)
 {
-  S_space.M_x += x;
-  S_space.M_y += y;
-}
-
-void
-space_move_x (float x)
-{
-  if (!S_space.M_transposed)
-    S_space.M_x += x * S_space.M_width;
-  else
-    S_space.M_y += x * S_space.M_height;
-}
-
-void
-space_move_y (float y)
-{
-  if (!S_space.M_transposed)
-    S_space.M_y += y * S_space.M_height;
-  else
-    S_space.M_x += y * S_space.M_width;
-}
-
-void
-space_scale (float v)
-{
-  S_space.M_width *= v;
-  S_space.M_height *= v;
+  space_move_x (x);
+  space_move_y (y);
 }
 
 void
@@ -134,6 +167,13 @@ space_scale_y (float v)
     S_space.M_height *= v;
   else
     S_space.M_width *= v;
+}
+
+void
+space_scale (float v)
+{
+  space_scale_x (v);
+  space_scale_y (v);
 }
 
 void

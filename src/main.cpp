@@ -51,9 +51,14 @@ draw (void)
 
   DrawTexture (bg_texture, 0, 0, WHITE);
 
+  space_move_x (-8);
+  space_move_y (-16);
   space_scale_x (0.5);
+  space_move_y (-2);
   space_transpose ();
+  space_move_x (-12);
   space_scale_x (0.5);
+  space_scale_y (0.25);
   space_transpose ();
   draw_image ();
 
