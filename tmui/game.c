@@ -65,6 +65,10 @@ cli ()
         {
           puts ("yield");
           puts ("   Wait for the next game frame");
+          puts ("manual_update");
+          puts ("   Do not update game state automatically");
+          puts ("auto_update");
+          puts ("   Update game state automatically");
           clibus_apropos ();
           continue;
         }
@@ -76,6 +80,18 @@ cli ()
           return 0;
         }
 
+      if (strcmp (field, "manual_update") == 0)
+        {
+          game_manual_update ();
+          continue;
+        }
+
+      if (strcmp (field, "auto_update") == 0)
+        {
+          game_auto_update ();
+          continue;
+        }
+
       dlf_errorf ("Unregonized command: '%s'. Run 'help' to list possible commands",
                   field);
     }
@@ -84,10 +100,16 @@ cli ()
 }
 #endif /* PROFILE_POSIX */
 
-static void
-game_manual_frames (void)
+void
+game_manual_update (void)
 {
   S_manual_update = 1;
+}
+
+void
+game_auto_update (void)
+{
+  S_manual_update = 0;
 }
 
 void
@@ -111,8 +133,12 @@ game_init (int argc, char **argv)
               dlf_noninteractive);
 
   optbus_push("manual-update",
-              "Game state is not updated automatically",
-              game_manual_frames);
+              "Do not update game state automatically",
+              game_manual_update);
+
+  optbus_push("auto-update",
+              "Update game state automatically",
+              game_auto_update);
 
   dlf_async ();
 

@@ -21,6 +21,9 @@ void game_loop (void);
 
 void game_close (void);
 
+void game_manual_update (void);
+void game_auto_update   (void);
+
 #ifdef __cplusplus
 }
 #endif
