@@ -386,6 +386,42 @@ cli ()
     }
 }
 
+static void
+session_cli ()
+{
+  const char *field;
+  float number;
+
+  field = dlgets ();
+  if (!field)
+    {
+      dlf_errorf ("Expected more fields. Type 'session help' for more info.");
+      return;
+    }
+  else if (strcmp (field, "help") == 0)
+    {
+      puts ("-session-");
+      puts ("session clear --- Remove all level info");
+      puts ("session start --- Start a level");
+    }
+  else if (strcmp (field, "clear") == 0)
+    {
+      session_clear ();
+      return;
+    }
+  else if (strcmp (field, "start") == 0)
+    {
+      session_start ();
+      return;
+    }
+  else
+    {
+      dlf_errorf ("Unrecognized level directive '%s'. Type 'session help' for more info.",
+                  field);
+      return;
+    }
+}
+
 extern "C" void
 session_reset ()
 {
@@ -452,6 +488,10 @@ session_init ()
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
+
+  clibus_doc ("   Manage session");
+  clibus_usage ("session [COMMAND]...");
+  clibus_push ("session", session_cli);
 
         ui8_begin_stack ();
             ui8_text ("Resume");
