@@ -11,6 +11,9 @@ assets.c : Makefile
 	xxd -n assets_title -i ${srcdir}/title.wav >>assets.c
 	xxd -n assets_assignment -i ${srcdir}/assignment.wav >>assets.c
 	xxd -n assets_roll -i ${srcdir}/roll.wav >>assets.c
+	xxd -n assets_tile1 -i ${srcdir}/tile1.png >>assets.c
+	xxd -n assets_tile2 -i ${srcdir}/tile2.png >>assets.c
+	xxd -n assets_tile3 -i ${srcdir}/tile3.png >>assets.c
 
 assets.h : Makefile
 	echo "" > assets.h
@@ -26,3 +29,9 @@ assets.h : Makefile
 	echo "extern unsigned int assets_assignment_len;" >> assets.h
 	echo "extern unsigned char assets_roll[];" >> assets.h
 	echo "extern unsigned int assets_roll_len;" >> assets.h
+	echo "extern unsigned char assets_tile1[];" >> assets.h
+	echo "extern unsigned int assets_tile1_len;" >> assets.h
+	echo "extern unsigned char assets_tile2[];" >> assets.h
+	echo "extern unsigned int assets_tile2_len;" >> assets.h
+	echo "extern unsigned char assets_tile3[];" >> assets.h
+	echo "extern unsigned int assets_tile3_len;" >> assets.h

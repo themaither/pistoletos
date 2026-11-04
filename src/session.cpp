@@ -29,6 +29,19 @@ static int S_timer_cond = 0;
 
 static int S_pause_ui;
 
+static Texture2D S_tile1_texture;
+static Texture2D S_tile2_texture;
+static Texture2D S_tile3_texture;
+
+static Texture2D
+LoadTextureFromMemory (unsigned char *data, int length)
+{
+  Image image = LoadImageFromMemory(".png", data, length);
+  Texture2D texture = LoadTextureFromImage (image);
+  UnloadImage (image);
+  return texture;
+}
+
 struct player
 {
   float M_x = 100;
@@ -432,6 +445,10 @@ pause_quit (void)
 extern "C" void
 session_init ()
 {
+  S_tile1_texture = LoadTextureFromMemory (assets_tile1, assets_tile1_len);
+  S_tile2_texture = LoadTextureFromMemory (assets_tile2, assets_tile2_len);
+  S_tile3_texture = LoadTextureFromMemory (assets_tile3, assets_tile3_len);
+
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
   clibus_push ("level", cli);
@@ -466,6 +483,19 @@ session_init ()
   S_pause_ui = ui8_hold ();
 }
 
+static void
+DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
+{
+  DrawRectangle (x, y, width, height, MAGENTA);
+
+  for (int i = 0; i < width / texture.width; ++i)
+    for (int j = 0; j < height / texture.height; ++j)
+      {
+        DrawTexture (texture, x + i * texture.width,
+                     y + j * texture.height, WHITE);
+      }
+}
+
 extern "C" void
 session_draw (int)
 {
@@ -477,10 +507,28 @@ session_draw (int)
     {
       if (S_walls[i].M_breakable == 2)
         continue;
-      /* self.dctx.fillStyle = wall.color; */
-      DrawRectangle (S_walls[i].M_x - S_walls[i].M_width / 2.f,
-                     S_walls[i].M_y - S_walls[i].M_height / 2.f,
-                     S_walls[i].M_width, S_walls[i].M_height, S_walls[i].M_color);
+
+      if (S_walls[i].M_breakable)
+        {
+          DrawTextureTiled (S_tile2_texture,
+                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_width, S_walls[i].M_height);
+        }
+      else if (S_walls[i].M_slippery)
+        {
+          DrawTextureTiled (S_tile3_texture,
+                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_width, S_walls[i].M_height);
+        }
+      else
+        {
+          DrawTextureTiled (S_tile1_texture,
+                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_width, S_walls[i].M_height);
+        }
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
