@@ -751,7 +751,7 @@ session_update (int)
 
   if (S_grounded && S_drag)
     {
-      S_player.M_sx /= powf (500000, GetFrameTime ());
+      S_player.M_sx /= powf (5000, GetFrameTime ());
     }
 
   for (size_t i = 0; i < S_triggers.size (); ++i)
