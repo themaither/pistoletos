@@ -116,23 +116,23 @@ level_select_init (void)
       ui8_my_window ();
 
         ui8_begin_stack ();
-            ui8_text ("Level 6");
+            ui8_text ("Level 1");
           ui8_button (mkdelegate_note (level, 6));
-            ui8_text ("Level 7");
+            ui8_text ("Level 2");
           ui8_button (mkdelegate_note (level, 7));
-            ui8_text ("Level 8");
+            ui8_text ("Level 3");
           ui8_button (mkdelegate_note (level, 8));
-            ui8_text ("Level 9");
+            ui8_text ("Level 4");
           ui8_button (mkdelegate_note (level, 9));
         ui8_stack ();
         ui8_text ("Death pit");
       ui8_my_window ();
 
         ui8_begin_stack ();
-            ui8_text ("Level 10");
+            ui8_text ("Level 1");
           ui8_button (mkdelegate_note (level, 10));
 
-            ui8_text ("Level 11");
+            ui8_text ("Level 2");
           ui8_button (mkdelegate_note (level, 11));
         ui8_stack ();
         ui8_text ("Frozen room");
