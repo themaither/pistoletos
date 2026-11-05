@@ -87,8 +87,9 @@ typedef struct {
   void (*M_min_request)(int, int *, int *);
 } ui8_control_t;
 
-ui8_control_t ui8_top (void);
-ui8_control_t ui8_pop (void);
+ui8_control_t ui8_top  (void);
+ui8_control_t ui8_pop  (void);
+void          ui8_push (ui8_control_t);
 
 int  ui8_iter_mark (void);
 void ui8_iter_begin (int mark);

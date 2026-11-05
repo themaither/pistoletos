@@ -80,80 +80,71 @@ back (void)
   screen_host_kill (1);
 }
 
+static void
+ui8_my_window ()
+{
+  ui8_control_t title = ui8_pop ();
+
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
+  ui8_border ();
+
+  ui8_push (title);
+  ui8_append_top ();
+
+  ui8_border ();
+}
+
 void
 level_select_init (void)
 {
     ui8_begin_stack ();
+        ui8_begin_stack ();
+            ui8_text ("Level 1");
+          ui8_button (mkdelegate_note (level, 1));
+            ui8_text ("Level 2");
+          ui8_button (mkdelegate_note (level, 2));
+            ui8_text ("Level 3");
+          ui8_button (mkdelegate_note (level, 3));
+            ui8_text ("Level 4");
+          ui8_button (mkdelegate_note (level, 4));
+            ui8_text ("Level 5");
+          ui8_button (mkdelegate_note (level, 5));
+        ui8_stack ();
+        ui8_text ("Entrance");
+      ui8_my_window ();
+
+        ui8_begin_stack ();
+            ui8_text ("Level 6");
+          ui8_button (mkdelegate_note (level, 6));
+            ui8_text ("Level 7");
+          ui8_button (mkdelegate_note (level, 7));
+            ui8_text ("Level 8");
+          ui8_button (mkdelegate_note (level, 8));
+            ui8_text ("Level 9");
+          ui8_button (mkdelegate_note (level, 9));
+        ui8_stack ();
+        ui8_text ("Death pit");
+      ui8_my_window ();
+
+        ui8_begin_stack ();
+            ui8_text ("Level 10");
+          ui8_button (mkdelegate_note (level, 10));
+
+            ui8_text ("Level 11");
+          ui8_button (mkdelegate_note (level, 11));
+        ui8_stack ();
+        ui8_text ("Frozen room");
+      ui8_my_window ();
 
       ui8_begin_stack ();
-
-        ui8_text ("Select level");
-
-          ui8_text ("Do not load level");
-        ui8_button (mkdelegate_note (level, 0));
-
-          ui8_text ("Level 1");
-        ui8_button (mkdelegate_note (level, 1));
-
-          ui8_text ("Level 2");
-        ui8_button (mkdelegate_note (level, 2));
-
-          ui8_text ("Level 3");
-        ui8_button (mkdelegate_note (level, 3));
-
-          ui8_text ("Level 4");
-        ui8_button (mkdelegate_note (level, 4));
-
-          ui8_text ("Level 5");
-        ui8_button (mkdelegate_note (level, 5));
-
-          ui8_text ("Level 6");
-        ui8_button (mkdelegate_note (level, 6));
-
-          ui8_text ("Level 7");
-        ui8_button (mkdelegate_note (level, 7));
-
-      ui8_stack ();
-
-      ui8_begin_stack ();
-
-          ui8_text ("Level 8");
-        ui8_button (mkdelegate_note (level, 8));
-
-          ui8_text ("Level 9");
-        ui8_button (mkdelegate_note (level, 9));
-
-          ui8_text ("Level 10");
-        ui8_button (mkdelegate_note (level, 10));
-
-          ui8_text ("Level 11");
-        ui8_button (mkdelegate_note (level, 11));
-
-          ui8_text ("Hard 1");
-        ui8_button (mkdelegate_note (level, 101));
-
-          ui8_text ("Hard 2");
-        ui8_button (mkdelegate_note (level, 102));
-
-          ui8_text ("Hard 3");
-        ui8_button (mkdelegate_note (level, 103));
-
-      ui8_stack ();
-
-      ui8_begin_stack ();
-
-          ui8_text ("Hard 4");
-        ui8_button (mkdelegate_note (level, 104));
-
-          ui8_text ("Hard 5");
-        ui8_button (mkdelegate_note (level, 105));
-
           ui8_text ("<-- Go Back");
         ui8_button (mkdelegate (back));
-
       ui8_stack ();
-
     ui8_hstack ();
+  ui8_text ("Level select");
+  ui8_append_top ();
 
   ui8_center ();
   S_top = ui8_hold ();

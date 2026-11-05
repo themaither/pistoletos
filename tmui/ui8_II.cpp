@@ -234,6 +234,12 @@ ui8_pop (void)
   return control;
 }
 
+extern "C" void
+ui8_push (ui8_control_t control)
+{
+  S_controls.push (control);
+}
+
 extern "C" int
 ui8_selected (void)
 {
