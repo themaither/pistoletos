@@ -206,31 +206,31 @@ level_mkrectangle ()
     {
       case TYPE_WALL:
         S_level.M_walls.push_back({
-          M_x: x,
-          M_y: y,
-          M_width: width,
-          M_height: height,
-          M_color: BLACK,
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_color = BLACK,
         });
         break;
       case TYPE_WALL_BREAKABLE:
         S_level.M_walls.push_back({
-          M_x: x,
-          M_y: y,
-          M_width: width,
-          M_height: height,
-          M_color: BROWN,
-          M_breakable: 1,
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_color = BROWN,
+          .M_breakable = 1,
         });
         break;
       case TYPE_WALL_ICE:
         S_level.M_walls.push_back({
-          M_x: x,
-          M_y: y,
-          M_width: width,
-          M_height: height,
-          M_color: BLUE,
-          M_slippery: 1,
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_color = BLUE,
+          .M_slippery = 1,
         });
         break;
       case TYPE_PLAYER:
@@ -239,20 +239,20 @@ level_mkrectangle ()
         break;
       case TYPE_TRIGGER_NEXT:
         S_level.M_triggers.push_back({
-          M_x: x,
-          M_y: y,
-          M_width: width,
-          M_height: height,
-          M_type: TYPE_TRIGGER_NEXT
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_type = TYPE_TRIGGER_NEXT
         });
         break;
       case TYPE_TRIGGER_DEAD:
         S_level.M_triggers.push_back({
-          M_x: x,
-          M_y: y,
-          M_width: width,
-          M_height: height,
-          M_type: TYPE_TRIGGER_DEAD
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_type = TYPE_TRIGGER_DEAD
         });
         break;
       case TYPE_BONUS:
@@ -273,6 +273,7 @@ level_reset (void)
 
   S_level.M_walls.clear ();
   S_level.M_triggers.clear ();
+  S_level.M_has_bonus = 0;
 }
 
 extern "C" void
