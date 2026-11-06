@@ -53,20 +53,8 @@ level (int note)
     case 11:
 #include <l11.lvl.h>
       break;
-    case 101:
-#include <h1.lvl.h>
-      break;
-    case 102:
-#include <h2.lvl.h>
-      break;
-    case 103:
-#include <h3.lvl.h>
-      break;
-    case 104:
-#include <h4.lvl.h>
-      break;
-    case 105:
-#include <h5.lvl.h>
+    case 12:
+#include <l12.lvl.h>
       break;
     }
   screen_host_push (0, session_update, session_draw, NULL);
@@ -131,9 +119,10 @@ level_select_init (void)
         ui8_begin_stack ();
             ui8_text ("Level 1");
           ui8_button (mkdelegate_note (level, 10));
-
             ui8_text ("Level 2");
           ui8_button (mkdelegate_note (level, 11));
+            ui8_text ("Level 3");
+          ui8_button (mkdelegate_note (level, 12));
         ui8_stack ();
         ui8_text ("Frozen room");
       ui8_my_window ();
