@@ -22,7 +22,12 @@ static int S_enabled;
 void
 sound_init (void)
 {
+#ifdef PROFILE_WEB
   S_enabled = 0;
+#else
+  S_enabled = 1;
+#endif
+
   S_playing = NULL;
   Wave win_wave = LoadWaveFromMemory(".wav", assets_win_cue, assets_win_cue_len);
   sound_win_cue = LoadSoundFromWave (win_wave);
@@ -97,7 +102,7 @@ sound_play_cue (Sound s)
     PlaySound (s);
 }
 
-int
+void
 sound_update (void)
 {
   if (S_playing && S_enabled && !IsSoundPlaying(*S_playing))
