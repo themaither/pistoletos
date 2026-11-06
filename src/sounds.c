@@ -7,6 +7,7 @@
 
 Sound sound_win_cue;
 Sound sound_death_cue;
+Sound sound_secret_cue;
 
 Sound sound_title;
 Sound sound_assignment;
@@ -27,6 +28,8 @@ sound_init (void)
   sound_win_cue = LoadSoundFromWave (win_wave);
   Wave death_wave = LoadWaveFromMemory(".wav", assets_death_cue, assets_death_cue_len);
   sound_death_cue = LoadSoundFromWave (death_wave);
+  Wave secret_wave = LoadWaveFromMemory(".wav", assets_secret_cue, assets_secret_cue_len);
+  sound_secret_cue = LoadSoundFromWave (secret_wave);
   Wave title_wave = LoadWaveFromMemory(".wav", assets_title, assets_title_len);
   sound_title = LoadSoundFromWave (title_wave);
   Wave assignment_wave = LoadWaveFromMemory(".wav", assets_assignment, assets_assignment_len);

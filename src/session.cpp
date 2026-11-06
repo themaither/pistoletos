@@ -14,6 +14,7 @@
 #include <btn.h>
 #include <assets/assets.h>
 #include <sounds.h>
+#include <level_select.h>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -28,6 +29,7 @@ static float S_timer = 1.0f;
 static int S_timer_cond = 0;
 
 static int S_pause_ui;
+static int S_note;
 
 static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
@@ -96,6 +98,7 @@ enum
   TYPE_PLAYER,
   TYPE_TRIGGER_NEXT,
   TYPE_TRIGGER_DEAD,
+  TYPE_BONUS
 };
 
 struct trigger
@@ -109,11 +112,22 @@ struct trigger
 
 static std::vector<trigger> S_triggers;
 
+struct bonus
+{
+  int M_x;
+  int M_y;
+};
+
+static bonus S_bonus;
+static int S_has_bonus;
+
 static struct
 {
   player M_player;
   std::vector<wall> M_walls;
   std::vector<trigger> M_triggers;
+  bonus M_bonus;
+  int M_has_bonus;
 } S_level;
 
 static float x;
@@ -172,6 +186,10 @@ level_tag (const char *field)
   else if (strcmp (field, "trigger_dead") == 0)
     {
       type = TYPE_TRIGGER_DEAD;
+    }
+  else if (strcmp (field, "bonus") == 0)
+    {
+      type = TYPE_BONUS;
     }
   else
     {
@@ -237,6 +255,11 @@ level_mkrectangle ()
           M_type: TYPE_TRIGGER_DEAD
         });
         break;
+      case TYPE_BONUS:
+        S_level.M_has_bonus = 1;
+        S_level.M_bonus.M_x = x;
+        S_level.M_bonus.M_y = y;
+        break;
     }
 
   type = 0;
@@ -262,6 +285,8 @@ session_clear (void)
 
   S_walls.clear ();
   S_triggers.clear ();
+
+  S_has_bonus = 0;
 }
 
 extern "C" void
@@ -275,6 +300,10 @@ session_start (void)
 
   S_walls = S_level.M_walls;
   S_triggers = S_level.M_triggers;
+
+  S_has_bonus = S_level.M_has_bonus;
+  S_bonus.M_x = S_level.M_bonus.M_x;
+  S_bonus.M_y = S_level.M_bonus.M_y;
 }
 
 static void
@@ -577,6 +606,13 @@ session_draw (int)
                      S_bullets[i].M_y - 2.5f,
                      5.f, 5.f, YELLOW);
     }
+
+  if (S_has_bonus)
+    {
+      DrawRectangle (S_bonus.M_x - 10.f,
+                     S_bonus.M_y - 10.f,
+                     20.f, 20.f, YELLOW);
+    }
 }
 
 static Vector2
@@ -793,6 +829,30 @@ session_update (int)
         }
     }
 
+
+  if (S_has_bonus)
+  {
+    Rectangle bonus;
+    Rectangle player;
+
+    player.x = S_player.M_x - 10;
+    player.y = S_player.M_y - 10;
+    player.width = 20;
+    player.height = 20;
+
+    bonus.x = S_bonus.M_x - 10;
+    bonus.y = S_bonus.M_y - 10;
+    bonus.width = 20;
+    bonus.height = 20;
+
+    if (CheckCollisionRecs (player, bonus))
+    {
+      S_has_bonus = 0;
+      sound_play_cue (sound_secret_cue);
+      level_select_secret |= S_note;
+    }
+  }
+
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
       S_bullets[i].M_x += S_bullets[i].M_sx * 500 * GetFrameTime ();
@@ -901,4 +961,10 @@ session_update (int)
   S_player.M_dy = 0;
 
   return 0;
+}
+
+extern "C" void
+session_setnote (int note)
+{
+  S_note = note;
 }

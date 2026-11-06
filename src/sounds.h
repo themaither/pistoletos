@@ -11,6 +11,7 @@ extern "C"
 
 extern Sound sound_win_cue;
 extern Sound sound_death_cue;
+extern Sound sound_secret_cue;
 
 extern Sound sound_title;
 extern Sound sound_assignment;

@@ -7,10 +7,13 @@
 #include <session.h>
 #include <screen_host.h>
 #include <sounds.h>
+#include <stdint.h>
 
 static int S_autodep_load_counter = 0;
 
 static int S_top;
+
+uint16_t level_select_secret;
 
 static void
 level (int note)
@@ -36,6 +39,7 @@ level (int note)
 #include <l5.lvl.h>
       break;
     case 6:
+      session_setnote (1);
 #include <l6.lvl.h>
       break;
     case 7:
@@ -45,6 +49,7 @@ level (int note)
 #include <l8.lvl.h>
       break;
     case 9:
+      session_setnote (2);
 #include <l9.lvl.h>
       break;
     case 10:
@@ -159,4 +164,3 @@ level_select_update (int)
 
   return 0;
 }
-

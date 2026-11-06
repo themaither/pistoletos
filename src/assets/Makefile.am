@@ -8,6 +8,7 @@ assets.c : Makefile
 	xxd -n assets_bg -i ${srcdir}/bg.png >>assets.c
 	xxd -n assets_win_cue -i ${srcdir}/win_cue.wav >>assets.c
 	xxd -n assets_death_cue -i ${srcdir}/death_cue.wav >>assets.c
+	xxd -n assets_secret_cue -i ${srcdir}/secret_cue.wav >>assets.c
 	xxd -n assets_title -i ${srcdir}/title.wav >>assets.c
 	xxd -n assets_assignment -i ${srcdir}/assignment.wav >>assets.c
 	xxd -n assets_roll -i ${srcdir}/roll.wav >>assets.c
@@ -23,6 +24,8 @@ assets.h : Makefile
 	echo "extern unsigned int assets_win_cue_len;" >> assets.h
 	echo "extern unsigned char assets_death_cue[];" >> assets.h
 	echo "extern unsigned int assets_death_cue_len;" >> assets.h
+	echo "extern unsigned char assets_secret_cue[];" >> assets.h
+	echo "extern unsigned int assets_secret_cue_len;" >> assets.h
 	echo "extern unsigned char assets_title[];" >> assets.h
 	echo "extern unsigned int assets_title_len;" >> assets.h
 	echo "extern unsigned char assets_assignment[];" >> assets.h
