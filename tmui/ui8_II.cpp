@@ -7,6 +7,7 @@
 #include <raylib.h>
 #include <btn.h>
 #include <imath.h>
+#include <screen_host.h>
 
 #include <vector>
 
@@ -345,6 +346,30 @@ extern "C" void
 ui8_nav_handle (void)
 {
   S_handled = 1;
+}
+
+static int
+screen_update (int d)
+{
+  ui8_nav_reset ();
+  ui8_select ();
+  ui8_update (d, 0, 0, 640, 400);
+  ui8_deselect ();
+  return 0;
+}
+
+static void
+screen_draw (int d)
+{
+  ui8_select ();
+  ui8_draw (d, 0, 0, 640, 400);
+  ui8_deselect ();
+}
+
+extern "C" void
+ui8_push_screen (int d)
+{
+  screen_host_push (d, screen_update, screen_draw, NULL);
 }
 
 #include "bits/ui8_II/button.hpp"
