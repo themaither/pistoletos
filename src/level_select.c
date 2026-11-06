@@ -12,6 +12,7 @@
 static int S_autodep_load_counter = 0;
 
 static int S_top;
+static int S_info;
 
 uint16_t level_select_secret;
 
@@ -89,11 +90,48 @@ ui8_my_window ()
   ui8_border ();
 }
 
+static void
+info_close (void)
+{
+  screen_host_kill (1);
+}
+
+static int
+info_update (int)
+{
+  sound_play_music (&sound_assignment);
+  ui8_nav_reset ();
+  ui8_select ();
+  ui8_update (S_info, 0, 0, 640, 400);
+  ui8_deselect ();
+  return 0;
+}
+
+static void
+info_draw (int)
+{
+  ui8_select ();
+  ui8_draw (S_info, 0, 0, 640, 400);
+  ui8_deselect ();
+}
+
+static void
+info_open (void)
+{
+  screen_host_push (0, info_update, info_draw, NULL);
+}
+
 void
 level_select_init (void)
 {
     ui8_begin_stack ();
+
+        ui8_text ("<-- Go back");
+      ui8_button (mkdelegate (back));
+
         ui8_begin_stack ();
+            ui8_text ("Info");
+          ui8_button (mkdelegate (info_open));
             ui8_text ("Level 1");
           ui8_button (mkdelegate_note (level, 1));
             ui8_text ("Level 2");
@@ -132,16 +170,24 @@ level_select_init (void)
         ui8_text ("Frozen room");
       ui8_my_window ();
 
-      ui8_begin_stack ();
-          ui8_text ("<-- Go Back");
-        ui8_button (mkdelegate (back));
-      ui8_stack ();
     ui8_hstack ();
   ui8_text ("Level select");
   ui8_append_top ();
 
   ui8_center ();
   S_top = ui8_hold ();
+
+  ui8_begin_stack ();
+  ui8_text ("You wake up in this wacky facility without");
+  ui8_text ("any memories of the past.  You don't feel");
+  ui8_text ("like being here, so escape at any cost!");
+  ui8_text ("Got it");
+  ui8_button (mkdelegate (info_close));
+  ui8_stack ();
+  ui8_text ("Lore");
+  ui8_my_window ();
+  ui8_center ();
+  S_info = ui8_hold ();
 }
 
 void

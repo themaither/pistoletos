@@ -34,6 +34,7 @@ typedef struct
 } delegate_t;
 
 delegate_t mkdelegate (void (*)(void));
+delegate_t nodelegate (void);
 delegate_t mkdelegate_note (void (*)(int), int);
 delegate_t mkdelegate_ptr (void (*)(void *), void *);
 

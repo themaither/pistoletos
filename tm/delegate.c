@@ -34,7 +34,8 @@ delegate_call (delegate_t d)
       S_ptr = d.UM_ptr.M_ptr;
     }
 
-  d.M_fn ();
+  if (d.M_fn)
+    d.M_fn ();
 }
 
 delegate_t
@@ -42,6 +43,14 @@ mkdelegate (void (*fn)(void))
 {
   delegate_t d;
   d.M_fn = fn;
+  return d;
+}
+
+delegate_t
+nodelegate (void)
+{
+  delegate_t d;
+  d.M_fn = NULL;
   return d;
 }
 
