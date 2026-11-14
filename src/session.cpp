@@ -556,8 +556,6 @@ session_init ()
 static void
 DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 {
-  DrawRectangle (x, y, width, height, MAGENTA);
-
   for (int i = 0; i < width / texture.width; ++i)
     for (int j = 0; j < height / texture.height; ++j)
       {
