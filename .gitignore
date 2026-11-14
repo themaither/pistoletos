@@ -14,5 +14,6 @@ configure
 config.h.in
 config.sub
 config.guess
+*.cache
 compile
 aclocal.m4
