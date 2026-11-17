@@ -139,7 +139,6 @@ info_open (void)
 static int
 secret_cond (void)
 {
-  return 1;
   return level_select_secret == 3;
 }
 
