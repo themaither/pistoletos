@@ -63,6 +63,15 @@ level (int note)
     case 12:
 #include <l12.lvl.h>
       break;
+    case 13:
+#include <l13.lvl.h>
+      break;
+    case 14:
+#include <l14.lvl.h>
+      break;
+    case 15:
+#include <l15.lvl.h>
+      break;
     }
   screen_host_push (0, session_update, session_draw, NULL);
   session_clear ();
@@ -221,12 +230,14 @@ level_select_init (void)
   ui8_text ("Go back");
   ui8_button (mkdelegate (info_close)); /* Doing same thing */
 
+  ui8_begin_stack ();
   ui8_text ("Level 1");
-  ui8_button (nodelegate ());
+  ui8_button (mkdelegate_note (level, 13));
   ui8_text ("Level 2");
-  ui8_button (nodelegate ());
+  ui8_button (mkdelegate_note (level, 14));
   ui8_text ("Level 3");
-  ui8_button (nodelegate ());
+  ui8_button (mkdelegate_note (level, 15));
+  ui8_stack ();
 
   ui8_text ("Hard levels");
   ui8_my_window ();

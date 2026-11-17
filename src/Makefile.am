@@ -11,11 +11,13 @@ pistoletos_SOURCES = main.cpp \
 
 BUILT_SOURCES = test.lvl.h hard_1.lvl.h \
                 l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
-                l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h
+                l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
+                l14.lvl.h l15.lvl.h
 
 CLEANFILES = test.lvl.h hard_1.lvl.h \
              l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
-             l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h
+             l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
+             l14.lvl.h l15.lvl.h
 
 test.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/test.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/test.lvl.dlf >test.lvl.h
@@ -23,30 +25,36 @@ test.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/test.lvl.dlf
 hard_1.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/hard_1.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/hard_1.lvl.dlf >hard_1.lvl.h
 
-l1.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l1.lvl.dlf
+l1.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l1.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l1.lvl.dlf >l1.lvl.h
-l2.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l2.lvl.dlf
+l2.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l2.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l2.lvl.dlf >l2.lvl.h
-l3.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l3.lvl.dlf
+l3.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l3.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l3.lvl.dlf >l3.lvl.h
-l4.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l4.lvl.dlf
+l4.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l4.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l4.lvl.dlf >l4.lvl.h
-l5.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l5.lvl.dlf
+l5.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l5.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l5.lvl.dlf >l5.lvl.h
-l6.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l6.lvl.dlf
+l6.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l6.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l6.lvl.dlf >l6.lvl.h
-l7.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l7.lvl.dlf
+l7.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l7.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l7.lvl.dlf >l7.lvl.h
-l8.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l8.lvl.dlf
+l8.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l8.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l8.lvl.dlf >l8.lvl.h
-l9.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l9.lvl.dlf
+l9.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l9.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l9.lvl.dlf >l9.lvl.h
-l10.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l10.lvl.dlf
+l10.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l10.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l10.lvl.dlf >l10.lvl.h
-l11.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l11.lvl.dlf
+l11.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l11.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l11.lvl.dlf >l11.lvl.h
-l12.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l12.lvl.dlf
+l12.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l12.lvl.dlf
 	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l12.lvl.dlf >l12.lvl.h
+l13.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
+	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l13.lvl.dlf >l13.lvl.h
+l14.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
+	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l14.lvl.dlf >l14.lvl.h
+l15.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
+	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l15.lvl.dlf >l15.lvl.h
 
 nodist_pistoletos_SOURCES = test.lvl.h hard_1.lvl.h
 
