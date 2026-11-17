@@ -13,6 +13,7 @@ static int S_autodep_load_counter = 0;
 
 static int S_top;
 static int S_info;
+static int S_page2_ui;
 
 uint16_t level_select_secret;
 
@@ -74,6 +75,11 @@ back (void)
   screen_host_kill (1);
 }
 
+/*
+  '* any control *' ; body
+  '* any control *' ; title
+  'ui8_my_window'
+*/
 static void
 ui8_my_window ()
 {
@@ -121,6 +127,19 @@ info_open (void)
   screen_host_push (0, info_update, info_draw, NULL);
 }
 
+static int
+secret_cond (void)
+{
+  return 1;
+  return level_select_secret == 3;
+}
+
+static void
+goto_secret (void)
+{
+  ui8_push_screen (S_page2_ui);
+}
+
 void
 level_select_init (void)
 {
@@ -128,6 +147,14 @@ level_select_init (void)
 
         ui8_text ("<-- Go back");
       ui8_button (mkdelegate (back));
+      ui8_begin_stack ();
+          ui8_text ("<-- Go back");
+        ui8_button (mkdelegate (back));
+          ui8_text ("?? Page 2 ??");
+          ui8_neutral (BROWN);
+        ui8_button (mkdelegate (goto_secret));
+      ui8_stack ();
+      ui8_replace_if (secret_cond);
 
         ui8_begin_stack ();
             ui8_text ("Info");
@@ -188,6 +215,29 @@ level_select_init (void)
   ui8_my_window ();
   ui8_center ();
   S_info = ui8_hold ();
+
+  ui8_begin_stack ();
+
+  ui8_text ("Go back");
+  ui8_button (mkdelegate (info_close)); /* Doing same thing */
+
+  ui8_text ("Level 1");
+  ui8_button (nodelegate ());
+  ui8_text ("Level 2");
+  ui8_button (nodelegate ());
+  ui8_text ("Level 3");
+  ui8_button (nodelegate ());
+
+  ui8_text ("Hard levels");
+  ui8_my_window ();
+
+  ui8_hstack ();
+
+  ui8_text ("[PAGE 2] Level select [PAGE 2]");
+  ui8_append_top ();
+
+  ui8_center ();
+  S_page2_ui = ui8_hold ();
 }
 
 void
