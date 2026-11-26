@@ -150,6 +150,10 @@ game_init (int argc, char **argv)
   InitWindow (640, 400, PACKAGE_STRING);
   SetExitKey (0);
 
+  BeginDrawing ();
+  DrawText ("Loading ...", 0, 0, 20, WHITE);
+  EndDrawing ();
+
   InitAudioDevice ();
 }
 
