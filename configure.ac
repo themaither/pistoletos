@@ -6,6 +6,7 @@ AC_INIT([pistoletos], [2.0], [themaither@gmail.com])
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 
 gl_EARLY
+AC_PROG_RANLIB
 AC_PROG_CC
 AC_PROG_CXX
 

@@ -836,7 +836,7 @@ session_update (int)
 
       if (CheckCollisionRecs (surf, wall))
         {
-          if (!S_walls[i].M_slippery)
+          if (!S_walls[i].M_slippery && S_walls[i].M_breakable != 2)
             S_drag = 1;
           S_grounded = true;
           break;
