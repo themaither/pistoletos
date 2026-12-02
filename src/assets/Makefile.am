@@ -15,6 +15,7 @@ assets.c : Makefile
 	xxd -n assets_tile1 -i ${srcdir}/tile1.png >>assets.c
 	xxd -n assets_tile2 -i ${srcdir}/tile2.png >>assets.c
 	xxd -n assets_tile3 -i ${srcdir}/tile3.png >>assets.c
+	xxd -n assets_player -i ${srcdir}/player.png >>assets.c
 
 assets.h : Makefile
 	echo "" > assets.h
@@ -38,3 +39,5 @@ assets.h : Makefile
 	echo "extern unsigned int assets_tile2_len;" >> assets.h
 	echo "extern unsigned char assets_tile3[];" >> assets.h
 	echo "extern unsigned int assets_tile3_len;" >> assets.h
+	echo "extern unsigned char assets_player[];" >> assets.h
+	echo "extern unsigned int assets_player_len;" >> assets.h

@@ -34,6 +34,7 @@ static int S_note;
 static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
+static Texture2D S_player_texture;
 
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
@@ -514,6 +515,7 @@ session_init ()
   S_tile1_texture = LoadTextureFromMemory (assets_tile1, assets_tile1_len);
   S_tile2_texture = LoadTextureFromMemory (assets_tile2, assets_tile2_len);
   S_tile3_texture = LoadTextureFromMemory (assets_tile3, assets_tile3_len);
+  S_player_texture = LoadTextureFromMemory (assets_player, assets_player_len);
 
   clibus_doc ("   Operate on current level");
   clibus_usage ("level [COMMAND]...");
@@ -571,6 +573,65 @@ session_draw (int)
 
   DrawRectangle (S_player.M_x - 10,
                  S_player.M_y - 10, 20, 20, RED);
+  static int S_last_horiz = 1;
+
+  if (S_horizontal != 0)
+    S_last_horiz = S_horizontal;
+
+  if (S_last_horiz > 0)
+    {
+      if (!S_grounded)
+        {
+          DrawTexturePro(S_player_texture,
+                        {0, 100, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 0}, 0.f, WHITE);
+        }
+      else if (S_horizontal == 0)
+        {
+          DrawTexturePro(S_player_texture,
+                        {0, 60, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 0}, 0.f, WHITE);
+        }
+      else
+        {
+          if (fmod (GetTime (), .2f) < .1f)
+            DrawTexturePro(S_player_texture,
+                          {0, 140, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 0}, 0.f, WHITE);
+          else
+            DrawTexturePro(S_player_texture,
+                          {0, 60, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 0}, 0.f, WHITE);
+        }
+    }
+  else
+    {
+      if (!S_grounded)
+        {
+          DrawTexturePro(S_player_texture,
+                        {0, 80, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 0}, 0.f, WHITE);
+        }
+      else if (S_horizontal == 0)
+        {
+          DrawTexturePro(S_player_texture,
+                        {0, 40, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 0}, 0.f, WHITE);
+        }
+      else
+        {
+          if (fmod (GetTime (), .2f) < .1f)
+            DrawTexturePro(S_player_texture,
+                          {0, 120, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 0}, 0.f, WHITE);
+          else
+            DrawTexturePro(S_player_texture,
+                          {0, 40, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 0}, 0.f, WHITE);
+        }
+
+    }
+
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
       if (S_walls[i].M_breakable == 2)
