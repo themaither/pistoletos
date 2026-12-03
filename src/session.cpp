@@ -571,8 +571,6 @@ session_draw (int)
 {
   ClearBackground (SKYBLUE);
 
-  DrawRectangle (S_player.M_x - 10,
-                 S_player.M_y - 10, 20, 20, RED);
   static int S_last_horiz = 1;
 
   if (S_horizontal != 0)
