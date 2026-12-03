@@ -13,7 +13,6 @@ static int S_autodep_load_counter = 0;
 
 static int S_top;
 static int S_info;
-static int S_page2_ui;
 
 uint16_t level_select_secret;
 
@@ -142,74 +141,70 @@ secret_cond (void)
   return level_select_secret == 3;
 }
 
-static void
-goto_secret (void)
-{
-  ui8_push_screen (S_page2_ui);
-}
-
 void
 level_select_init (void)
 {
-    ui8_begin_stack ();
-
-        ui8_text ("<-- Go back");
-      ui8_button (mkdelegate (back));
-      ui8_begin_stack ();
-          ui8_text ("<-- Go back");
-        ui8_button (mkdelegate (back));
-          ui8_text ("?? Page 2 ??");
-          ui8_neutral (BROWN);
-        ui8_button (mkdelegate (goto_secret));
-      ui8_stack ();
-      ui8_replace_if (secret_cond);
-
-        ui8_begin_stack ();
+  ui8_begin_stack ();
             ui8_text ("Info");
           ui8_button (mkdelegate (info_open));
-            ui8_text ("Level 1");
+  ui8_begin_stack ();
+            ui8_text ("1");
           ui8_button (mkdelegate_note (level, 1));
-            ui8_text ("Level 2");
+            ui8_text ("2");
           ui8_button (mkdelegate_note (level, 2));
-            ui8_text ("Level 3");
+            ui8_text ("3");
           ui8_button (mkdelegate_note (level, 3));
-            ui8_text ("Level 4");
+            ui8_text ("4");
           ui8_button (mkdelegate_note (level, 4));
-            ui8_text ("Level 5");
+            ui8_text ("5");
           ui8_button (mkdelegate_note (level, 5));
-        ui8_stack ();
-        ui8_text ("Entrance");
-      ui8_my_window ();
-
-        ui8_begin_stack ();
-            ui8_text ("Level 1");
+            ui8_text ("6");
           ui8_button (mkdelegate_note (level, 6));
-            ui8_text ("Level 2");
+            ui8_text ("7");
           ui8_button (mkdelegate_note (level, 7));
-            ui8_text ("Level 3");
+            ui8_text ("8");
           ui8_button (mkdelegate_note (level, 8));
-            ui8_text ("Level 4");
+            ui8_text ("9");
           ui8_button (mkdelegate_note (level, 9));
-        ui8_stack ();
-        ui8_text ("Death pit");
-      ui8_my_window ();
-
-        ui8_begin_stack ();
-            ui8_text ("Level 1");
+            ui8_text ("10");
           ui8_button (mkdelegate_note (level, 10));
-            ui8_text ("Level 2");
+            ui8_text ("11");
           ui8_button (mkdelegate_note (level, 11));
-            ui8_text ("Level 3");
+            ui8_text ("12");
           ui8_button (mkdelegate_note (level, 12));
-        ui8_stack ();
-        ui8_text ("Frozen room");
-      ui8_my_window ();
-
-    ui8_hstack ();
-  ui8_text ("Level select");
+  ui8_hstack ();
+  ui8_text ("Facility Zero");
   ui8_append_top ();
 
+  ui8_text ("???");
+  ui8_accent (DARKGRAY);
+  ui8_border ();
+
+  ui8_begin_stack ();
+  ui8_text ("1");
+  ui8_button (mkdelegate_note (level, 13));
+  ui8_text ("2");
+  ui8_button (mkdelegate_note (level, 14));
+  ui8_text ("3");
+  ui8_button (mkdelegate_note (level, 15));
+  ui8_hstack ();
+  ui8_text ("Bonus levels");
+  ui8_append_top ();
+
+  ui8_replace_if (secret_cond);
+
+  ui8_stack ();
+  ui8_accent (BROWN);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
+  ui8_border ();
+  ui8_text ("<-- Back");
+  ui8_button (mkdelegate (back));
+  ui8_append_top ();
   ui8_center ();
+  ui8_text ("=== Level Select ===");
+  ui8_append_top ();
+
   S_top = ui8_hold ();
 
   ui8_begin_stack ();
@@ -223,31 +218,6 @@ level_select_init (void)
   ui8_my_window ();
   ui8_center ();
   S_info = ui8_hold ();
-
-  ui8_begin_stack ();
-
-  ui8_text ("Go back");
-  ui8_button (mkdelegate (info_close)); /* Doing same thing */
-
-  ui8_begin_stack ();
-  ui8_text ("Level 1");
-  ui8_button (mkdelegate_note (level, 13));
-  ui8_text ("Level 2");
-  ui8_button (mkdelegate_note (level, 14));
-  ui8_text ("Level 3");
-  ui8_button (mkdelegate_note (level, 15));
-  ui8_stack ();
-
-  ui8_text ("Hard levels");
-  ui8_my_window ();
-
-  ui8_hstack ();
-
-  ui8_text ("[PAGE 2] Level select [PAGE 2]");
-  ui8_append_top ();
-
-  ui8_center ();
-  S_page2_ui = ui8_hold ();
 }
 
 void
