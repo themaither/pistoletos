@@ -1,4 +1,4 @@
-SUBDIRS = lib tm tmui ui8 src example
+SUBDIRS = lib tm tmui ui8 src
 EXTRA_DIST = m4/gnulib-cache.m4 bin2c
 
 www : Makefile src/Makefile

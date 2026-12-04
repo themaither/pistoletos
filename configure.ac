@@ -40,7 +40,6 @@ AC_CONFIG_FILES([
   tmui/Makefile
   ui8/Makefile
   src/Makefile
-  example/Makefile
 ])
 
 AC_CONFIG_HEADERS([config.h])
