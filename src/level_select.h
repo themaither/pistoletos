@@ -12,8 +12,8 @@ extern "C"
 #endif
 
 void level_select_init (void);
-int level_select_update (int);
-void level_select_draw (int);
+void level_select_update (void);
+void level_select_draw (void);
 
 extern uint16_t level_select_secret;
 

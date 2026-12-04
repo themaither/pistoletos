@@ -1,87 +1,50 @@
-SUBDIRS = assets
-EXTRA_DIST = levels
+bin_PROGRAMS = program
+program_CFLAGS = $(RAYLIB_CFLAGS)
+program_CXXFLAGS = $(RAYLIB_CFLAGS)
 
-bin_PROGRAMS = pistoletos
+program_CPPFLAGS = -I$(top_srcdir)/ui8 \
+                   -I$(top_srcdir)/tmui \
+                   -I$(top_srcdir)/tm \
+                   -I$(top_srcdir)/lib -I$(top_builddir)/lib
 
-pistoletos_SOURCES = main.cpp \
-                     session.cpp session.h \
-                     title.c title.h \
-                     level_select.c level_select.h \
-                     sounds.c sounds.h
+program_LDADD = -L$(top_builddir)/ui8 -lui8 \
+                -L$(top_builddir)/tmui -ltmui \
+                -L$(top_builddir)/tm -ltm \
+                $(RAYLIB_LIBS) \
+                -L$(top_builddir)/lib -lgnu \
+                -lm \
+                $(EMSCRIPTEN_LDFLAGS)
 
-BUILT_SOURCES = test.lvl.h hard_1.lvl.h \
-                l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
-                l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
-                l14.lvl.h l15.lvl.h
+program_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libtmui.a $(top_builddir)/tm/libtm.a
 
-CLEANFILES = test.lvl.h hard_1.lvl.h \
-             l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
-             l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
-             l14.lvl.h l15.lvl.h
+program_SOURCES = main.cc \
+                  session.cc session.h \
+                  title.c title.h \
+                  level_select.c level_select.h \
+nodist_program_SOURCES = assets.c
 
-test.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/test.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/test.lvl.dlf >test.lvl.h
+ASSETS = $(srcdir)/assets/assignment.wav \
+         $(srcdir)/assets/bg.png \
+         $(srcdir)/assets/death_cue.wav \
+         $(srcdir)/assets/player.png \
+         $(srcdir)/assets/roll.wav \
+         $(srcdir)/assets/secret_cue.wav \
+         $(srcdir)/assets/tile1.png \
+         $(srcdir)/assets/tile2.png \
+         $(srcdir)/assets/tile3.png \
+         $(srcdir)/assets/title.wav \
+         $(srcdir)/assets/win_cue.wav
 
-hard_1.lvl.h : ${srcdir}/levels/convert.pl ${srcdir}/levels/hard_1.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/hard_1.lvl.dlf >hard_1.lvl.h
+BUILT_SOURCES = assets.c
 
-l1.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l1.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l1.lvl.dlf >l1.lvl.h
-l2.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l2.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l2.lvl.dlf >l2.lvl.h
-l3.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l3.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l3.lvl.dlf >l3.lvl.h
-l4.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l4.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l4.lvl.dlf >l4.lvl.h
-l5.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l5.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l5.lvl.dlf >l5.lvl.h
-l6.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l6.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l6.lvl.dlf >l6.lvl.h
-l7.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l7.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l7.lvl.dlf >l7.lvl.h
-l8.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l8.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l8.lvl.dlf >l8.lvl.h
-l9.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l9.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l9.lvl.dlf >l9.lvl.h
-l10.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l10.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l10.lvl.dlf >l10.lvl.h
-l11.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l11.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l11.lvl.dlf >l11.lvl.h
-l12.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l12.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l12.lvl.dlf >l12.lvl.h
-l13.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l13.lvl.dlf >l13.lvl.h
-l14.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l14.lvl.dlf >l14.lvl.h
-l15.lvl.h : Makefile ${srcdir}/levels/convert.pl ${srcdir}/levels/original/l13.lvl.dlf
-	${srcdir}/levels/convert.pl <${srcdir}/levels/original/l15.lvl.dlf >l15.lvl.h
+assets.c : Makefile $(top_srcdir)/bin2c
+	$(top_srcdir)/bin2c $(ASSETS) >assets.c
 
-nodist_pistoletos_SOURCES = test.lvl.h hard_1.lvl.h
+www : Makefile program $(top_srcdir)/tmui/shell.html
+	install -D program www/program.js
+	install -D program.wasm www/program.wasm
+	sed 's/{{{ SCRIPT }}}/<script src="program.js"><\/script>/' <$(top_srcdir)/tmui/shell.html >www/index.html
 
-pistoletos_CPPFLAGS = -g -I${srcdir} \
-                ${RAYLIB_CFLAGS} \
-                -I${srcdir}/../tm \
-                -I${srcdir}/../tmui \
-                -I../levels \
-                -Iassets \
-                $(READLINE_CFLAGS) \
-                -I${srcdir}/../lib -I../lib
+clean-local :
+	rm -rf www
 
-pistoletos_LDADD = -lm $(HARD_LOCALE_LIB) $(LIBC32CONV) \
-               ${EMSCRIPTEN_LDFLAGS} \
-               $(LIBUNISTRING) $(MBRTOWC_LIB) $(SETLOCALE_NULL_LIB) ${LIBGNU} \
-               -L../tmui -ltmui \
-               -L../tm -ltm \
-               -L../lib -lgnu \
-               -Lassets -lassets \
-               $(READLINE_LIBS) \
-               ${RAYLIB_LIBS}
-
-pistoletos_DEPENDENCIES = ${RAYLIB_DEPENDENCIES} \
-                          ../tm/libtm.a \
-                          ../tmui/libtmui.a \
-                          assets/libassets.a
-
-../raylib/raylib/libraylib.a :
-	emcmake cmake ${srcdir}/../raylib -B ../raylib
-	cd ../raylib; make

@@ -1,0 +1,29 @@
+#ifndef TMUILIB_SMIX_H_INCLUDED
+#define TMUILIB_SMIX_H_INCLUDED
+
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C"
+{
+#endif
+
+void smix_enable  (void);
+void smix_disable (void);
+int  smix_enabled (void);
+
+int  smix_open_wav  (uint8_t *data, size_t len);
+void smix_close_wav (int);
+
+void smix_play    (int);
+void smix_stop    (void);
+void smix_play_sfx (int);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* TMUILIB_SMIX_H_INCLUDED */
+
+

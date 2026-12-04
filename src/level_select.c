@@ -1,18 +1,24 @@
 #include <config.h>
+
+#include <tmlib.h>
+#include <tmuilib.h>
+#include <ui8.h>
+#include <hial.h>
+#include <gal.h>
+#include <smix.h>
 #include <session.h>
 #include <raylib.h>
-#include <ui8_II.h>
-#include <progmsg.h>
 #include <stddef.h>
 #include <session.h>
-#include <screen_host.h>
-#include <sounds.h>
 #include <stdint.h>
 
 static int S_autodep_load_counter = 0;
 
 static int S_top;
 static int S_info;
+
+static int S_title;
+static int S_assignment;
 
 uint16_t level_select_secret;
 
@@ -72,7 +78,8 @@ level (int note)
 #include <l15.lvl.h>
       break;
     }
-  screen_host_push (0, session_update, session_draw, NULL);
+
+  tmui_screen_host_push (mkdelegate (session_update), mkdelegate (session_draw));
   session_clear ();
   session_start ();
 }
@@ -80,7 +87,13 @@ level (int note)
 static void
 back (void)
 {
-  screen_host_kill (1);
+  tmui_screen_host_pop ();
+}
+
+static void
+darkblue (void)
+{
+  gal_raylib_color (DARKBLUE);
 }
 
 /*
@@ -93,9 +106,9 @@ ui8_my_window ()
 {
   ui8_control_t title = ui8_pop ();
 
-  ui8_accent (DARKBLUE);
-  ui8_light (BLACK);
-  ui8_dark (WHITE);
+  ui8_accent (darkblue);
+  ui8_light (gal_black);
+  ui8_dark (gal_white);
   ui8_border ();
 
   ui8_push (title);
@@ -107,22 +120,21 @@ ui8_my_window ()
 static void
 info_close (void)
 {
-  screen_host_kill (1);
+  tmui_screen_host_pop ();
 }
 
-static int
-info_update (int)
+static void
+info_update (void)
 {
-  sound_play_music (&sound_assignment);
+  smix_play (S_assignment);
   ui8_nav_reset ();
   ui8_select ();
   ui8_update (S_info, 0, 0, 640, 400);
   ui8_deselect ();
-  return 0;
 }
 
 static void
-info_draw (int)
+info_draw (void)
 {
   ui8_select ();
   ui8_draw (S_info, 0, 0, 640, 400);
@@ -132,7 +144,7 @@ info_draw (int)
 static void
 info_open (void)
 {
-  screen_host_push (0, info_update, info_draw, NULL);
+  tmui_screen_host_push (mkdelegate (info_update), mkdelegate (info_draw));
 }
 
 static int
@@ -141,9 +153,28 @@ secret_cond (void)
   return level_select_secret == 3;
 }
 
+static void
+brown (void)
+{
+  gal_raylib_color (BROWN);
+}
+
+static void
+darkgray (void)
+{
+  gal_raylib_color (DARKGRAY);
+}
+
+extern unsigned char assets_assignment_wav[];
+extern int assets_assignment_wav_len;
+
+extern int sound_title;
+
 void
 level_select_init (void)
 {
+  S_assignment = smix_open_wav (assets_assignment_wav, assets_assignment_wav_len);
+
   ui8_begin_stack ();
             ui8_text ("Info");
           ui8_button (mkdelegate (info_open));
@@ -177,7 +208,7 @@ level_select_init (void)
   ui8_append_top ();
 
   ui8_text ("???");
-  ui8_accent (DARKGRAY);
+  ui8_accent (darkgray);
   ui8_border ();
 
   ui8_begin_stack ();
@@ -194,9 +225,9 @@ level_select_init (void)
   ui8_replace_if (secret_cond);
 
   ui8_stack ();
-  ui8_accent (BROWN);
-  ui8_light (BLACK);
-  ui8_dark (WHITE);
+  ui8_accent (brown);
+  ui8_light (gal_white);
+  ui8_dark (gal_black);
   ui8_border ();
   ui8_text ("<-- Back");
   ui8_button (mkdelegate (back));
@@ -221,22 +252,20 @@ level_select_init (void)
 }
 
 void
-level_select_draw (int)
+level_select_draw (void)
 {
   ui8_select ();
   ui8_draw (S_top, 0, 0, 640, 400);
   ui8_deselect ();
 }
 
-int
-level_select_update (int)
+void
+level_select_update (void)
 {
-  sound_play_music (&sound_title);
+  smix_play (sound_title);
 
   ui8_nav_reset ();
   ui8_select ();
   ui8_update (S_top, 0, 0, 640, 400);
   ui8_deselect ();
-
-  return 0;
 }

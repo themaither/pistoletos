@@ -1,25 +1,9 @@
 #!/usr/bin/sh
-echo running gnulib-tool
-if (test -z ${GNULIB_TOOL})
-then
-  echo "warn: setting GNULIB_TOOL to 'gnulib-tool'"
-  echo "warn: you may want to change that value to path of your gnulib-tool"
-  GNULIB_TOOL="gnulib-tool"
-fi
+echo Running gnulib-tool
+${GNULIB_TOOL:-gnulib-tool} --import string-buffer >/dev/null
 
-${GNULIB_TOOL} --import assert assert-h getline string-buffer fprintf-posix \
-                        mbstok_r snprintf strdup strdup-posix strtok_r \
-                        vfprintf-posix
+echo Running autoheader
+${AUTOHEADER:-autoheader}
 
-if (test -d raylib)
-then
-  echo raylib is already present
-else
-  echo cloning raylib from git
-  git clone https://github.com/raysan5/raylib.git --depth=1
-fi
-
-echo running autoreconf
-autoheader
-automake --add-missing
-autoreconf
+echo Running autoreconf
+${AUTORECONF:-autoreconf} --install --symlink

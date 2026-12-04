@@ -1,0 +1,10 @@
+#!/usr/bin/perl
+
+while (my $item = shift)
+{
+  my $item_name = `basename $item`;
+  chomp $item_name;
+  $item_name =~ s/\./_/g;
+
+  print (`xxd -n assets_$item_name -i $item` or die);
+}

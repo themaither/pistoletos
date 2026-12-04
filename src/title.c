@@ -1,68 +1,38 @@
 #include <config.h>
 #include <raylib.h>
-#include <ui8_II.h>
-#include <progmsg.h>
+#include <ui8.h>
+#include <tmlib.h>
+#include <tmuilib.h>
+#include <gal.h>
+#include <hial.h>
+#include <smix.h>
 #include <stddef.h>
 #include <level_select.h>
-#include <screen_host.h>
-#include <clibus.h>
-#include <dlf.h>
 #include <string.h>
-#include <game.h>
-#include <sounds.h>
-#include <imath.h>
 
 static int S_control;
 static int S_playing = 0;
+static int S_title;
+extern int sound_title;
 
 static void
 play (void)
 {
-  screen_host_push (0, level_select_update, level_select_draw, NULL);
+
+  tmui_screen_host_push (mkdelegate (level_select_update),
+                         mkdelegate (level_select_draw));
 }
 
 static void
 quit (void)
 {
-  game_close ();
+  tmui_close ();
 }
 
 static void
-cli (void)
+darkblue (void)
 {
-  const char *field;
-  float number;
-
-  field = dlgets ();
-  if (!field)
-    {
-      dlf_errorf ("Expected more fields. Type 'title help' for more info.");
-      return;
-    }
-  else if (strcmp (field, "help") == 0)
-    {
-      puts (".. Title screen commands ..");
-      puts ("  [NOTE] Next instructions only work inside title screen.");
-      puts ("  Using them outside may result in unexpected behaviour.");
-      puts ("title play --- Press 'Play' button");
-      puts ("title quit --- Press 'Quit' button");
-    }
-  else if (strcmp (field, "play") == 0)
-    {
-      play ();
-      return;
-    }
-  else if (strcmp (field, "quit") == 0)
-    {
-      quit ();
-      return;
-    }
-  else
-    {
-      dlf_errorf ("Unrecognized title directive '%s'. Type 'level help' for more info.",
-                  field);
-      return;
-    }
+  gal_raylib_color (DARKBLUE);
 }
 
 void
@@ -74,12 +44,12 @@ title_init (void)
   ui8_button (mkdelegate (play));
 
   ui8_text ("Sound: off");
-  ui8_button (mkdelegate (sound_enable));
+  ui8_button (mkdelegate (smix_enable));
 
   ui8_text ("Sound: on");
-  ui8_button (mkdelegate (sound_disable));
+  ui8_button (mkdelegate (smix_disable));
 
-  ui8_replace_if (sound_enabled);
+  ui8_replace_if (smix_enabled);
 
 #ifndef PROFILE_WEB
   ui8_text ("Quit");
@@ -88,9 +58,9 @@ title_init (void)
 
   ui8_stack ();
 
-  ui8_accent (DARKBLUE);
-  ui8_light (BLACK);
-  ui8_dark (WHITE);
+  ui8_accent (darkblue);
+  ui8_light (gal_black);
+  ui8_dark (gal_white);
   ui8_border ();
 
   ui8_text (PACKAGE_STRING);
@@ -100,27 +70,22 @@ title_init (void)
   ui8_center ();
 
   S_control = ui8_hold ();
-
-  clibus_doc ("   Title screen functionality");
-  clibus_usage ("title [COMMAND]...");
-  clibus_push ("title", cli);
 }
 
 void
-title_draw (int)
+title_draw (void)
 {
   ui8_select ();
   ui8_draw (S_control, 0, 0, 640, 400);
   ui8_deselect ();
 }
 
-int
-title_update (int)
+void
+title_update (void)
 {
-  sound_play_music (&sound_title);
+  smix_play (sound_title);
   ui8_nav_reset ();
   ui8_select ();
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_deselect ();
-  return 0;
 }

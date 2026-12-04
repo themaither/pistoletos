@@ -13,7 +13,7 @@ depcomp
 configure
 config.h.in
 config.sub
-config.guess
 *.cache
+config.guess
 compile
 aclocal.m4

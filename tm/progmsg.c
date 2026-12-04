@@ -1,17 +1,11 @@
 #include <config.h>
 
-#include "progmsg.h"
+#include "tmlib.h"
 
 #include <stdio.h>
 #include <stdarg.h>
 
-static const char *progname = "";
-
-void
-progmsg_setname (const char *name)
-{
-  progname = name;
-}
+extern const char *tmlib_progname;
 
 void
 progmsg (const char *fmt, ...)
@@ -19,7 +13,7 @@ progmsg (const char *fmt, ...)
   va_list args;
   va_start (args, fmt);
 
-  fprintf (stderr, "%s: ", progname);
+  fprintf (stderr, "%s: ", tmlib_progname);
   vfprintf (stderr, fmt, args);
   fprintf (stderr, "\n");
 
@@ -29,7 +23,7 @@ progmsg (const char *fmt, ...)
 void
 vprogmsg (const char *fmt, va_list ap)
 {
-  fprintf (stderr, "%s: ", progname);
+  fprintf (stderr, "%s: ", tmlib_progname);
   vfprintf (stderr, fmt, ap);
   fprintf (stderr, "\n");
 

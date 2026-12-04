@@ -10,8 +10,8 @@ extern "C"
 #endif
 
 void title_init (void);
-void title_draw (int);
-int title_update (int);
+void title_draw (void);
+void title_update (void);
 
 #ifdef __cplusplus
 }

@@ -10,8 +10,8 @@ extern "C"
 #endif
 
 void session_init (void);
-void session_draw (int);
-int session_update (int);
+void session_draw (void);
+void session_update (void);
 void session_reset (void);
 
 void level_x (float);
