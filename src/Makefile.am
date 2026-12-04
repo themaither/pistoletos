@@ -1,13 +1,13 @@
-bin_PROGRAMS = program
-program_CFLAGS = $(RAYLIB_CFLAGS)
-program_CXXFLAGS = $(RAYLIB_CFLAGS)
+bin_PROGRAMS = pistoletos
+pistoletos_CFLAGS = $(RAYLIB_CFLAGS)
+pistoletos_CXXFLAGS = $(RAYLIB_CFLAGS)
 
-program_CPPFLAGS = -I$(top_srcdir)/ui8 \
+pistoletos_CPPFLAGS = -I$(top_srcdir)/ui8 \
                    -I$(top_srcdir)/tmui \
                    -I$(top_srcdir)/tm \
                    -I$(top_srcdir)/lib -I$(top_builddir)/lib
 
-program_LDADD = -L$(top_builddir)/ui8 -lui8 \
+pistoletos_LDADD = -L$(top_builddir)/ui8 -lui8 \
                 -L$(top_builddir)/tmui -ltmui \
                 -L$(top_builddir)/tm -ltm \
                 $(RAYLIB_LIBS) \
@@ -15,13 +15,13 @@ program_LDADD = -L$(top_builddir)/ui8 -lui8 \
                 -lm \
                 $(EMSCRIPTEN_LDFLAGS)
 
-program_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libtmui.a $(top_builddir)/tm/libtm.a
+pistoletos_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libtmui.a $(top_builddir)/tm/libtm.a
 
-program_SOURCES = main.cc \
+pistoletos_SOURCES = main.cc \
                   session.cc session.h \
                   title.c title.h \
                   level_select.c level_select.h \
-nodist_program_SOURCES = assets.c
+nodist_pistoletos_SOURCES = assets.c
 
 ASSETS = $(srcdir)/assets/assignment.wav \
          $(srcdir)/assets/bg.png \
@@ -40,10 +40,10 @@ BUILT_SOURCES = assets.c
 assets.c : Makefile $(top_srcdir)/bin2c
 	$(top_srcdir)/bin2c $(ASSETS) >assets.c
 
-www : Makefile program $(top_srcdir)/tmui/shell.html
-	install -D program www/program.js
-	install -D program.wasm www/program.wasm
-	sed 's/{{{ SCRIPT }}}/<script src="program.js"><\/script>/' <$(top_srcdir)/tmui/shell.html >www/index.html
+www : Makefile pistoletos $(top_srcdir)/tmui/shell.html
+	install -D pistoletos www/pistoletos.js
+	install -D pistoletos.wasm www/pistoletos.wasm
+	sed 's/{{{ SCRIPT }}}/<script src="pistoletos.js"><\/script>/' <$(top_srcdir)/tmui/shell.html >www/index.html
 
 clean-local :
 	rm -rf www

@@ -2,7 +2,7 @@
 # Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.73])
-AC_INIT([Program],
+AC_INIT([Pistoletos],
         m4_esyscmd_s([git describe --always --tags]),
         m4_esyscmd_s([git config get user.email]))
 AC_CONFIG_MACRO_DIRS([m4])
