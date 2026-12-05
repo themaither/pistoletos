@@ -294,22 +294,6 @@ hial_early_frame (void)
 void
 hial_dir_press (int dir)
 {
-  switch (dir)
-    {
-      case HIAL_DIR_LEFT:
-        loud_sendl ("implied hial dir_press left");
-        break;
-      case HIAL_DIR_DOWN:
-        loud_sendl ("implied hial dir_press down");
-        break;
-      case HIAL_DIR_UP:
-        loud_sendl ("implied hial dir_press up");
-        break;
-      case HIAL_DIR_RIGHT:
-        loud_sendl ("implied hial dir_press right");
-        break;
-    }
-
   S_dir_pressed = dir;
   hial_cancel ();
 
