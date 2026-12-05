@@ -5,10 +5,72 @@
 #include <tmlib.h>
 #include <raylib.h>
 #include <math.h>
+#include <string.h>
 
 static int S_pressed = 0;
 static int S_dir_pressed = -1;
 static int S_mouse = 0;
+
+static void
+cli (void)
+{
+  if (strcmp (strf (1), "press") == 0)
+    {
+      hial_press ();
+      return;
+    }
+
+  if (strcmp (strf (1), "release") == 0)
+    {
+      hial_release ();
+      return;
+    }
+
+  if (strcmp (strf (1), "cancel") == 0)
+    {
+      hial_cancel ();
+      return;
+    }
+
+  if (strcmp (strf (1), "dir_press") == 0)
+    {
+      if (strcmp (strf (2), "left") == 0)
+        {
+          hial_dir_press (HIAL_DIR_LEFT);
+          return;
+        }
+
+      if (strcmp (strf (2), "right") == 0)
+        {
+          hial_dir_press (HIAL_DIR_RIGHT);
+          return;
+        }
+
+      if (strcmp (strf (2), "up") == 0)
+        {
+          hial_dir_press (HIAL_DIR_UP);
+          return;
+        }
+
+      if (strcmp (strf (2), "down") == 0)
+        {
+          hial_dir_press (HIAL_DIR_DOWN);
+          return;
+        }
+    }
+
+  if (strcmp (strf (1), "dir_release") == 0)
+    {
+      hial_dir_release ();
+      return;
+    }
+}
+
+void
+hial_init (void)
+{
+  clibus_push ("hial", cli);
+}
 
 void
 hial_frame (void)

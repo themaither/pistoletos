@@ -8,6 +8,8 @@
 #include <level_select.h>
 #include <session.h>
 
+#include <string.h>
+
 extern unsigned char assets_title_wav[];
 extern int assets_title_wav_len;
 
@@ -36,8 +38,28 @@ main (int argc, char **argv)
   while (!tmui_done ())
     {
       if (iosync ())
-        while (recvl ())
-          ;
+        {
+          const char *line;
+          while (line = recvl ())
+            {
+              strfields (line);
+
+              if (!strf (0))
+                continue;
+
+              if (strcmp (strf (0), "help") == 0)
+                {
+                  clibus_help ();
+                  continue;
+                }
+
+              if (clibus_eval (strf (0)))
+                continue;
+
+              progmsg ("%s: unrecognized command '%s'", recvinfo (), strf (0));
+              clibus_help ();
+            }
+        }
 
       tmui_update ();
     }

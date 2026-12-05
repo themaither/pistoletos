@@ -48,6 +48,7 @@ void smix_unload (void);
 static int S_tmui_preinit = 0;
 
 extern void smix_preinit (void);
+extern void hial_init (void);
 
 void
 tmui_preinit (void)
@@ -55,6 +56,7 @@ tmui_preinit (void)
   optbus_push ("tmui-verbose", "Shows additional information from ui system",
                tmui_verbose);
   smix_preinit ();
+  hial_init ();
   S_tmui_preinit = 1;
 }
 
