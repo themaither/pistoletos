@@ -93,7 +93,7 @@ hial_frame (void)
 void
 hial_press (void)
 {
-  if (S_pressed == 0)
+  if (S_pressed == 0 || S_pressed == 4)
     S_pressed = 1;
 
   loud_sendl ("hial press");
@@ -146,25 +146,25 @@ hial_early_frame (void)
   static int initiator = 0;
   static int dir_initiator = 0;
 
-  if (IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
+  if (IsMouseButtonPressed (MOUSE_BUTTON_LEFT) && S_pressed != 4)
     {
       initiator = 1;
       hial_press ();
     }
 
-  if (IsKeyPressed (KEY_SPACE))
+  if (IsKeyPressed (KEY_SPACE) && S_pressed != 4)
     {
       initiator = 2;
       hial_press ();
     }
 
-  if (IsKeyPressed (KEY_ENTER))
+  if (IsKeyPressed (KEY_ENTER) && S_pressed != 4)
     {
       initiator = 3;
       hial_press ();
     }
 
-  if (IsKeyPressed (KEY_KP_ADD))
+  if (IsKeyPressed (KEY_KP_ADD) && S_pressed != 4)
     {
       initiator = 4;
       hial_press ();
