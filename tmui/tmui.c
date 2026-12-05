@@ -92,6 +92,8 @@ tmui_unload (void)
 
 void hial_frame (void);
 void hial_early_frame (void);
+void smix_update (void);
+
 
 void
 tmui_begin_update (void)
@@ -120,6 +122,7 @@ tmui_update (void)
   delegate_call (tmui_update_fn);
   tmui_screen_host_update ();
   tmui_logical_update ();
+  smix_update ();
 
   if (S_close)
     {
