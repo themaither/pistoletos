@@ -42,13 +42,14 @@ raylib_log (int level, const char *fmt, va_list ap)
     }
 }
 
-void smix_init (void);
-void smix_unload (void);
+extern void smix_init (void);
+extern void smix_unload (void);
 
 static int S_tmui_preinit = 0;
 
 extern void smix_preinit (void);
-extern void hial_init (void);
+extern void hial_cli (void);
+extern void smix_cli (void);
 
 void
 tmui_preinit (void)
@@ -56,7 +57,10 @@ tmui_preinit (void)
   optbus_push ("tmui-verbose", "Shows additional information from ui system",
                tmui_verbose);
   smix_preinit ();
-  hial_init ();
+
+  clibus_push ("hial", hial_cli);
+  clibus_push ("smix", smix_cli);
+
   S_tmui_preinit = 1;
 }
 
