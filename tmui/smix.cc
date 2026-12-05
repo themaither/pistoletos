@@ -45,6 +45,11 @@ extern "C" void
 smix_enable (void)
 {
   S_enabled = 1;
+  if (S_playing)
+    {
+      PlaySound (*S_playing);
+      SetSoundVolume(*S_playing, 1.f);
+    }
 }
 
 extern "C" void
