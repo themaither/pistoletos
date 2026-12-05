@@ -84,8 +84,6 @@ hial_early_frame (void)
   static int initiator = 0;
   static int dir_initiator = 0;
 
-  progmsg ("%d %d\n", initiator, S_pressed);
-
   if (IsKeyPressed (KEY_W))
     {
       dir_initiator = 1;
