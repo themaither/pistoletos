@@ -409,9 +409,9 @@ session_init ()
           ui8_button (mkdelegate (pause_quit));
 
         ui8_stack ();
-      ui8_accent ([] { gal_raylib_color (DARKBLUE); });
-      ui8_light (gal_black);
-      ui8_dark (gal_white);
+      ui8_accent (DARKBLUE);
+      ui8_light (BLACK);
+      ui8_dark (WHITE);
     ui8_border ();
     ui8_text ("Game paused");
     ui8_append_top ();

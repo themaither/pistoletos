@@ -37,11 +37,11 @@ ui8_button_draw (int desc, int x, int y, int width, int height)
   ui8_control_t control = S_c_buttons.at (desc).M_control;
 
   if (ui8_selected () && hial_held ())
-    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_accent, gal_black, gal_white);
+    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_accent, BLACK, WHITE);
   else if (ui8_selected ())
-    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_accent, gal_white, gal_black);
+    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_accent, WHITE, BLACK);
   else
-    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_neutral, gal_white, gal_black);
+    DrawRectangle3D (x, y, width, height, S_c_buttons.at (desc).M_neutral, WHITE, BLACK);
 
   ui8_cdraw (control, x + 4, y + 4, width - 8, height - 8);
 }

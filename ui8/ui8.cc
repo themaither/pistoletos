@@ -25,34 +25,10 @@ static tmlib::linear_handle_allocator<256> S_numerated_ha;
 static void (*S_action)(int) = NULL;
 static int S_note = 0;
 
-static void
-S_default_accent (void)
-{
-  gal_rgb888 (25, 99, 187);
-}
-
-static void
-S_default_neutral (void)
-{
-  gal_rgb888 (127, 127, 127);
-}
-
-static void
-S_default_light (void)
-{
-  gal_rgb888 (255, 255, 255);
-}
-
-static void
-S_default_dark (void)
-{
-  gal_rgb888 (0, 0, 0);
-}
-
-static color_t S_accent  = S_default_accent;
-static color_t S_neutral = S_default_neutral;
-static color_t S_light   = S_default_light;
-static color_t S_dark    = S_default_dark;
+static color_t S_accent  = BLUE;
+static color_t S_neutral = GRAY;
+static color_t S_light   = WHITE;
+static color_t S_dark    = BLACK;
 
 color_t
 ui8_color_accent (void)
@@ -88,10 +64,10 @@ args_reset (void)
 {
   S_action  = NULL;
   S_note    = 0;
-  S_neutral = S_default_neutral;
-  S_accent  = S_default_accent;
-  S_light   = S_default_light;
-  S_dark    = S_default_dark;
+  S_neutral = GRAY;
+  S_accent  = BLUE;
+  S_light   = WHITE;
+  S_dark    = BLACK;
 
   S_update      = NULL;
   S_draw        = NULL;

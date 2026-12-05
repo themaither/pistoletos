@@ -18,7 +18,6 @@ extern int sound_title;
 static void
 play (void)
 {
-
   tmui_screen_host_push (mkdelegate (level_select_update),
                          mkdelegate (level_select_draw));
 }
@@ -27,12 +26,6 @@ static void
 quit (void)
 {
   tmui_close ();
-}
-
-static void
-darkblue (void)
-{
-  gal_raylib_color (DARKBLUE);
 }
 
 void
@@ -58,9 +51,9 @@ title_init (void)
 
   ui8_stack ();
 
-  ui8_accent (darkblue);
-  ui8_light (gal_black);
-  ui8_dark (gal_white);
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
   ui8_border ();
 
   ui8_text (PACKAGE_STRING);

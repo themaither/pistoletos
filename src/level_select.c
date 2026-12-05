@@ -90,12 +90,6 @@ back (void)
   tmui_screen_host_pop ();
 }
 
-static void
-darkblue (void)
-{
-  gal_raylib_color (DARKBLUE);
-}
-
 /*
   '* any control *' ; body
   '* any control *' ; title
@@ -106,9 +100,9 @@ ui8_my_window ()
 {
   ui8_control_t title = ui8_pop ();
 
-  ui8_accent (darkblue);
-  ui8_light (gal_black);
-  ui8_dark (gal_white);
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
   ui8_border ();
 
   ui8_push (title);
@@ -151,18 +145,6 @@ static int
 secret_cond (void)
 {
   return level_select_secret == 3;
-}
-
-static void
-brown (void)
-{
-  gal_raylib_color (BROWN);
-}
-
-static void
-darkgray (void)
-{
-  gal_raylib_color (DARKGRAY);
 }
 
 extern unsigned char assets_assignment_wav[];
@@ -208,7 +190,7 @@ level_select_init (void)
   ui8_append_top ();
 
   ui8_text ("???");
-  ui8_accent (darkgray);
+  ui8_accent (DARKGRAY);
   ui8_border ();
 
   ui8_begin_stack ();
@@ -225,9 +207,9 @@ level_select_init (void)
   ui8_replace_if (secret_cond);
 
   ui8_stack ();
-  ui8_accent (brown);
-  ui8_light (gal_white);
-  ui8_dark (gal_black);
+  ui8_accent (BROWN);
+  ui8_light (WHITE);
+  ui8_dark (BLACK);
   ui8_border ();
   ui8_text ("<-- Back");
   ui8_button (mkdelegate (back));

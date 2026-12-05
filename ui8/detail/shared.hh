@@ -8,19 +8,19 @@ static void
 DrawRectangle3D(int x, int y, int width, int height,
                 color_t accent, color_t light, color_t dark)
 {
-  accent ();
+  gal_raylib_color (accent);
   gal_rectangle (x, y, width, height);
 
-  dark ();
+  gal_raylib_color (dark);
   gal_rectangle (x + width - 2, y, 2, height);
 
-  light ();
+  gal_raylib_color (light);
   gal_rectangle (x, y, width, 2);
 
-  light ();
+  gal_raylib_color (light);
   gal_rectangle (x, y, 2, height);
 
-  dark ();
+  gal_raylib_color (dark);
   gal_rectangle (x, y + height - 2, width, 2);
 }
 

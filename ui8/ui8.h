@@ -13,7 +13,7 @@ extern "C"
 {
 #endif
 
-typedef void (*color_t)(void);
+typedef Color color_t;
 
 /* Default controls. */
 
