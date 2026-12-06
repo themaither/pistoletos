@@ -19,7 +19,7 @@ pistoletos_LDADD = -L$(top_builddir)/ui8 -lui8 \
 pistoletos_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libtmui.a $(top_builddir)/tm/libtm.a
 
 pistoletos_SOURCES = main.cc \
-                  session.cc session.h \
+                  session.cc session.h session_cli.c \
                   title.c title.h \
                   level_select.c level_select.h
 
