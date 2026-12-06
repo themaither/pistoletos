@@ -90,6 +90,7 @@ level_cli (void)
           fprintf (stderr, " player --- use rectangle x and y as player position\n");
           fprintf (stderr, " trigger_next --- trigger for completing the level\n");
           fprintf (stderr, " trigger_dead --- trigger for failing the level\n");
+          fprintf (stderr, " bonus --- ???\n");
           return;
         }
 

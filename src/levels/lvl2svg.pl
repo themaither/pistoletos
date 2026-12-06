@@ -53,6 +53,7 @@ while (<$s>)
         $style = "fill:#800000;" if $tag eq 'wall_breakable';
         $style = "fill:#ff0000;" if $tag eq 'trigger_dead';
         $style = "fill:#00ff00;" if $tag eq 'trigger_next';
+        $style = "fill:#ffff00;" if $tag eq 'bonus';
 
         my $ax = $x - $width / 2;
         my $ay = $y - $height / 2;
