@@ -1,3 +1,4 @@
+SUBDIRS = levels
 bin_PROGRAMS = pistoletos
 pistoletos_CFLAGS = $(RAYLIB_CFLAGS)
 pistoletos_CXXFLAGS = $(RAYLIB_CFLAGS)

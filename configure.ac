@@ -32,7 +32,6 @@ AS_IF([test "x$USE_EMSCRIPTEN" = "xyes"],
 
 AC_SUBST([EMSCRIPTEN_LDFLAGS])
 
-
 AC_CONFIG_FILES([
   Makefile
   lib/Makefile
@@ -40,6 +39,7 @@ AC_CONFIG_FILES([
   tmui/Makefile
   ui8/Makefile
   src/Makefile
+  src/levels/Makefile
 ])
 
 AC_CONFIG_HEADERS([config.h])

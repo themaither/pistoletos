@@ -31,51 +31,51 @@ level (int note)
     case 0:
       break;
     case 1:
-#include <l1.lvl.h>
+#include <levels/l1.lvl.h>
       break;
     case 2:
-#include <l2.lvl.h>
+#include <levels/l2.lvl.h>
       break;
     case 3:
-#include <l3.lvl.h>
+#include <levels/l3.lvl.h>
       break;
     case 4:
-#include <l4.lvl.h>
+#include <levels/l4.lvl.h>
       break;
     case 5:
-#include <l5.lvl.h>
+#include <levels/l5.lvl.h>
       break;
     case 6:
       session_setnote (1);
-#include <l6.lvl.h>
+#include <levels/l6.lvl.h>
       break;
     case 7:
-#include <l7.lvl.h>
+#include <levels/l7.lvl.h>
       break;
     case 8:
-#include <l8.lvl.h>
+#include <levels/l8.lvl.h>
       break;
     case 9:
       session_setnote (2);
-#include <l9.lvl.h>
+#include <levels/l9.lvl.h>
       break;
     case 10:
-#include <l10.lvl.h>
+#include <levels/l10.lvl.h>
       break;
     case 11:
-#include <l11.lvl.h>
+#include <levels/l11.lvl.h>
       break;
     case 12:
-#include <l12.lvl.h>
+#include <levels/l12.lvl.h>
       break;
     case 13:
-#include <l13.lvl.h>
+#include <levels/l13.lvl.h>
       break;
     case 14:
-#include <l14.lvl.h>
+#include <levels/l14.lvl.h>
       break;
     case 15:
-#include <l15.lvl.h>
+#include <levels/l15.lvl.h>
       break;
     }
 
