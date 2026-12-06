@@ -342,7 +342,6 @@ extern "C" void
 ui8_nav_reset (void)
 {
   S_handled = 0;
-  loud_sendl ("ui8 nav_reset");
 }
 
 extern "C" int
@@ -355,7 +354,6 @@ extern "C" void
 ui8_nav_handle (void)
 {
   S_handled = 1;
-  loud_sendl ("ui8 nav_handled");
 }
 
 static void
