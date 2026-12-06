@@ -370,24 +370,8 @@ S_ui8_draw (int h)
   ui8_draw (h, 0, 0, 640, 400);
 }
 
-static void
-S_sh_reset (void)
-{
-  screen_host_reset = nodelegate ();
-  tmui_draw_fn = nodelegate ();
-  tmui_update_fn = nodelegate ();
-}
-
-static void
-S_ui8_select (int h)
-{
-  screen_host_reset = mkdelegate (S_sh_reset);
-  tmui_draw_fn = mkdelegate_note (S_ui8_draw, h);
-  tmui_update_fn = mkdelegate_note (S_ui8_update, h);
-}
-
-void
+extern "C" void
 ui8_push_screen (int h)
 {
-  screen_host_push (mkdelegate_note (S_ui8_select, h));
+  tmui_screen_host_push (mkdelegate_note (S_ui8_update, h), mkdelegate_note (S_ui8_draw, h));
 }
