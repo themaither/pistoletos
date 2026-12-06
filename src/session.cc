@@ -11,6 +11,7 @@
 #include <algorithm>
 #include <string.h>
 #include <level_select.h>
+#include <level.hh>
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -45,6 +46,8 @@ static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
 static Texture2D S_player_texture;
 
+struct level level;
+
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
 {
@@ -54,91 +57,14 @@ LoadTextureFromMemory (unsigned char *data, int length)
   return texture;
 }
 
-struct player
-{
-  float M_x = 100;
-  float M_y = 0;
-
-  float M_dx = 0;
-  float M_dy = 0;
-
-  float M_sx = 0;
-  float M_sy = 0;
-
-   /* TODO: what are those for */
-  float M_width = 20;
-  float M_height = 20;
-
-  float M_speed = 130;
-
-};
-
 static player S_player;
 
-struct wall
-{
-  float M_x = 0;
-  float M_y = 0;
-  float M_width = 0;
-  float M_height = 0;
-  Color M_color = BLACK;
-  int M_slippery = 0;
-  int M_breakable = 0;
-  /* hit: () => { ... } */
-  /* id: object.data (int?) */
-  /* action: () => { ... } */
-};
-
 static std::vector<wall> S_walls;
-
-struct bullet
-{
-  float M_x = 0;
-  float M_y = 0;
-  float M_sx = 0;
-};
-
 static std::vector<bullet> S_bullets;
-
-enum
-{
-  TYPE_WALL,
-  TYPE_WALL_BREAKABLE,
-  TYPE_WALL_ICE,
-  TYPE_PLAYER,
-  TYPE_TRIGGER_NEXT,
-  TYPE_TRIGGER_DEAD,
-  TYPE_BONUS
-};
-
-struct trigger
-{
-  float M_x = 0;
-  float M_y = 0;
-  float M_width = 0;
-  float M_height = 0;
-  int M_type;
-};
-
 static std::vector<trigger> S_triggers;
-
-struct bonus
-{
-  int M_x;
-  int M_y;
-};
 
 static bonus S_bonus;
 static int S_has_bonus;
-
-static struct
-{
-  player M_player;
-  std::vector<wall> M_walls;
-  std::vector<trigger> M_triggers;
-  bonus M_bonus;
-  int M_has_bonus;
-} S_level;
 
 static float x;
 static float y;
@@ -215,7 +141,7 @@ level_mkrectangle ()
   switch (type)
     {
       case TYPE_WALL:
-        S_level.M_walls.push_back({
+        level.M_walls.push_back({
           .M_x = x,
           .M_y = y,
           .M_width = width,
@@ -224,7 +150,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_WALL_BREAKABLE:
-        S_level.M_walls.push_back({
+        level.M_walls.push_back({
           .M_x = x,
           .M_y = y,
           .M_width = width,
@@ -234,7 +160,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_WALL_ICE:
-        S_level.M_walls.push_back({
+        level.M_walls.push_back({
           .M_x = x,
           .M_y = y,
           .M_width = width,
@@ -244,11 +170,11 @@ level_mkrectangle ()
         });
         break;
       case TYPE_PLAYER:
-        S_level.M_player.M_x = x;
-        S_level.M_player.M_y = y;
+        level.M_player.M_x = x;
+        level.M_player.M_y = y;
         break;
       case TYPE_TRIGGER_NEXT:
-        S_level.M_triggers.push_back({
+        level.M_triggers.push_back({
           .M_x = x,
           .M_y = y,
           .M_width = width,
@@ -257,7 +183,7 @@ level_mkrectangle ()
         });
         break;
       case TYPE_TRIGGER_DEAD:
-        S_level.M_triggers.push_back({
+        level.M_triggers.push_back({
           .M_x = x,
           .M_y = y,
           .M_width = width,
@@ -266,9 +192,9 @@ level_mkrectangle ()
         });
         break;
       case TYPE_BONUS:
-        S_level.M_has_bonus = 1;
-        S_level.M_bonus.M_x = x;
-        S_level.M_bonus.M_y = y;
+        level.M_has_bonus = 1;
+        level.M_bonus.M_x = x;
+        level.M_bonus.M_y = y;
         break;
     }
 
@@ -278,12 +204,12 @@ level_mkrectangle ()
 extern "C" void
 level_reset (void)
 {
-  S_level.M_player.M_x = 320;
-  S_level.M_player.M_y = 200;
+  level.M_player.M_x = 320;
+  level.M_player.M_y = 200;
 
-  S_level.M_walls.clear ();
-  S_level.M_triggers.clear ();
-  S_level.M_has_bonus = 0;
+  level.M_walls.clear ();
+  level.M_triggers.clear ();
+  level.M_has_bonus = 0;
 }
 
 extern "C" void
@@ -304,17 +230,17 @@ extern "C" void
 session_start (void)
 {
   session_clear ();
-  S_player.M_x = S_level.M_player.M_x;
-  S_player.M_y = S_level.M_player.M_y;
+  S_player.M_x = level.M_player.M_x;
+  S_player.M_y = level.M_player.M_y;
   S_player.M_sx = 0;
   S_player.M_sy = 0;
 
-  S_walls = S_level.M_walls;
-  S_triggers = S_level.M_triggers;
+  S_walls = level.M_walls;
+  S_triggers = level.M_triggers;
 
-  S_has_bonus = S_level.M_has_bonus;
-  S_bonus.M_x = S_level.M_bonus.M_x;
-  S_bonus.M_y = S_level.M_bonus.M_y;
+  S_has_bonus = level.M_has_bonus;
+  S_bonus.M_x = level.M_bonus.M_x;
+  S_bonus.M_y = level.M_bonus.M_y;
 }
 
 extern "C" void
