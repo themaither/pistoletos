@@ -157,6 +157,7 @@ extern unsigned char assets_secret_cue_wav[];
 extern int assets_secret_cue_wav_len;
 
 extern "C" void session_cli (void);
+extern "C" void level_cli (void);
 
 extern "C" void
 session_init ()
@@ -164,6 +165,10 @@ session_init ()
   clibus_doc ("Current session commands");
   clibus_usage ("session (...)");
   clibus_push ("session", session_cli);
+
+  clibus_doc ("Level commands");
+  clibus_usage ("level (...)");
+  clibus_push ("level", level_cli);
 
   S_win_sfx = smix_open_wav (assets_win_cue_wav, assets_win_cue_wav_len);
   S_death_sfx = smix_open_wav (assets_death_cue_wav, assets_death_cue_wav_len);
