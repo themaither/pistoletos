@@ -9,6 +9,7 @@
 #include <session.h>
 
 #include <string.h>
+#include <stdio.h>
 
 extern unsigned char assets_title_wav[];
 extern int assets_title_wav_len;
@@ -58,6 +59,11 @@ main (int argc, char **argv)
 
               progmsg ("%s: unrecognized command '%s'", recvinfo (), strf (0));
               progmsg ("%s: type 'help' for more info", recvinfo ());
+            }
+
+          if (feof (stdin))
+            {
+              break;
             }
         }
 
