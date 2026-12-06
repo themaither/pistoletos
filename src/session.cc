@@ -329,10 +329,9 @@ session_reset ()
 static void
 pause_menu_update (void)
 {
-  ui8_nav_reset ();
-  ui8_select ();
+  ui8_begin_host ();
   ui8_update (S_pause_ui, 0, 0, 640, 400);
-  ui8_deselect ();
+  ui8_host ();
   if (IsKeyPressed (KEY_ESCAPE))
     {
       tmui_screen_host_pop ();
@@ -346,9 +345,9 @@ pause_menu_draw (void)
 {
   session_draw ();
   DrawRectangle (0, 0, 640, 400, {0, 0, 0, 127});
-  ui8_select ();
+  ui8_begin_host ();
   ui8_draw (S_pause_ui, 0, 0, 640, 400);
-  ui8_deselect ();
+  ui8_host ();
 }
 
 static void

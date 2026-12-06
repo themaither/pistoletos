@@ -242,11 +242,13 @@ void
 ui8_begin_host (void)
 {
   ui8_nav_reset ();
+  ui8_select ();
 }
 
 void
 ui8_host (void)
 {
+  ui8_deselect ();
 }
 
 extern "C" void

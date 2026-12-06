@@ -94,7 +94,6 @@ void hial_frame (void);
 void hial_early_frame (void);
 void smix_update (void);
 
-
 void
 tmui_begin_update (void)
 {

@@ -122,9 +122,7 @@ info_update (void)
 {
   smix_play (S_assignment);
   ui8_begin_host ();
-  ui8_select ();
   ui8_update (S_info, 0, 0, 640, 400);
-  ui8_deselect ();
   ui8_host ();
 }
 
@@ -132,9 +130,7 @@ static void
 info_draw (void)
 {
   ui8_begin_host ();
-  ui8_select ();
   ui8_draw (S_info, 0, 0, 640, 400);
-  ui8_deselect ();
   ui8_host ();
 }
 
@@ -240,9 +236,7 @@ void
 level_select_draw (void)
 {
   ui8_begin_host ();
-  ui8_select ();
   ui8_draw (S_top, 0, 0, 640, 400);
-  ui8_deselect ();
   ui8_host ();
 }
 
@@ -252,8 +246,6 @@ level_select_update (void)
   smix_play (sound_title);
 
   ui8_begin_host ();
-  ui8_select ();
   ui8_update (S_top, 0, 0, 640, 400);
-  ui8_deselect ();
   ui8_host ();
 }
