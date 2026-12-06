@@ -1,8 +1,10 @@
-/* level_select.h: level selector
+/* level.hh:
 Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 
 #ifndef LEVEL_HH_INCLUDED
 #define LEVEL_HH_INCLUDED
+
+#include <raylib.h>
 
 struct player
 {
@@ -66,13 +68,15 @@ struct bonus
   int M_y;
 };
 
-struct level
+typedef struct
 {
   player M_player;
   std::vector<wall> M_walls;
   std::vector<trigger> M_triggers;
   bonus M_bonus;
   int M_has_bonus;
-};
+} level_t;
+
+extern level_t level;
 
 #endif /* LEVEL_HH_INCLUDED */
