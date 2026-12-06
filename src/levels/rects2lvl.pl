@@ -64,6 +64,11 @@ while (<>)
       $tag = "trigger_next";
       next;
     }
+    if ($style =~ /fill:#ffff00/)
+    {
+      $tag = "bonus";
+      next;
+    }
     die "wrong color (good luck debugging that)";
     next;
   }
