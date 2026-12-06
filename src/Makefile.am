@@ -21,7 +21,8 @@ pistoletos_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libt
 pistoletos_SOURCES = main.cc \
                   session.cc session.h \
                   title.c title.h \
-                  level_select.c level_select.h \
+                  level_select.c level_select.h
+
 nodist_pistoletos_SOURCES = assets.c
 
 ASSETS = $(srcdir)/assets/assignment.wav \
