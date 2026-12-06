@@ -57,7 +57,7 @@ main (int argc, char **argv)
                 continue;
 
               progmsg ("%s: unrecognized command '%s'", recvinfo (), strf (0));
-              clibus_help ();
+              progmsg ("%s: type 'help' for more info", recvinfo ());
             }
         }
 

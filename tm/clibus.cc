@@ -78,12 +78,14 @@ clibus_help (void)
   for (size_t i = 0; i < cmd_count; ++i)
     {
       if (cmd[i].usage)
-        fprintf (stderr, "%s\n", cmd[i].usage);
+        fprintf (stderr, "'%s'", cmd[i].usage);
       else
-        fprintf (stderr, "%s [...]\n", cmd[i].name);
+        fprintf (stderr, "'%s [...]'", cmd[i].name);
 
       if (cmd[i].doc)
-        fprintf (stderr, "%s\n", cmd[i].doc);
+        fprintf (stderr, " --- %s", cmd[i].doc);
+
+      fprintf (stderr, "\n");
     }
 }
 

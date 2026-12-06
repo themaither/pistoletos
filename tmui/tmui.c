@@ -58,7 +58,11 @@ tmui_preinit (void)
                tmui_verbose);
   smix_preinit ();
 
+  clibus_usage ("hial (...)");
+  clibus_doc ("Human Interface Abstraction Layer commands");
   clibus_push ("hial", hial_cli);
+  clibus_usage ("smix (...)");
+  clibus_doc ("Sound Mixer commands");
   clibus_push ("smix", smix_cli);
 
   S_tmui_preinit = 1;
