@@ -12,7 +12,6 @@
 #include <hial.h>
 #include <vector>
 
-
 static int S_selected = 0;
 static int S_handled = 0;
 
@@ -239,6 +238,17 @@ ui8_begin (void)
   ui8_select ();
 }
 
+void
+ui8_begin_host (void)
+{
+  ui8_nav_reset ();
+}
+
+void
+ui8_host (void)
+{
+}
+
 extern "C" void
 ui8_cupdate (ui8_control_t control, int x, int y, int width, int height)
 {
@@ -246,7 +256,6 @@ ui8_cupdate (ui8_control_t control, int x, int y, int width, int height)
     control.M_update (control.M_descriptor, x, y, width, height);
 
   ui8_deselect ();
-  ui8_nav_reset ();
 }
 
 extern "C" void
@@ -331,6 +340,7 @@ extern "C" void
 ui8_nav_reset (void)
 {
   S_handled = 0;
+  loud_sendl ("ui8 nav_reset");
 }
 
 extern "C" int
@@ -343,6 +353,7 @@ extern "C" void
 ui8_nav_handle (void)
 {
   S_handled = 1;
+  loud_sendl ("ui8 nav_handled");
 }
 
 static void

@@ -156,6 +156,9 @@ void ui8_cupdate (ui8_control_t, int x, int y, int width, int height);
 void ui8_cdraw (ui8_control_t, int x, int y, int width, int height);
 void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
 
+void ui8_begin_host (void);
+void ui8_host (void);
+
 /* Showing ui8 */
 void ui8_push_screen (int d);
 

@@ -68,17 +68,20 @@ title_init (void)
 void
 title_draw (void)
 {
+  ui8_begin_host ();
   ui8_select ();
   ui8_draw (S_control, 0, 0, 640, 400);
   ui8_deselect ();
+  ui8_host ();
 }
 
 void
 title_update (void)
 {
   smix_play (sound_title);
-  ui8_nav_reset ();
+  ui8_begin_host ();
   ui8_select ();
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_deselect ();
+  ui8_host ();
 }
