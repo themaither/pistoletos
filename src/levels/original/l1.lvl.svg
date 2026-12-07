@@ -8,11 +8,13 @@
    version="1.1"
    id="svg1"
    inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
-   sodipodi:docname="drawing.svg"
+   sodipodi:docname="l1.lvl.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs12" />
   <sodipodi:namedview
      id="namedview1"
      pagecolor="#ffffff"
@@ -24,9 +26,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="pt"
      showgrid="true"
-     inkscape:zoom="0.77147867"
-     inkscape:cx="258.59432"
-     inkscape:cy="215.17121"
+     inkscape:zoom="4.3641424"
+     inkscape:cx="210.23604"
+     inkscape:cy="18.789488"
      inkscape:window-width="1920"
      inkscape:window-height="1052"
      inkscape:window-x="0"
@@ -52,77 +54,89 @@
      inkscape:label="Layer 1"
      inkscape:groupmode="layer"
      id="layer1">
-<rect
-    style="fill:#ff00ff;"
-    width="20"
-    height="20"
-    x="140"
-    y="40" />
-<rect
-    style="fill:#000000;"
-    width="300"
-    height="40"
-    x="100"
-    y="160" />
-<rect
-    style="fill:#000000;"
-    width="60"
-    height="400"
-    x="460"
-    y="0" />
-<rect
-    style="fill:#000000;"
-    width="360"
-    height="60"
-    x="100"
-    y="340" />
-<rect
-    style="fill:#000000;"
-    width="40"
-    height="280"
-    x="60"
-    y="0" />
-<rect
-    style="fill:#000000;"
-    width="40"
-    height="60"
-    x="60"
-    y="340" />
-<rect
-    style="fill:#000000;"
-    width="80"
-    height="40"
-    x="0"
-    y="240" />
-<rect
-    style="fill:#000000;"
-    width="80"
-    height="60"
-    x="-20"
-    y="340" />
-<rect
-    style="fill:#00ff00;"
-    width="40"
-    height="60"
-    x="-40"
-    y="280" />
-<rect
-    style="fill:#000000;"
-    width="280"
-    height="100"
-    x="200"
-    y="0" />
-<rect
-    style="fill:#000000;"
-    width="60"
-    height="240"
-    x="0"
-    y="0" />
-<rect
-    style="fill:#000000;"
-    width="120"
-    height="400"
-    x="520"
-    y="0" />
+    <rect
+       style="fill:#ff00ff"
+       width="20"
+       height="20"
+       x="140"
+       y="-7.6293946e-07"
+       id="rect1" />
+    <rect
+       style="fill:#000000;"
+       width="300"
+       height="40"
+       x="100"
+       y="160"
+       id="rect2" />
+    <rect
+       style="fill:#000000;"
+       width="60"
+       height="400"
+       x="460"
+       y="0"
+       id="rect3" />
+    <rect
+       style="fill:#000000;"
+       width="360"
+       height="60"
+       x="100"
+       y="340"
+       id="rect4" />
+    <rect
+       style="fill:#000000;"
+       width="40"
+       height="280"
+       x="60"
+       y="0"
+       id="rect5" />
+    <rect
+       style="fill:#000000;"
+       width="40"
+       height="60"
+       x="60"
+       y="340"
+       id="rect6" />
+    <rect
+       style="fill:#000000;"
+       width="80"
+       height="40"
+       x="0"
+       y="240"
+       id="rect7" />
+    <rect
+       style="fill:#000000;"
+       width="80"
+       height="60"
+       x="-20"
+       y="340"
+       id="rect8" />
+    <rect
+       style="fill:#00ff00;"
+       width="40"
+       height="60"
+       x="-40"
+       y="280"
+       id="rect9" />
+    <rect
+       style="fill:#000000;"
+       width="280"
+       height="100"
+       x="200"
+       y="0"
+       id="rect10" />
+    <rect
+       style="fill:#000000;"
+       width="60"
+       height="240"
+       x="0"
+       y="0"
+       id="rect11" />
+    <rect
+       style="fill:#000000;"
+       width="120"
+       height="400"
+       x="520"
+       y="0"
+       id="rect12" />
   </g>
 </svg>
