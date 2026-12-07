@@ -13,6 +13,8 @@
 #include <level_select.h>
 #include <level.hh>
 
+extern "C" void levels(int note);
+
 static float S_horizontal = 0;
 static float S_vertical = 0;
 
@@ -45,6 +47,9 @@ static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
 static Texture2D S_player_texture;
+
+int session_switch_to_next = 0;
+int session_next_level = 0;
 
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
@@ -407,12 +412,22 @@ session_update (void)
     {
       if (S_timer_cond == 1)
         {
+          /* If we died */
           session_start ();
         }
       else if (S_timer_cond == 2)
         {
+          /* If we won */
           session_reset ();
-          tmui_screen_host_pop ();
+          if (session_switch_to_next)
+            {
+              levels (session_next_level);
+              session_start ();
+            }
+          else
+            {
+              tmui_screen_host_pop ();
+            }
         }
       S_timer_cond = 0;
       S_timer_enable = 0;

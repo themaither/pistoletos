@@ -9,6 +9,9 @@ extern "C"
 {
 #endif
 
+extern int session_switch_to_next;
+extern int session_next_level;
+
 void session_init (void);
 void session_draw (void);
 void session_update (void);

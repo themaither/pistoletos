@@ -143,11 +143,11 @@ level_select_init (void)
 
   ui8_begin_stack ();
   ui8_text ("1");
-  ui8_button (mkdelegate_note (levels, 13));
+  ui8_button (mkdelegate_note (start_level, 13));
   ui8_text ("2");
-  ui8_button (mkdelegate_note (levels, 14));
+  ui8_button (mkdelegate_note (start_level, 14));
   ui8_text ("3");
-  ui8_button (mkdelegate_note (levels, 15));
+  ui8_button (mkdelegate_note (start_level, 15));
   ui8_hstack ();
   ui8_text ("Bonus levels");
   ui8_append_top ();
