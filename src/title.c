@@ -14,6 +14,7 @@ static int S_control;
 static int S_playing = 0;
 static int S_title;
 extern int sound_title;
+extern Texture2D bg_texture;
 
 static void
 play (void)
@@ -68,6 +69,7 @@ title_init (void)
 void
 title_draw (void)
 {
+  DrawTexture (bg_texture, 0, 0, WHITE);
   ui8_begin_host ();
   ui8_draw (S_control, 0, 0, 640, 400);
   ui8_host ();

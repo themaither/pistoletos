@@ -1,20 +1,38 @@
 #include <config.h>
 
-#include <tmlib.h>
-#include <tmuilib.h>
-#include <smix.h>
-
 #include <title.h>
 #include <level_select.h>
 #include <session.h>
 
+#include <tmlib.h>
+#include <tmuilib.h>
+#include <smix.h>
+
 #include <string.h>
+#include <raylib.h>
 #include <stdio.h>
 
 extern unsigned char assets_title_wav[];
 extern int assets_title_wav_len;
 
 int sound_title;
+
+static Texture2D
+LoadTextureFromMemory (unsigned char *data, int length)
+{
+  Image image = LoadImageFromMemory(".png", data, length);
+  Texture2D texture = LoadTextureFromImage (image);
+  UnloadImage (image);
+  return texture;
+}
+
+extern unsigned char assets_bg_png[];
+extern int assets_bg_png_len;
+extern unsigned char assets_bg0_png[];
+extern int assets_bg0_png_len;
+
+Texture2D bg_texture;
+Texture2D bg0_texture;
 
 int
 main (int argc, char **argv)
@@ -33,6 +51,9 @@ main (int argc, char **argv)
   session_init ();
   level_select_init ();
   title_init ();
+
+  bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
+  bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
 
   tmui_screen_host_push (mkdelegate (title_update), mkdelegate (title_draw));
 

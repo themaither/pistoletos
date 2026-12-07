@@ -23,6 +23,7 @@ static int S_assignment;
 uint16_t level_select_secret;
 
 extern void levels(int note);
+extern Texture2D bg_texture;
 
 static void
 start_level (int id)
@@ -78,6 +79,7 @@ info_update (void)
 static void
 info_draw (void)
 {
+  DrawTexture (bg_texture, 0, 0, WHITE);
   ui8_begin_host ();
   ui8_draw (S_info, 0, 0, 640, 400);
   ui8_host ();
@@ -184,6 +186,7 @@ level_select_init (void)
 void
 level_select_draw (void)
 {
+  DrawTexture (bg_texture, 0, 0, WHITE);
   ui8_begin_host ();
   ui8_draw (S_top, 0, 0, 640, 400);
   ui8_host ();

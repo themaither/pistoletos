@@ -29,6 +29,7 @@ nodist_pistoletos_SOURCES = assets.c
 
 ASSETS = $(srcdir)/assets/assignment.wav \
          $(srcdir)/assets/bg.png \
+         $(srcdir)/assets/bg0.png \
          $(srcdir)/assets/death_cue.wav \
          $(srcdir)/assets/player.png \
          $(srcdir)/assets/roll.wav \
@@ -41,7 +42,7 @@ ASSETS = $(srcdir)/assets/assignment.wav \
 
 BUILT_SOURCES = assets.c
 
-assets.c : Makefile $(top_srcdir)/bin2c
+assets.c : Makefile $(top_srcdir)/bin2c $(ASSETS)
 	$(top_srcdir)/bin2c $(ASSETS) >assets.c
 
 www : Makefile pistoletos $(top_srcdir)/tmui/shell.html

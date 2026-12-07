@@ -13,6 +13,8 @@
 #include <level_select.h>
 #include <level.hh>
 
+extern "C" Texture2D bg0_texture;
+
 extern "C" void levels(int note);
 
 static float S_horizontal = 0;
@@ -228,7 +230,7 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 extern "C" void
 session_draw (void)
 {
-  ClearBackground (SKYBLUE);
+  DrawTexture (bg0_texture, 0, 0, WHITE);
 
   static int S_last_horiz = 1;
 
