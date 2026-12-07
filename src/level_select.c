@@ -22,63 +22,12 @@ static int S_assignment;
 
 uint16_t level_select_secret;
 
-static void
-level (int note)
-{
-  level_reset ();
-  switch (note)
-    {
-    case 0:
-      break;
-    case 1:
-#include <levels/l1.lvl.h>
-      break;
-    case 2:
-#include <levels/l2.lvl.h>
-      break;
-    case 3:
-#include <levels/l3.lvl.h>
-      break;
-    case 4:
-#include <levels/l4.lvl.h>
-      break;
-    case 5:
-#include <levels/l5.lvl.h>
-      break;
-    case 6:
-      session_setnote (1);
-#include <levels/l6.lvl.h>
-      break;
-    case 7:
-#include <levels/l7.lvl.h>
-      break;
-    case 8:
-#include <levels/l8.lvl.h>
-      break;
-    case 9:
-      session_setnote (2);
-#include <levels/l9.lvl.h>
-      break;
-    case 10:
-#include <levels/l10.lvl.h>
-      break;
-    case 11:
-#include <levels/l11.lvl.h>
-      break;
-    case 12:
-#include <levels/l12.lvl.h>
-      break;
-    case 13:
-#include <levels/l13.lvl.h>
-      break;
-    case 14:
-#include <levels/l14.lvl.h>
-      break;
-    case 15:
-#include <levels/l15.lvl.h>
-      break;
-    }
+extern void levels(int note);
 
+static void
+start_level (int id)
+{
+  levels (id);
   tmui_screen_host_push (mkdelegate (session_update), mkdelegate (session_draw));
   session_clear ();
   session_start ();
@@ -161,29 +110,29 @@ level_select_init (void)
           ui8_button (mkdelegate (info_open));
   ui8_begin_stack ();
             ui8_text ("1");
-          ui8_button (mkdelegate_note (level, 1));
+          ui8_button (mkdelegate_note (start_level, 1));
             ui8_text ("2");
-          ui8_button (mkdelegate_note (level, 2));
+          ui8_button (mkdelegate_note (start_level, 2));
             ui8_text ("3");
-          ui8_button (mkdelegate_note (level, 3));
+          ui8_button (mkdelegate_note (start_level, 3));
             ui8_text ("4");
-          ui8_button (mkdelegate_note (level, 4));
+          ui8_button (mkdelegate_note (start_level, 4));
             ui8_text ("5");
-          ui8_button (mkdelegate_note (level, 5));
+          ui8_button (mkdelegate_note (start_level, 5));
             ui8_text ("6");
-          ui8_button (mkdelegate_note (level, 6));
+          ui8_button (mkdelegate_note (start_level, 6));
             ui8_text ("7");
-          ui8_button (mkdelegate_note (level, 7));
+          ui8_button (mkdelegate_note (start_level, 7));
             ui8_text ("8");
-          ui8_button (mkdelegate_note (level, 8));
+          ui8_button (mkdelegate_note (start_level, 8));
             ui8_text ("9");
-          ui8_button (mkdelegate_note (level, 9));
+          ui8_button (mkdelegate_note (start_level, 9));
             ui8_text ("10");
-          ui8_button (mkdelegate_note (level, 10));
+          ui8_button (mkdelegate_note (start_level, 10));
             ui8_text ("11");
-          ui8_button (mkdelegate_note (level, 11));
+          ui8_button (mkdelegate_note (start_level, 11));
             ui8_text ("12");
-          ui8_button (mkdelegate_note (level, 12));
+          ui8_button (mkdelegate_note (start_level, 12));
   ui8_hstack ();
   ui8_text ("Facility Zero");
   ui8_append_top ();
@@ -194,11 +143,11 @@ level_select_init (void)
 
   ui8_begin_stack ();
   ui8_text ("1");
-  ui8_button (mkdelegate_note (level, 13));
+  ui8_button (mkdelegate_note (levels, 13));
   ui8_text ("2");
-  ui8_button (mkdelegate_note (level, 14));
+  ui8_button (mkdelegate_note (levels, 14));
   ui8_text ("3");
-  ui8_button (mkdelegate_note (level, 15));
+  ui8_button (mkdelegate_note (levels, 15));
   ui8_hstack ();
   ui8_text ("Bonus levels");
   ui8_append_top ();

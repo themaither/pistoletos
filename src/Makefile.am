@@ -22,7 +22,8 @@ pistoletos_SOURCES = main.cc \
                   session.cc session.h session_cli.c \
                   level.hh level.cc level_cli.c \
                   title.c title.h \
-                  level_select.c level_select.h
+                  level_select.c level_select.h \
+                  levels.c
 
 nodist_pistoletos_SOURCES = assets.c
 
