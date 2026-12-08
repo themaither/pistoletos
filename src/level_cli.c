@@ -85,11 +85,16 @@ level_cli (void)
           progmsg ("%s: Tag '%s' unsupported", recvinfo (), field);
           fprintf (stderr, "Possible tags:\n");
           fprintf (stderr, " wall --- An ordinary wall\n");
-          fprintf (stderr, " wall_breakable --- wall which breaks on bullet hit\n");
-          fprintf (stderr, " wall_ice --- wall which does not apply ground drag\n");
-          fprintf (stderr, " player --- use rectangle x and y as player position\n");
+          fprintf (stderr, " wall_breakable --- wall which breaks when bullet hits it\n");
+          fprintf (stderr, " wall_ice --- wall which has no drag\n");
+          fprintf (stderr, " player --- put player at rectangle position\n");
           fprintf (stderr, " trigger_next --- trigger for completing the level\n");
           fprintf (stderr, " trigger_dead --- trigger for failing the level\n");
+          fprintf (stderr, " camera_enable --- enable moving camera\n");
+          fprintf (stderr, " camera_top_bound    | \n");
+          fprintf (stderr, " camera_left_bound   | \n");
+          fprintf (stderr, " camera_right_bound  | \n");
+          fprintf (stderr, " camera_bottom_bound | --- limit how far camera can go\n");
           fprintf (stderr, " bonus --- ???\n");
           return;
         }
