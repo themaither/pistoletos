@@ -9,6 +9,8 @@
     width <xsl:value-of select="@width"/>
     height <xsl:value-of select="@height"/>
     style <xsl:value-of select="@style"/>
+    <xsl:text>&#xa;</xsl:text>
+    <xsl:value-of select="s:desc"/>
     mkrectangle
   </xsl:template>
 

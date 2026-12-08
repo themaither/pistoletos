@@ -24,9 +24,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="pt"
      showgrid="true"
-     inkscape:zoom="0.77147867"
-     inkscape:cx="258.59432"
-     inkscape:cy="215.17121"
+     inkscape:zoom="1.0910356"
+     inkscape:cx="193.85252"
+     inkscape:cy="132.90125"
      inkscape:window-width="1920"
      inkscape:window-height="1052"
      inkscape:window-x="0"
@@ -152,5 +152,27 @@
        height="359.99997"
        x="-20"
        y="-20" />
+    <rect
+       style="fill:#008080;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect1"
+       width="20"
+       height="20"
+       x="100"
+       y="-59.999996"
+       inkscape:highlight-color="#3bee85">
+      <desc
+         id="desc1">tag camera_enable</desc>
+    </rect>
+    <rect
+       style="fill:#008080;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect1-3"
+       width="20"
+       height="20"
+       x="300"
+       y="209.99998"
+       inkscape:highlight-color="#3bee85">
+      <desc
+         id="desc1-5">tag camera_bottom_bound</desc>
+    </rect>
   </g>
 </svg>

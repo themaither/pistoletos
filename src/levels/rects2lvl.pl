@@ -69,7 +69,11 @@ while (<>)
       $tag = "bonus";
       next;
     }
-    die "wrong color (good luck debugging that)";
+    next;
+  }
+  if (/^\s*tag\s+([^\s]+)\s*$/)
+  {
+    $tag = $1;
     next;
   }
   if (/\s*mkrectangle\s*/)
