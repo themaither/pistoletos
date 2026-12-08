@@ -53,23 +53,23 @@ static Texture2D S_player_texture;
 int session_switch_to_next = 0;
 int session_next_level = 0;
 
-int session_offset_x = 0;
-int session_offset_y = 0;
+float session_offset_x = 0;
+float session_offset_y = 0;
 int session_enable_camera = 1; //TODO: change to zero by default
 
 enum
 {
-  LEFT,
-  RIGHT,
-  TOP,
-  DOWN
+  LEFT  = 1,
+  RIGHT = 2,
+  TOP   = 4,
+  DOWN  = 8
 };
 
-int session_camera_bounds = 0; // = LEFT | RIGHT | DOWN ...
+int session_camera_bounds = LEFT | RIGHT | TOP | DOWN;
 int session_camera_top_bound = 0;
-int session_camera_bottom_bound = 0;
+int session_camera_bottom_bound = 400;
 int session_camera_left_bound = 0;
-int session_camera_right_bound = 0;
+int session_camera_right_bound = 640;
 
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
@@ -252,6 +252,11 @@ session_draw (void)
     {
       session_offset_x = -flerpf (-session_offset_x, S_player.M_x - 320, 0.85);
       session_offset_y = -flerpf (-session_offset_y, S_player.M_y - 200, 0.85);
+
+      if (session_camera_bounds & LEFT)
+        {
+          session_offset_x = fminf (session_offset_x, -session_camera_left_bound);
+        }
     }
 
   DrawTexture (bg0_texture, 0, 0, WHITE);
