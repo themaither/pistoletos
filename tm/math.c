@@ -31,3 +31,9 @@ fclampf (float x, float low, float high)
 {
   return min (max (x, low), high);
 }
+
+float
+flerpf (float lhs, float rhs, float coef)
+{
+  return lhs * coef + rhs * (1.f - coef);
+}

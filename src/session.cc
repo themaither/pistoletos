@@ -53,6 +53,24 @@ static Texture2D S_player_texture;
 int session_switch_to_next = 0;
 int session_next_level = 0;
 
+int session_offset_x = 0;
+int session_offset_y = 0;
+int session_enable_camera = 1; //TODO: change to zero by default
+
+enum
+{
+  LEFT,
+  RIGHT,
+  TOP,
+  DOWN
+};
+
+int session_camera_bounds = 0; // = LEFT | RIGHT | DOWN ...
+int session_camera_top_bound = 0;
+int session_camera_bottom_bound = 0;
+int session_camera_left_bound = 0;
+int session_camera_right_bound = 0;
+
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
 {
@@ -230,6 +248,12 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 extern "C" void
 session_draw (void)
 {
+  if (session_enable_camera)
+    {
+      session_offset_x = -flerpf (-session_offset_x, S_player.M_x - 320, 0.85);
+      session_offset_y = -flerpf (-session_offset_y, S_player.M_y - 200, 0.85);
+    }
+
   DrawTexture (bg0_texture, 0, 0, WHITE);
 
   static int S_last_horiz = 1;
@@ -242,24 +266,24 @@ session_draw (void)
       if (!S_grounded)
         {
           DrawTexturePro(S_player_texture,
-                        {0, 100, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 100, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
                         {0, 0}, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
           DrawTexturePro(S_player_texture,
-                        {0, 60, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 60, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
                         {0, 0}, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
             DrawTexturePro(S_player_texture,
-                          {0, 140, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 140, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
                           {0, 0}, 0.f, WHITE);
           else
             DrawTexturePro(S_player_texture,
-                          {0, 60, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 60, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
                           {0, 0}, 0.f, WHITE);
         }
     }
@@ -268,24 +292,24 @@ session_draw (void)
       if (!S_grounded)
         {
           DrawTexturePro(S_player_texture,
-                        {0, 80, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 80, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
                         {0, 0}, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
           DrawTexturePro(S_player_texture,
-                        {0, 40, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                        {0, 40, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
                         {0, 0}, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
             DrawTexturePro(S_player_texture,
-                          {0, 120, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 120, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
                           {0, 0}, 0.f, WHITE);
           else
             DrawTexturePro(S_player_texture,
-                          {0, 40, 20, 20}, {S_player.M_x - 10, S_player.M_y - 10, 20, 20},
+                          {0, 40, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
                           {0, 0}, 0.f, WHITE);
         }
 
@@ -299,37 +323,37 @@ session_draw (void)
       if (S_walls[i].M_breakable)
         {
           DrawTextureTiled (S_tile2_texture,
-                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
                             S_walls[i].M_width, S_walls[i].M_height);
         }
       else if (S_walls[i].M_slippery)
         {
           DrawTextureTiled (S_tile3_texture,
-                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
                             S_walls[i].M_width, S_walls[i].M_height);
         }
       else
         {
           DrawTextureTiled (S_tile1_texture,
-                            S_walls[i].M_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y - S_walls[i].M_height / 2.f,
+                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
+                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
                             S_walls[i].M_width, S_walls[i].M_height);
         }
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
-      DrawRectangle (S_bullets[i].M_x - 2.5f,
-                     S_bullets[i].M_y - 2.5f,
+      DrawRectangle (S_bullets[i].M_x + session_offset_x - 2.5f,
+                     S_bullets[i].M_y + session_offset_y - 2.5f,
                      5.f, 5.f, YELLOW);
     }
 
   if (S_has_bonus)
     {
-      DrawRectangle (S_bonus.M_x - 10.f,
-                     S_bonus.M_y - 10.f,
+      DrawRectangle (S_bonus.M_x + session_offset_x - 10.f,
+                     S_bonus.M_y + session_offset_y - 10.f,
                      20.f, 20.f, YELLOW);
     }
 }

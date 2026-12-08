@@ -41,6 +41,8 @@ int    clamp   (int, int low, int high);
 double fclamp  (double, double low, double high);
 float  fclampf (float, float low, float high);
 
+float flerpf (float lh, float rh, float amount);
+
 /* Structure, that can store functions with different arguments.  You shouldn't
    look here, instead use functions below. */
 typedef struct
