@@ -169,15 +169,15 @@ level_mkrectangle ()
         break;
       case TYPE_CAMERA_RIGHT_BOUND:
         level.M_camera_bounds |= RIGHT;
-        level.M_camera_left_bound = x;
+        level.M_camera_right_bound = x;
         break;
       case TYPE_CAMERA_TOP_BOUND:
         level.M_camera_bounds |= TOP;
-        level.M_camera_left_bound = y;
+        level.M_camera_top_bound = y;
         break;
       case TYPE_CAMERA_BOTTOM_BOUND:
         level.M_camera_bounds |= BOTTOM;
-        level.M_camera_left_bound = y;
+        level.M_camera_bottom_bound = y;
         break;
       case TYPE_BONUS:
         level.M_has_bonus = 1;
