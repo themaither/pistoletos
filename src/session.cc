@@ -257,6 +257,10 @@ session_draw (void)
         {
           session_offset_x = fminf (session_offset_x, -session_camera_left_bound);
         }
+      if (session_camera_bounds & TOP)
+        {
+          session_offset_y = fminf (session_offset_y, -session_camera_top_bound);
+        }
     }
 
   DrawTexture (bg0_texture, 0, 0, WHITE);
