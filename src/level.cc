@@ -198,4 +198,11 @@ level_reset (void)
   level.M_walls.clear ();
   level.M_triggers.clear ();
   level.M_has_bonus = 0;
+
+  level.M_enable_camera = 0;
+  level.M_camera_bounds = 0;
+  level.M_camera_top_bound = 0;
+  level.M_camera_left_bound = 0;
+  level.M_camera_right_bound = 0;
+  level.M_camera_bottom_bound = 0;
 }

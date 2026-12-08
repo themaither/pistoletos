@@ -98,6 +98,8 @@ session_clear (void)
   session_camera_right_bound = 0;
   session_camera_bottom_bound = 0;
   session_camera_bounds = 0;
+  session_offset_x = 0;
+  session_offset_y = 0;
 
   S_player.M_x = 320;
   S_player.M_y = 200;
