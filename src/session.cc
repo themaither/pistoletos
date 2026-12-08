@@ -62,10 +62,10 @@ enum
   LEFT  = 1,
   RIGHT = 2,
   TOP   = 4,
-  DOWN  = 8
+  BOTTOM  = 8
 };
 
-int session_camera_bounds = LEFT | RIGHT | TOP | DOWN;
+int session_camera_bounds = TOP | LEFT |RIGHT | BOTTOM;
 int session_camera_top_bound = 0;
 int session_camera_bottom_bound = 400;
 int session_camera_left_bound = 0;
@@ -260,6 +260,14 @@ session_draw (void)
       if (session_camera_bounds & TOP)
         {
           session_offset_y = fminf (session_offset_y, -session_camera_top_bound);
+        }
+      if (session_camera_bounds & RIGHT)
+        {
+          session_offset_x = fmaxf (session_offset_x, -session_camera_right_bound + 640);
+        }
+      if (session_camera_bounds & BOTTOM)
+        {
+          session_offset_y = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
         }
     }
 
