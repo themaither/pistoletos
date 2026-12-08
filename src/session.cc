@@ -55,7 +55,7 @@ int session_next_level = 0;
 
 float session_offset_x = 0;
 float session_offset_y = 0;
-int session_enable_camera = 1; //TODO: change to zero by default
+int session_enable_camera = 0;
 
 enum
 {
@@ -65,11 +65,11 @@ enum
   BOTTOM  = 8
 };
 
-int session_camera_bounds = TOP | LEFT |RIGHT | BOTTOM;
+int session_camera_bounds = 0;
 int session_camera_top_bound = 0;
-int session_camera_bottom_bound = 400;
+int session_camera_bottom_bound = 0;
 int session_camera_left_bound = 0;
-int session_camera_right_bound = 640;
+int session_camera_right_bound = 0;
 
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
@@ -92,6 +92,13 @@ static int S_has_bonus;
 extern "C" void
 session_clear (void)
 {
+  session_enable_camera = 0;
+  session_camera_top_bound = 0;
+  session_camera_left_bound = 0;
+  session_camera_right_bound = 0;
+  session_camera_bottom_bound = 0;
+  session_camera_bounds = 0;
+
   S_player.M_x = 320;
   S_player.M_y = 200;
   S_player.M_sx = 0;
@@ -118,6 +125,13 @@ session_start (void)
   S_has_bonus = level.M_has_bonus;
   S_bonus.M_x = level.M_bonus.M_x;
   S_bonus.M_y = level.M_bonus.M_y;
+
+  session_enable_camera = level.M_enable_camera;
+  session_camera_top_bound = level.M_camera_top_bound;
+  session_camera_left_bound = level.M_camera_left_bound;
+  session_camera_right_bound = level.M_camera_right_bound;
+  session_camera_bottom_bound = level.M_camera_bottom_bound;
+  session_camera_bounds = level.M_camera_bounds;
 }
 
 extern "C" void

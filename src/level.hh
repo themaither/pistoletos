@@ -50,7 +50,12 @@ enum
   TYPE_PLAYER,
   TYPE_TRIGGER_NEXT,
   TYPE_TRIGGER_DEAD,
-  TYPE_BONUS
+  TYPE_BONUS,
+  TYPE_CAMERA_ENABLE,
+  TYPE_CAMERA_TOP_BOUND,
+  TYPE_CAMERA_LEFT_BOUND,
+  TYPE_CAMERA_RIGHT_BOUND,
+  TYPE_CAMERA_BOTTOM_BOUND,
 };
 
 struct trigger
@@ -75,6 +80,12 @@ typedef struct
   std::vector<trigger> M_triggers;
   bonus M_bonus;
   int M_has_bonus;
+  int M_enable_camera;
+  int M_camera_bounds;
+  int M_camera_top_bound;
+  int M_camera_bottom_bound;
+  int M_camera_left_bound;
+  int M_camera_right_bound;
 } level_t;
 
 extern level_t level;

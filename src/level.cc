@@ -5,8 +5,15 @@
 #include <level.hh>
 #include <string.h>
 #include <raylib.h>
-
 level_t level;
+
+enum
+{
+  LEFT  = 1,
+  RIGHT = 2,
+  TOP   = 4,
+  BOTTOM  = 8
+};
 
 static float x;
 static float y;
@@ -68,6 +75,26 @@ level_tag (const char *field)
   else if (strcmp (field, "bonus") == 0)
     {
       type = TYPE_BONUS;
+    }
+  else if (strcmp (field, "camera_enable") == 0)
+    {
+      type = TYPE_CAMERA_ENABLE;
+    }
+  else if (strcmp (field, "camera_top_bound") == 0)
+    {
+      type = TYPE_CAMERA_TOP_BOUND;
+    }
+  else if (strcmp (field, "camera_left_bound") == 0)
+    {
+      type = TYPE_CAMERA_LEFT_BOUND;
+    }
+  else if (strcmp (field, "camera_right_bound") == 0)
+    {
+      type = TYPE_CAMERA_RIGHT_BOUND;
+    }
+  else if (strcmp (field, "camera_bottom_bound") == 0)
+    {
+      type = TYPE_CAMERA_BOTTOM_BOUND;
     }
   else
     {
@@ -132,6 +159,25 @@ level_mkrectangle ()
           .M_height = height,
           .M_type = TYPE_TRIGGER_DEAD
         });
+        break;
+      case TYPE_CAMERA_ENABLE:
+        level.M_enable_camera = 1;
+        break;
+      case TYPE_CAMERA_LEFT_BOUND:
+        level.M_camera_bounds |= LEFT;
+        level.M_camera_left_bound = x;
+        break;
+      case TYPE_CAMERA_RIGHT_BOUND:
+        level.M_camera_bounds |= RIGHT;
+        level.M_camera_left_bound = x;
+        break;
+      case TYPE_CAMERA_TOP_BOUND:
+        level.M_camera_bounds |= TOP;
+        level.M_camera_left_bound = y;
+        break;
+      case TYPE_CAMERA_BOTTOM_BOUND:
+        level.M_camera_bounds |= BOTTOM;
+        level.M_camera_left_bound = y;
         break;
       case TYPE_BONUS:
         level.M_has_bonus = 1;
