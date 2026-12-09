@@ -33,6 +33,7 @@ struct wall
   Color M_color = BLACK;
   int M_slippery = 0;
   int M_breakable = 0;
+  int M_derelict = 0;
 };
 
 struct bullet

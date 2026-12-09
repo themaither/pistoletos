@@ -350,7 +350,7 @@ session_draw (void)
 
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
-      if (S_walls[i].M_breakable == 2)
+      if (S_walls[i].M_derelict)
         continue;
 
       if (S_walls[i].M_breakable)
@@ -564,7 +564,7 @@ session_update (void)
 
       if (CheckCollisionRecs (surf, wall))
         {
-          if (!S_walls[i].M_slippery && S_walls[i].M_breakable != 2)
+          if (!S_walls[i].M_slippery && !S_walls[i].M_derelict)
             S_drag = 1;
           S_grounded = true;
           break;
@@ -649,7 +649,7 @@ session_update (void)
          about it having O(n^2) time complexity or something. */
       for (size_t j = 0; j < S_walls.size (); ++j)
         {
-          if (S_walls[j].M_breakable == 2)
+          if (S_walls[j].M_derelict)
             continue;
 
           Vector2 bullet;
@@ -666,7 +666,7 @@ session_update (void)
             {
               if (S_walls[j].M_breakable == 1)
                 {
-                  S_walls[j].M_breakable = 2;
+                  S_walls[j].M_derelict = 1;
                 }
 
               if (!hit)
@@ -711,7 +711,7 @@ session_update (void)
      the easiest collision system that i know, and also the jankiest. */
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
-      if (S_walls[i].M_breakable == 2)
+      if (S_walls[i].M_derelict)
       {
         continue;
       }
