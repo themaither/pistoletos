@@ -353,27 +353,24 @@ session_draw (void)
       if (S_walls[i].M_derelict)
         continue;
 
-      if (S_walls[i].M_breakable)
-        {
-          DrawTextureTiled (S_tile2_texture,
-                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
-                            S_walls[i].M_width, S_walls[i].M_height);
-        }
-      else if (S_walls[i].M_slippery)
-        {
-          DrawTextureTiled (S_tile3_texture,
-                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
-                            S_walls[i].M_width, S_walls[i].M_height);
-        }
-      else
-        {
-          DrawTextureTiled (S_tile1_texture,
-                            S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
-                            S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
-                            S_walls[i].M_width, S_walls[i].M_height);
-        }
+      Texture2D texture;
+      switch (S_walls[i].M_texture)
+      {
+        case 0:
+          texture = S_tile1_texture;
+          break;
+        case 1:
+          texture = S_tile2_texture;
+          break;
+        case 2:
+          texture = S_tile3_texture;
+          break;
+      }
+
+      DrawTextureTiled (texture,
+                        S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
+                        S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
+                        S_walls[i].M_width, S_walls[i].M_height);
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
