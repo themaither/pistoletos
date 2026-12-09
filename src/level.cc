@@ -115,7 +115,6 @@ level_mkrectangle ()
           .M_y = y,
           .M_width = width,
           .M_height = height,
-          .M_color = BLACK,
         });
         break;
       case TYPE_WALL_BREAKABLE:
@@ -124,7 +123,6 @@ level_mkrectangle ()
           .M_y = y,
           .M_width = width,
           .M_height = height,
-          .M_color = BROWN,
           .M_breakable = 1,
         });
         break;
@@ -134,7 +132,6 @@ level_mkrectangle ()
           .M_y = y,
           .M_width = width,
           .M_height = height,
-          .M_color = BLUE,
           .M_slippery = 1,
         });
         break;
