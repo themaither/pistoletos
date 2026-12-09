@@ -5,11 +5,11 @@ l17.lvl.h
 
 all : $(builddir)/levels.mk $(LEVELS)
 
-${builddir}/levels.mk : Makefile ${srcdir}/gendeps.pl
-	$(srcdir)/gendeps.pl $(srcdir)/original >$(builddir)/levels.mk
+${builddir}/levels.mk : Makefile ${srcdir}/gendeps
+	$(srcdir)/gendeps $(srcdir)/original >$(builddir)/levels.mk
 
 include $(builddir)/levels.mk
 
 BUILT_SOURCES = $(LEVELS)
 CLEANFILES = $(LEVELS)
-EXTRA_DIST = $(LEVELS)
+EXTRA_DIST = $(LEVELS) convert svg2rects.xslt rects2lvl convert gendeps
