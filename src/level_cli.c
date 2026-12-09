@@ -5,6 +5,24 @@
 #include <string.h>
 #include <stdio.h>
 
+int
+read_float (const char *c, float *number)
+{
+  if (!c)
+    {
+      progmsg ("%s: Expected more fields", recvinfo ());
+      return 1;
+    }
+  else if (sscanf (c, "%f", number) != 1)
+    {
+      progmsg ("%s: Expected 'strtof' style floating point number, got '%s'",
+                recvinfo (), c);
+      return 1;
+    }
+
+  return 0;
+}
+
 void
 level_cli (void)
 {
@@ -29,45 +47,33 @@ level_cli (void)
     }
   if (strcmp (strf (1), "x") == 0)
     {
-      if (sscanf (strf (2), "%f", &number) != 1)
-        {
-          progmsg ("%s: Expected 'strtof' style floating point number, got '%s'",
-                   recvinfo (), strf (1));
-          return;
-        }
+      if (read_float (strf (2), &number))
+        return;
+
       level_x (number);
       return;
     }
   if (strcmp (strf (1), "y") == 0)
     {
-      if (sscanf (strf (2), "%f", &number) != 1)
-        {
-          progmsg ("%s: Expected 'strtof' style floating point number, got '%s'",
-                   recvinfo (), strf (1));
-          return;
-        }
+      if (read_float (strf (2), &number))
+        return;
+
       level_y (number);
       return;
     }
   if (strcmp (strf (1), "width") == 0)
     {
-      if (sscanf (strf (2), "%f", &number) != 1)
-        {
-          progmsg ("%s: Expected 'strtof' style floating point number, got '%s'",
-                   recvinfo (), strf (1));
-          return;
-        }
+      if (read_float (strf (2), &number))
+        return;
+
       level_width (number);
       return;
     }
   if (strcmp (strf (1), "height") == 0)
     {
-      if (sscanf (strf (2), "%f", &number) != 1)
-        {
-          progmsg ("%s: Expected 'strtof' style floating point number, got '%s'",
-                   recvinfo (), strf (1));
-          return;
-        }
+      if (read_float (strf (2), &number))
+        return;
+
       level_height (number);
       return;
     }
