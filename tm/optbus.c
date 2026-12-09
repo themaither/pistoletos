@@ -2,10 +2,10 @@
 
 #include "tmlib.h"
 
-#include <stdio.h>
-#include <stdlib.h>
 #include <argp.h>
 #include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 extern int tmlib_argc;
 extern char **tmlib_argv;
@@ -23,7 +23,7 @@ enum
 
 static struct argp_option S_optbus_options[OPTBUS_OPTIONS_CAP] = {};
 
-static void (*S_optbus_fn_table[OPTBUS_OPTIONS_CAP])(void);
+static void (*S_optbus_fn_table[OPTBUS_OPTIONS_CAP]) (void);
 
 static int S_optbus_option_count = 0;
 
@@ -33,22 +33,22 @@ static error_t
 S_optbus_parse (int key, char *arg, struct argp_state *state)
 {
   switch (key)
-  {
+    {
     case ARGP_KEY_ARG:
       if (state->arg_num >= 0)
         argp_usage (state);
-    break;
+      break;
 
     default:
       if (key >= 256)
         if (key < 256 + OPTBUS_OPTIONS_CAP)
           if (S_optbus_fn_table[key - 256])
-          {
-            S_optbus_fn_table[key - 256] ();
-            break;
-          }
-          return ARGP_ERR_UNKNOWN;
-  }
+            {
+              S_optbus_fn_table[key - 256]();
+              break;
+            }
+      return ARGP_ERR_UNKNOWN;
+    }
   return 0;
 }
 
@@ -63,16 +63,16 @@ optbus_init (void)
   S_optbus_argp.parser = S_optbus_parse;
   S_optbus_argp.args_doc = 0;
   for (size_t i = 0; i < 256; ++i)
-  {
-    S_optbus_options[i].name  = NULL;
-    S_optbus_options[i].key   = 0;
-    S_optbus_options[i].arg   = 0;
-    S_optbus_options[i].flags = 0;
-    S_optbus_options[i].doc   = NULL;
-    S_optbus_options[i].group = 0;
+    {
+      S_optbus_options[i].name = NULL;
+      S_optbus_options[i].key = 0;
+      S_optbus_options[i].arg = 0;
+      S_optbus_options[i].flags = 0;
+      S_optbus_options[i].doc = NULL;
+      S_optbus_options[i].group = 0;
 
-    S_optbus_fn_table[i] = NULL;
-  }
+      S_optbus_fn_table[i] = NULL;
+    }
 }
 
 void
@@ -82,7 +82,7 @@ optbus_doc (const char *doc)
 }
 
 void
-optbus_push (const char *name, const char *doc, void (*handler)(void))
+optbus_push (const char *name, const char *doc, void (*handler) (void))
 {
   S_optbus_options[S_optbus_option_count].name = name;
   S_optbus_options[S_optbus_option_count].key = 256 + S_optbus_option_count;
@@ -100,4 +100,3 @@ optbus_parse (void)
 {
   argp_parse (&S_optbus_argp, tmlib_argc, tmlib_argv, 0, 0, NULL);
 }
-

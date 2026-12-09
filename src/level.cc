@@ -1,18 +1,19 @@
 #include <config.h>
 
+#include "level.hh"
+
+#include <raylib.h>
+#include <string.h>
 #include <tmlib.h>
 #include <vector>
-#include <level.hh>
-#include <string.h>
-#include <raylib.h>
 level_t level;
 
 enum
 {
-  LEFT  = 1,
+  LEFT = 1,
   RIGHT = 2,
-  TOP   = 4,
-  BOTTOM  = 8
+  TOP = 4,
+  BOTTOM = 8
 };
 
 static float x;
@@ -109,81 +110,77 @@ level_mkrectangle ()
 {
   switch (type)
     {
-      case TYPE_WALL:
-        level.M_walls.push_back({
+    case TYPE_WALL:
+      level.M_walls.push_back ({
           .M_x = x,
           .M_y = y,
           .M_width = width,
           .M_height = height,
           .M_texture = 0,
-        });
-        break;
-      case TYPE_WALL_BREAKABLE:
-        level.M_walls.push_back({
+      });
+      break;
+    case TYPE_WALL_BREAKABLE:
+      level.M_walls.push_back ({
           .M_x = x,
           .M_y = y,
           .M_width = width,
           .M_height = height,
           .M_breakable = 1,
           .M_texture = 1,
-        });
-        break;
-      case TYPE_WALL_ICE:
-        level.M_walls.push_back({
+      });
+      break;
+    case TYPE_WALL_ICE:
+      level.M_walls.push_back ({
           .M_x = x,
           .M_y = y,
           .M_width = width,
           .M_height = height,
           .M_slippery = 1,
           .M_texture = 2,
-        });
-        break;
-      case TYPE_PLAYER:
-        level.M_player.M_x = x;
-        level.M_player.M_y = y;
-        break;
-      case TYPE_TRIGGER_NEXT:
-        level.M_triggers.push_back({
-          .M_x = x,
-          .M_y = y,
-          .M_width = width,
-          .M_height = height,
-          .M_type = TYPE_TRIGGER_NEXT
-        });
-        break;
-      case TYPE_TRIGGER_DEAD:
-        level.M_triggers.push_back({
-          .M_x = x,
-          .M_y = y,
-          .M_width = width,
-          .M_height = height,
-          .M_type = TYPE_TRIGGER_DEAD
-        });
-        break;
-      case TYPE_CAMERA_ENABLE:
-        level.M_enable_camera = 1;
-        break;
-      case TYPE_CAMERA_LEFT_BOUND:
-        level.M_camera_bounds |= LEFT;
-        level.M_camera_left_bound = x;
-        break;
-      case TYPE_CAMERA_RIGHT_BOUND:
-        level.M_camera_bounds |= RIGHT;
-        level.M_camera_right_bound = x;
-        break;
-      case TYPE_CAMERA_TOP_BOUND:
-        level.M_camera_bounds |= TOP;
-        level.M_camera_top_bound = y;
-        break;
-      case TYPE_CAMERA_BOTTOM_BOUND:
-        level.M_camera_bounds |= BOTTOM;
-        level.M_camera_bottom_bound = y;
-        break;
-      case TYPE_BONUS:
-        level.M_has_bonus = 1;
-        level.M_bonus.M_x = x;
-        level.M_bonus.M_y = y;
-        break;
+      });
+      break;
+    case TYPE_PLAYER:
+      level.M_player.M_x = x;
+      level.M_player.M_y = y;
+      break;
+    case TYPE_TRIGGER_NEXT:
+      level.M_triggers.push_back ({ .M_x = x,
+                                    .M_y = y,
+                                    .M_width = width,
+                                    .M_height = height,
+                                    .M_type = TYPE_TRIGGER_NEXT });
+      break;
+    case TYPE_TRIGGER_DEAD:
+      level.M_triggers.push_back ({ .M_x = x,
+                                    .M_y = y,
+                                    .M_width = width,
+                                    .M_height = height,
+                                    .M_type = TYPE_TRIGGER_DEAD });
+      break;
+    case TYPE_CAMERA_ENABLE:
+      level.M_enable_camera = 1;
+      break;
+    case TYPE_CAMERA_LEFT_BOUND:
+      level.M_camera_bounds |= LEFT;
+      level.M_camera_left_bound = x;
+      break;
+    case TYPE_CAMERA_RIGHT_BOUND:
+      level.M_camera_bounds |= RIGHT;
+      level.M_camera_right_bound = x;
+      break;
+    case TYPE_CAMERA_TOP_BOUND:
+      level.M_camera_bounds |= TOP;
+      level.M_camera_top_bound = y;
+      break;
+    case TYPE_CAMERA_BOTTOM_BOUND:
+      level.M_camera_bounds |= BOTTOM;
+      level.M_camera_bottom_bound = y;
+      break;
+    case TYPE_BONUS:
+      level.M_has_bonus = 1;
+      level.M_bonus.M_x = x;
+      level.M_bonus.M_y = y;
+      break;
     }
 
   type = 0;

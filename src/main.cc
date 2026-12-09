@@ -1,16 +1,13 @@
 #include <config.h>
-
-#include <title.h>
 #include <level_select.h>
+#include <raylib.h>
 #include <session.h>
-
+#include <smix.h>
+#include <stdio.h>
+#include <string.h>
+#include <title.h>
 #include <tmlib.h>
 #include <tmuilib.h>
-#include <smix.h>
-
-#include <string.h>
-#include <raylib.h>
-#include <stdio.h>
 
 extern unsigned char assets_title_wav[];
 extern int assets_title_wav_len;
@@ -20,7 +17,7 @@ int sound_title;
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
 {
-  Image image = LoadImageFromMemory(".png", data, length);
+  Image image = LoadImageFromMemory (".png", data, length);
   Texture2D texture = LoadTextureFromImage (image);
   UnloadImage (image);
   return texture;
@@ -62,7 +59,7 @@ main (int argc, char **argv)
       if (iosync ())
         {
           const char *line;
-          while (line = recvl ())
+          while ( (line = recvl ()) )
             {
               strfields (line);
 

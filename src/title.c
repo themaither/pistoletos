@@ -1,18 +1,19 @@
 #include <config.h>
-#include <raylib.h>
-#include <ui8.h>
-#include <tmlib.h>
-#include <tmuilib.h>
+
+#include "title.h"
+
 #include <gal.h>
 #include <hial.h>
+#include <level_select.h>
+#include <raylib.h>
 #include <smix.h>
 #include <stddef.h>
-#include <level_select.h>
 #include <string.h>
+#include <tmlib.h>
+#include <tmuilib.h>
+#include <ui8.h>
 
 static int S_control;
-static int S_playing = 0;
-static int S_title;
 extern int sound_title;
 extern Texture2D bg_texture;
 

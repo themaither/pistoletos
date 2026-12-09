@@ -1,35 +1,34 @@
 #include <config.h>
 
+#include "level_select.h"
+
+#include <gal.h>
+#include <hial.h>
+#include <raylib.h>
+#include <session.h>
+#include <smix.h>
+#include <stddef.h>
+#include <stdint.h>
 #include <tmlib.h>
 #include <tmuilib.h>
 #include <ui8.h>
-#include <hial.h>
-#include <gal.h>
-#include <smix.h>
-#include <session.h>
-#include <raylib.h>
-#include <stddef.h>
-#include <session.h>
-#include <stdint.h>
-
-static int S_autodep_load_counter = 0;
 
 static int S_top;
 static int S_info;
 
-static int S_title;
 static int S_assignment;
 
 uint16_t level_select_secret;
 
-extern void levels(int note);
+extern void levels (int note);
 extern Texture2D bg_texture;
 
 static void
 start_level (int id)
 {
   levels (id);
-  tmui_screen_host_push (mkdelegate (session_update), mkdelegate (session_draw));
+  tmui_screen_host_push (mkdelegate (session_update),
+                         mkdelegate (session_draw));
   session_clear ();
   session_start ();
 }
@@ -105,36 +104,37 @@ extern int sound_title;
 void
 level_select_init (void)
 {
-  S_assignment = smix_open_wav (assets_assignment_wav, assets_assignment_wav_len);
+  S_assignment
+      = smix_open_wav (assets_assignment_wav, assets_assignment_wav_len);
 
   ui8_begin_stack ();
-            ui8_text ("Info");
-          ui8_button (mkdelegate (info_open));
+  ui8_text ("Info");
+  ui8_button (mkdelegate (info_open));
   ui8_begin_stack ();
-            ui8_text ("1");
-          ui8_button (mkdelegate_note (start_level, 1));
-            ui8_text ("2");
-          ui8_button (mkdelegate_note (start_level, 2));
-            ui8_text ("3");
-          ui8_button (mkdelegate_note (start_level, 3));
-            ui8_text ("4");
-          ui8_button (mkdelegate_note (start_level, 4));
-            ui8_text ("5");
-          ui8_button (mkdelegate_note (start_level, 5));
-            ui8_text ("6");
-          ui8_button (mkdelegate_note (start_level, 6));
-            ui8_text ("7");
-          ui8_button (mkdelegate_note (start_level, 7));
-            ui8_text ("8");
-          ui8_button (mkdelegate_note (start_level, 8));
-            ui8_text ("9");
-          ui8_button (mkdelegate_note (start_level, 9));
-            ui8_text ("10");
-          ui8_button (mkdelegate_note (start_level, 10));
-            ui8_text ("11");
-          ui8_button (mkdelegate_note (start_level, 11));
-            ui8_text ("12");
-          ui8_button (mkdelegate_note (start_level, 12));
+  ui8_text ("1");
+  ui8_button (mkdelegate_note (start_level, 1));
+  ui8_text ("2");
+  ui8_button (mkdelegate_note (start_level, 2));
+  ui8_text ("3");
+  ui8_button (mkdelegate_note (start_level, 3));
+  ui8_text ("4");
+  ui8_button (mkdelegate_note (start_level, 4));
+  ui8_text ("5");
+  ui8_button (mkdelegate_note (start_level, 5));
+  ui8_text ("6");
+  ui8_button (mkdelegate_note (start_level, 6));
+  ui8_text ("7");
+  ui8_button (mkdelegate_note (start_level, 7));
+  ui8_text ("8");
+  ui8_button (mkdelegate_note (start_level, 8));
+  ui8_text ("9");
+  ui8_button (mkdelegate_note (start_level, 9));
+  ui8_text ("10");
+  ui8_button (mkdelegate_note (start_level, 10));
+  ui8_text ("11");
+  ui8_button (mkdelegate_note (start_level, 11));
+  ui8_text ("12");
+  ui8_button (mkdelegate_note (start_level, 12));
   ui8_hstack ();
   ui8_text ("Facility Zero");
   ui8_append_top ();

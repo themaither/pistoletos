@@ -1,7 +1,6 @@
 #include <config.h>
-
-#include <tmlib.h>
 #include <session.h>
+#include <tmlib.h>
 
 void
 levels (int note)

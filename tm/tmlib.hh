@@ -7,8 +7,7 @@ namespace tmlib
 {
 
 /* Makes indicies without leaving gaps. */
-template <size_t Size>
-class linear_handle_allocator
+template <size_t Size> class linear_handle_allocator
 {
 private:
   std::array<char, Size> M_reserved{ 0 };
@@ -23,12 +22,12 @@ public:
 
     for (size_t i = 0; i < Size; ++i)
       if (M_reserved[i] == 0)
-      {
-        M_reserved[i] = 1;
-        ++M_count;
-        return i;
-      }
-      return -1;
+        {
+          M_reserved[i] = 1;
+          ++M_count;
+          return i;
+        }
+    return -1;
   }
 
   void
@@ -52,6 +51,6 @@ public:
   }
 };
 
-} /* namespace tm */
+} // namespace tmlib
 
 #endif /* TMLIB_HH_INCLUDED */

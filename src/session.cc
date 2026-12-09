@@ -1,21 +1,23 @@
 #include <config.h>
 
+#include "session.h"
+
+#include <algorithm>
+#include <gal.h>
+#include <level.hh>
+#include <level_select.h>
+#include <math.h>
+#include <raylib.h>
+#include <smix.h>
+#include <string.h>
 #include <tmlib.h>
 #include <tmuilib.h>
 #include <ui8.h>
-#include <smix.h>
-#include <gal.h>
-#include <raylib.h>
-#include <math.h>
 #include <vector>
-#include <algorithm>
-#include <string.h>
-#include <level_select.h>
-#include <level.hh>
 
 extern "C" Texture2D bg0_texture;
 
-extern "C" void levels(int note);
+extern "C" void levels (int note);
 
 static float S_horizontal = 0;
 static float S_vertical = 0;
@@ -59,10 +61,10 @@ int session_enable_camera = 0;
 
 enum
 {
-  LEFT  = 1,
+  LEFT = 1,
   RIGHT = 2,
-  TOP   = 4,
-  BOTTOM  = 8
+  TOP = 4,
+  BOTTOM = 8
 };
 
 int session_camera_bounds = 0;
@@ -74,7 +76,7 @@ int session_camera_right_bound = 0;
 static Texture2D
 LoadTextureFromMemory (unsigned char *data, int length)
 {
-  Image image = LoadImageFromMemory(".png", data, length);
+  Image image = LoadImageFromMemory (".png", data, length);
   Texture2D texture = LoadTextureFromImage (image);
   UnloadImage (image);
   return texture;
@@ -163,7 +165,7 @@ static void
 pause_menu_draw (void)
 {
   session_draw ();
-  DrawRectangle (0, 0, 640, 400, {0, 0, 0, 127});
+  DrawRectangle (0, 0, 640, 400, { 0, 0, 0, 127 });
   ui8_begin_host ();
   ui8_draw (S_pause_ui, 0, 0, 640, 400);
   ui8_host ();
@@ -213,37 +215,42 @@ session_init ()
 
   S_win_sfx = smix_open_wav (assets_win_cue_wav, assets_win_cue_wav_len);
   S_death_sfx = smix_open_wav (assets_death_cue_wav, assets_death_cue_wav_len);
-  S_secret_sfx = smix_open_wav (assets_secret_cue_wav, assets_secret_cue_wav_len);
+  S_secret_sfx
+      = smix_open_wav (assets_secret_cue_wav, assets_secret_cue_wav_len);
 
-  S_tile1_texture = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
-  S_tile2_texture = LoadTextureFromMemory (assets_tile2_png, assets_tile2_png_len);
-  S_tile3_texture = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
-  S_player_texture = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
+  S_tile1_texture
+      = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
+  S_tile2_texture
+      = LoadTextureFromMemory (assets_tile2_png, assets_tile2_png_len);
+  S_tile3_texture
+      = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
+  S_player_texture
+      = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
 
-        ui8_begin_stack ();
-            ui8_text ("Resume");
-          ui8_button (mkdelegate (pause_resume));
-            ui8_text ("Restart");
-          ui8_button (mkdelegate (pause_restart));
+  ui8_begin_stack ();
+  ui8_text ("Resume");
+  ui8_button (mkdelegate (pause_resume));
+  ui8_text ("Restart");
+  ui8_button (mkdelegate (pause_restart));
 
-          ui8_text ("Sound: off");
-          ui8_button (mkdelegate (smix_enable));
+  ui8_text ("Sound: off");
+  ui8_button (mkdelegate (smix_enable));
 
-          ui8_text ("Sound: on");
-          ui8_button (mkdelegate (smix_disable));
+  ui8_text ("Sound: on");
+  ui8_button (mkdelegate (smix_disable));
 
-          ui8_replace_if (smix_enabled);
+  ui8_replace_if (smix_enabled);
 
-            ui8_text ("Quit");
-          ui8_button (mkdelegate (pause_quit));
+  ui8_text ("Quit");
+  ui8_button (mkdelegate (pause_quit));
 
-        ui8_stack ();
-      ui8_accent (DARKBLUE);
-      ui8_light (BLACK);
-      ui8_dark (WHITE);
-    ui8_border ();
-    ui8_text ("Game paused");
-    ui8_append_top ();
+  ui8_stack ();
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
+  ui8_border ();
+  ui8_text ("Game paused");
+  ui8_append_top ();
   ui8_border ();
 
   ui8_center ();
@@ -256,8 +263,8 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
   for (int i = 0; i < width / texture.width; ++i)
     for (int j = 0; j < height / texture.height; ++j)
       {
-        DrawTexture (texture, x + i * texture.width,
-                     y + j * texture.height, WHITE);
+        DrawTexture (texture, x + i * texture.width, y + j * texture.height,
+                     WHITE);
       }
 }
 
@@ -271,19 +278,23 @@ session_draw (void)
 
       if (session_camera_bounds & LEFT)
         {
-          session_offset_x = fminf (session_offset_x, -session_camera_left_bound);
+          session_offset_x
+              = fminf (session_offset_x, -session_camera_left_bound);
         }
       if (session_camera_bounds & TOP)
         {
-          session_offset_y = fminf (session_offset_y, -session_camera_top_bound);
+          session_offset_y
+              = fminf (session_offset_y, -session_camera_top_bound);
         }
       if (session_camera_bounds & RIGHT)
         {
-          session_offset_x = fmaxf (session_offset_x, -session_camera_right_bound + 640);
+          session_offset_x
+              = fmaxf (session_offset_x, -session_camera_right_bound + 640);
         }
       if (session_camera_bounds & BOTTOM)
         {
-          session_offset_y = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
+          session_offset_y
+              = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
         }
     }
 
@@ -298,54 +309,61 @@ session_draw (void)
     {
       if (!S_grounded)
         {
-          DrawTexturePro(S_player_texture,
-                        {0, 100, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
-                        {0, 0}, 0.f, WHITE);
+          DrawTexturePro (S_player_texture, { 0, 100, 20, 20 },
+                          { S_player.M_x - 10 + session_offset_x,
+                            S_player.M_y - 10 + session_offset_y, 20, 20 },
+                          { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
-          DrawTexturePro(S_player_texture,
-                        {0, 60, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
-                        {0, 0}, 0.f, WHITE);
+          DrawTexturePro (S_player_texture, { 0, 60, 20, 20 },
+                          { S_player.M_x - 10 + session_offset_x,
+                            S_player.M_y - 10 + session_offset_y, 20, 20 },
+                          { 0, 0 }, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro(S_player_texture,
-                          {0, 140, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
-                          {0, 0}, 0.f, WHITE);
+            DrawTexturePro (S_player_texture, { 0, 140, 20, 20 },
+                            { S_player.M_x - 10 + session_offset_x,
+                              S_player.M_y - 10 + session_offset_y, 20, 20 },
+                            { 0, 0 }, 0.f, WHITE);
           else
-            DrawTexturePro(S_player_texture,
-                          {0, 60, 20, 20}, {S_player.M_x - 10 + session_offset_x, S_player.M_y - 10 + session_offset_y, 20, 20},
-                          {0, 0}, 0.f, WHITE);
+            DrawTexturePro (S_player_texture, { 0, 60, 20, 20 },
+                            { S_player.M_x - 10 + session_offset_x,
+                              S_player.M_y - 10 + session_offset_y, 20, 20 },
+                            { 0, 0 }, 0.f, WHITE);
         }
     }
   else
     {
       if (!S_grounded)
         {
-          DrawTexturePro(S_player_texture,
-                        {0, 80, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
-                        {0, 0}, 0.f, WHITE);
+          DrawTexturePro (S_player_texture, { 0, 80, 20, 20 },
+                          { S_player.M_x + session_offset_x - 10,
+                            S_player.M_y + session_offset_y - 10, 20, 20 },
+                          { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
-          DrawTexturePro(S_player_texture,
-                        {0, 40, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
-                        {0, 0}, 0.f, WHITE);
+          DrawTexturePro (S_player_texture, { 0, 40, 20, 20 },
+                          { S_player.M_x + session_offset_x - 10,
+                            S_player.M_y + session_offset_y - 10, 20, 20 },
+                          { 0, 0 }, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro(S_player_texture,
-                          {0, 120, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
-                          {0, 0}, 0.f, WHITE);
+            DrawTexturePro (S_player_texture, { 0, 120, 20, 20 },
+                            { S_player.M_x + session_offset_x - 10,
+                              S_player.M_y + session_offset_y - 10, 20, 20 },
+                            { 0, 0 }, 0.f, WHITE);
           else
-            DrawTexturePro(S_player_texture,
-                          {0, 40, 20, 20}, {S_player.M_x + session_offset_x - 10, S_player.M_y + session_offset_y - 10, 20, 20},
-                          {0, 0}, 0.f, WHITE);
+            DrawTexturePro (S_player_texture, { 0, 40, 20, 20 },
+                            { S_player.M_x + session_offset_x - 10,
+                              S_player.M_y + session_offset_y - 10, 20, 20 },
+                            { 0, 0 }, 0.f, WHITE);
         }
-
     }
 
   for (size_t i = 0; i < S_walls.size (); ++i)
@@ -355,7 +373,7 @@ session_draw (void)
 
       Texture2D texture;
       switch (S_walls[i].M_texture)
-      {
+        {
         case 0:
           texture = S_tile1_texture;
           break;
@@ -365,26 +383,27 @@ session_draw (void)
         case 2:
           texture = S_tile3_texture;
           break;
-      }
+        }
 
-      DrawTextureTiled (texture,
-                        S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
-                        S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
-                        S_walls[i].M_width, S_walls[i].M_height);
+      DrawTextureTiled (
+          texture,
+          S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
+          S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
+          S_walls[i].M_width, S_walls[i].M_height);
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
       DrawRectangle (S_bullets[i].M_x + session_offset_x - 2.5f,
-                     S_bullets[i].M_y + session_offset_y - 2.5f,
-                     5.f, 5.f, YELLOW);
+                     S_bullets[i].M_y + session_offset_y - 2.5f, 5.f, 5.f,
+                     YELLOW);
     }
 
   if (S_has_bonus)
     {
       DrawRectangle (S_bonus.M_x + session_offset_x - 10.f,
-                     S_bonus.M_y + session_offset_y - 10.f,
-                     20.f, 20.f, YELLOW);
+                     S_bonus.M_y + session_offset_y - 10.f, 20.f, 20.f,
+                     YELLOW);
     }
 }
 
@@ -401,8 +420,8 @@ CheckCollisionRecsPro (Rectangle rec1, Rectangle rec2)
       return result;
     }
 
-  Vector2 rec1_center = { rec1.x + rec1.width / 2, rec1.y + rec1.height / 2};
-  Vector2 rec2_center = { rec2.x + rec2.width / 2, rec2.y + rec2.height / 2};
+  Vector2 rec1_center = { rec1.x + rec1.width / 2, rec1.y + rec1.height / 2 };
+  Vector2 rec2_center = { rec2.x + rec2.width / 2, rec2.y + rec2.height / 2 };
 
   if (intersection.width < intersection.height)
     {
@@ -422,9 +441,10 @@ CheckCollisionRecsPro (Rectangle rec1, Rectangle rec2)
     }
 }
 static void
-collision_system_ULTRA (float sta_x, float sta_y, float sta_width, float sta_height,
-                        float dyn_x, float dyn_y, float dyn_width, float dyn_height,
-                        float dyn_dx, float dyn_dy, float *xcols, float *ycols)
+collision_system_ULTRA (float sta_x, float sta_y, float sta_width,
+                        float sta_height, float dyn_x, float dyn_y,
+                        float dyn_width, float dyn_height, float dyn_dx,
+                        float dyn_dy, float *xcols, float *ycols)
 {
   Rectangle wall;
   Rectangle player;
@@ -496,7 +516,8 @@ session_update (void)
 
   if (IsKeyPressed (KEY_ESCAPE))
     {
-      tmui_screen_host_push (mkdelegate (pause_menu_update), mkdelegate (pause_menu_draw));
+      tmui_screen_host_push (mkdelegate (pause_menu_update),
+                             mkdelegate (pause_menu_draw));
     }
 
   S_vertical = 0;
@@ -524,19 +545,19 @@ session_update (void)
   S_player.M_dy = 0;
 
   if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
-        || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
-        || IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
+      || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
+      || IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
     {
       if (S_horizontal != 0)
-      {
-        bullet b;
+        {
+          bullet b;
 
-        b.M_x = S_player.M_x;
-        b.M_y = S_player.M_y;
-        b.M_sx = S_horizontal;
+          b.M_x = S_player.M_x;
+          b.M_y = S_player.M_y;
+          b.M_sx = S_horizontal;
 
-        S_bullets.push_back (b);
-      }
+          S_bullets.push_back (b);
+        }
     }
 
   S_grounded = 0;
@@ -612,29 +633,28 @@ session_update (void)
         }
     }
 
-
   if (S_has_bonus)
-  {
-    Rectangle bonus;
-    Rectangle player;
-
-    player.x = S_player.M_x - 10;
-    player.y = S_player.M_y - 10;
-    player.width = 20;
-    player.height = 20;
-
-    bonus.x = S_bonus.M_x - 10;
-    bonus.y = S_bonus.M_y - 10;
-    bonus.width = 20;
-    bonus.height = 20;
-
-    if (CheckCollisionRecs (player, bonus))
     {
-      S_has_bonus = 0;
-      smix_play_sfx (S_secret_sfx);
-      level_select_secret |= S_note;
+      Rectangle bonus;
+      Rectangle player;
+
+      player.x = S_player.M_x - 10;
+      player.y = S_player.M_y - 10;
+      player.width = 20;
+      player.height = 20;
+
+      bonus.x = S_bonus.M_x - 10;
+      bonus.y = S_bonus.M_y - 10;
+      bonus.width = 20;
+      bonus.height = 20;
+
+      if (CheckCollisionRecs (player, bonus))
+        {
+          S_has_bonus = 0;
+          smix_play_sfx (S_secret_sfx);
+          level_select_secret |= S_note;
+        }
     }
-  }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
     {
@@ -709,14 +729,15 @@ session_update (void)
   for (size_t i = 0; i < S_walls.size (); ++i)
     {
       if (S_walls[i].M_derelict)
-      {
-        continue;
-      }
+        {
+          continue;
+        }
 
       float colx = 0.f;
       float coly = 0.f;
 
-      collision_system_ULTRA (S_walls[i].M_x, S_walls[i].M_y, S_walls[i].M_width, S_walls[i].M_height,
+      collision_system_ULTRA (S_walls[i].M_x, S_walls[i].M_y,
+                              S_walls[i].M_width, S_walls[i].M_height,
                               S_player.M_x, S_player.M_y, 20, 20,
                               S_player.M_dx, S_player.M_dy, &colx, &coly);
 

@@ -4,6 +4,7 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 #ifndef LEVEL_HH_INCLUDED
 #define LEVEL_HH_INCLUDED
 
+#include <vector>
 #include <raylib.h>
 
 struct player

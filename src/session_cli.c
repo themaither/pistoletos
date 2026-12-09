@@ -1,10 +1,9 @@
-#include <config.h>
-
 #include "session.h"
 
-#include <tmlib.h>
-#include <string.h>
+#include <config.h>
 #include <stdio.h>
+#include <string.h>
+#include <tmlib.h>
 
 extern void levels (int note);
 
@@ -20,9 +19,11 @@ session_cli (void)
 
   if (strcmp (strf (1), "help") == 0)
     {
-      sendl ("'session clear' --- Remove all objects from current game session");
+      sendl (
+          "'session clear' --- Remove all objects from current game session");
       sendl ("'session start' --- Starts new session from level");
-      sendl ("'session play <NUMBER>' --- Starts new session with level from NUMBERS");
+      sendl ("'session play <NUMBER>' --- Starts new session with level from "
+             "NUMBERS");
       return;
     }
 
@@ -41,8 +42,7 @@ session_cli (void)
       int number;
       if (sscanf (strf (2), "%d", &number) != 1)
         {
-          progmsg ("%s: Expected integer, got '%s'",
-                   recvinfo (), strf (2));
+          progmsg ("%s: Expected integer, got '%s'", recvinfo (), strf (2));
           return;
         }
       level_reset ();
@@ -51,6 +51,7 @@ session_cli (void)
       return;
     }
 
-  progmsg ("%s: (session) unrecognized subcommand '%s'", recvinfo (), strf (1));
+  progmsg ("%s: (session) unrecognized subcommand '%s'", recvinfo (),
+           strf (1));
   progmsg ("%s: type 'session help' for more info", recvinfo ());
 }
