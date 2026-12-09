@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="640pt"
+   height="400pt"
+   viewBox="0 0 640 400"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   sodipodi:docname="l17.lvl.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs16" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="pt"
+     showgrid="true"
+     inkscape:zoom="0.54551781"
+     inkscape:cx="450.03114"
+     inkscape:cy="155.81526"
+     inkscape:window-width="1920"
+     inkscape:window-height="1052"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="pt"
+       originx="0"
+       originy="0"
+       spacingx="1"
+       spacingy="1"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#0099e5"
+       opacity="0.14901961"
+       empspacing="20"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#000000;stroke-width:1.82574"
+       width="200"
+       height="60"
+       x="-8.1062317e-06"
+       y="339.99997"
+       id="rect1" />
+    <rect
+       style="fill:#000000;stroke-width:2"
+       width="80"
+       height="180"
+       x="-80.000008"
+       y="219.99998"
+       id="rect1-5" />
+    <rect
+       style="fill:#ff00ff"
+       width="20"
+       height="20"
+       x="39.999992"
+       y="279.99997"
+       id="rect13" />
+    <rect
+       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect2"
+       width="40"
+       height="40"
+       x="159.99998"
+       y="219.99998" />
+    <rect
+       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect3"
+       width="280"
+       height="79.999992"
+       x="-80"
+       y="140" />
+    <rect
+       style="fill:#000000;stroke-width:1.14075;paint-order:markers stroke fill"
+       id="rect4"
+       width="79.999992"
+       height="40"
+       x="300"
+       y="360" />
+    <rect
+       style="fill:#000000;stroke-width:1.50187;paint-order:markers stroke fill"
+       id="rect5"
+       width="79.999992"
+       height="80"
+       x="460"
+       y="320" />
+    <rect
+       style="fill:#000000;stroke-width:2.43329;paint-order:markers stroke fill"
+       id="rect6"
+       width="179.99998"
+       height="140"
+       x="620"
+       y="260" />
+    <rect
+       style="fill:#000000;stroke-width:6.82068;paint-order:markers stroke fill"
+       id="rect7"
+       width="119.99998"
+       height="220"
+       x="680"
+       y="40" />
+    <rect
+       style="fill:#000000;stroke-width:1.67914;paint-order:markers stroke fill"
+       id="rect8"
+       width="79.999992"
+       height="20"
+       x="440"
+       y="180" />
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect9"
+       width="40"
+       height="40"
+       x="-40"
+       y="420">
+      <desc
+         id="desc9">tag camera_enable</desc>
+    </rect>
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10"
+       width="40"
+       height="40"
+       x="400"
+       y="380">
+      <desc
+         id="desc10">tag camera_bottom_bound</desc>
+    </rect>
+    <rect
+       style="fill:#000000;stroke-width:1.67914;paint-order:markers stroke fill"
+       id="rect11"
+       width="19.999994"
+       height="20"
+       x="200"
+       y="140" />
+    <rect
+       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect12"
+       width="79.999992"
+       height="20"
+       x="300"
+       y="160" />
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-2"
+       width="40"
+       height="40"
+       x="-20"
+       y="-200">
+      <desc
+         id="desc10-9">tag camera_left_bound</desc>
+    </rect>
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-2-0"
+       width="40"
+       height="40"
+       x="780"
+       y="-239.99998">
+      <desc
+         id="desc10-9-9">tag camera_right_bound</desc>
+    </rect>
+    <rect
+       style="fill:#000000;stroke-width:4.3845;paint-order:markers stroke fill"
+       id="rect14"
+       width="100"
+       height="300"
+       x="0"
+       y="-160" />
+    <rect
+       style="fill:#000000;stroke-width:2.5187;paint-order:markers stroke fill"
+       id="rect15"
+       width="40"
+       height="59.999996"
+       x="100"
+       y="80" />
+    <rect
+       style="fill:#000000;stroke-width:2.37466;paint-order:markers stroke fill"
+       id="rect16"
+       width="40.000004"
+       height="40"
+       x="220"
+       y="0" />
+    <rect
+       style="fill:#0000ff;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect17"
+       width="540"
+       height="40"
+       x="260"
+       y="0" />
+    <rect
+       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect18"
+       width="600"
+       height="79.999992"
+       x="199.99998"
+       y="-179.99998" />
+    <rect
+       style="fill:#00ff00;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect19"
+       width="70.082397"
+       height="100"
+       x="800"
+       y="-100" />
+    <rect
+       style="fill:#ff0000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect20"
+       width="420"
+       height="179.99998"
+       x="200"
+       y="400" />
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-2-0-6"
+       width="40"
+       height="40"
+       x="140"
+       y="-200">
+      <desc
+         id="desc10-9-9-2">tag camera_top_bound</desc>
+    </rect>
+  </g>
+</svg>

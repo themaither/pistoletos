@@ -1,5 +1,6 @@
 all : l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h l8.lvl.h \
-      l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h l14.lvl.h l15.lvl.h
+      l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h l14.lvl.h l15.lvl.h \
+      l16.lvl.h l17.lvl.h
 
 l1.lvl.h : Makefile ${srcdir}/convert.pl ${srcdir}/original/l1.lvl.svg
 	xsltproc ${srcdir}/svg2rects.xslt ${srcdir}/original/l1.lvl.svg | ${srcdir}/rects2lvl.pl | ${srcdir}/convert.pl >l1.lvl.h
@@ -31,11 +32,15 @@ l14.lvl.h : Makefile ${srcdir}/convert.pl ${srcdir}/original/l14.lvl.svg
 	xsltproc ${srcdir}/svg2rects.xslt ${srcdir}/original/l14.lvl.svg | ${srcdir}/rects2lvl.pl | ${srcdir}/convert.pl >l14.lvl.h
 l15.lvl.h : Makefile ${srcdir}/convert.pl ${srcdir}/original/l15.lvl.svg
 	xsltproc ${srcdir}/svg2rects.xslt ${srcdir}/original/l15.lvl.svg | ${srcdir}/rects2lvl.pl | ${srcdir}/convert.pl >l15.lvl.h
+l16.lvl.h : Makefile ${srcdir}/convert.pl ${srcdir}/original/l16.lvl.svg
+	xsltproc ${srcdir}/svg2rects.xslt ${srcdir}/original/l16.lvl.svg | ${srcdir}/rects2lvl.pl | ${srcdir}/convert.pl >l16.lvl.h
+l17.lvl.h : Makefile ${srcdir}/convert.pl ${srcdir}/original/l17.lvl.svg
+	xsltproc ${srcdir}/svg2rects.xslt ${srcdir}/original/l17.lvl.svg | ${srcdir}/rects2lvl.pl | ${srcdir}/convert.pl >l17.lvl.h
 
 BUILT_SOURCES = l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
                 l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
-                l14.lvl.h l15.lvl.h
+                l14.lvl.h l15.lvl.h l16.lvl.h l17.lvl.h
 
 CLEANFILES = l1.lvl.h l2.lvl.h l3.lvl.h l4.lvl.h l5.lvl.h l6.lvl.h l7.lvl.h \
              l8.lvl.h l9.lvl.h l10.lvl.h l11.lvl.h l12.lvl.h l13.lvl.h \
-             l14.lvl.h l15.lvl.h
+             l14.lvl.h l15.lvl.h l16.lvl.h l17.lvl.h
