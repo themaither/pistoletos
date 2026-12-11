@@ -679,14 +679,14 @@ session_update (void)
           wall.width = S_walls[j].M_width;
           wall.height = S_walls[j].M_height;
 
-          if (CheckCollisionPointRec (bullet, wall))
+          if (!S_walls[j].M_skipsbullet && CheckCollisionPointRec (bullet, wall))
             {
               if (S_walls[j].M_breakable == 1)
                 {
                   S_walls[j].M_derelict = 1;
                 }
 
-              if (!hit)
+              if (!hit && !S_walls[j].M_nobj)
                 {
                   /* Weird calculations for bullet jumping */
                   float x = S_player.M_x - S_bullets[i].M_x;

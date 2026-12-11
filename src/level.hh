@@ -31,10 +31,23 @@ struct wall
   float M_y = 0;
   float M_width = 0;
   float M_height = 0;
+  /* Does drag apply. */
   int M_slippery = 0;
+
+  /* Removed if bullet hits it. */
   int M_breakable = 0;
+
+  /* Wall does not exist. */
   int M_derelict = 0;
+
+  /* What texture wall has. */
   int M_texture = 0;
+
+  /* Disable bullet jumping. */
+  int M_nobj = 0;
+
+  /* Bullet flies through wall like nothing there. */
+  int M_skipsbullet = 0;
 };
 
 struct bullet
