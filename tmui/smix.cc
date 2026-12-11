@@ -156,3 +156,24 @@ smix_close_wav (int h)
   UnloadSound (S_sounds[h]);
   S_halloc.close (h);
 }
+
+extern "C" int
+smix_open_ogg (uint8_t *data, size_t len)
+{
+  int i = S_halloc.open ();
+  assert (("Assigning handle failed", i != -1));
+
+  Wave ogge = LoadWaveFromMemory(".ogg", data, len);
+
+  S_sounds[i] = LoadSoundFromWave (ogge);
+
+  UnloadWave (ogge);
+  return i;
+}
+
+extern "C" void
+smix_close_ogg (int h)
+{
+  UnloadSound (S_sounds[h]);
+  S_halloc.close (h);
+}

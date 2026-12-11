@@ -9,9 +9,6 @@
 #include <tmlib.h>
 #include <tmuilib.h>
 
-extern unsigned char assets_title_wav[];
-extern int assets_title_wav_len;
-
 int sound_title;
 
 static Texture2D
@@ -27,6 +24,8 @@ extern unsigned char assets_bg_png[];
 extern int assets_bg_png_len;
 extern unsigned char assets_bg0_png[];
 extern int assets_bg0_png_len;
+extern unsigned char assets_title_ogg[];
+extern int assets_title_ogg_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
@@ -43,7 +42,7 @@ main (int argc, char **argv)
 
   tmui_init ();
 
-  sound_title = smix_open_wav (assets_title_wav, assets_title_wav_len);
+  sound_title = smix_open_ogg (assets_title_ogg, assets_title_ogg_len);
 
   session_init ();
   level_select_init ();

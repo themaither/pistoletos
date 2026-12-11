@@ -15,6 +15,8 @@ int  smix_enabled (void);
 
 int  smix_open_wav  (uint8_t *data, size_t len);
 void smix_close_wav (int);
+int  smix_open_ogg  (uint8_t *data, size_t len);
+void smix_close_ogg (int);
 
 void smix_play    (int);
 void smix_stop    (void);

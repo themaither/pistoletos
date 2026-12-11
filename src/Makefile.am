@@ -27,17 +27,17 @@ pistoletos_SOURCES = main.cc \
 
 nodist_pistoletos_SOURCES = assets.c
 
-ASSETS = $(srcdir)/assets/assignment.wav \
+ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/bg.png \
          $(srcdir)/assets/bg0.png \
          $(srcdir)/assets/death_cue.wav \
          $(srcdir)/assets/player.png \
-         $(srcdir)/assets/roll.wav \
+         $(srcdir)/assets/roll.ogg \
          $(srcdir)/assets/secret_cue.wav \
          $(srcdir)/assets/tile1.png \
          $(srcdir)/assets/tile2.png \
          $(srcdir)/assets/tile3.png \
-         $(srcdir)/assets/title.wav \
+         $(srcdir)/assets/title.ogg \
          $(srcdir)/assets/win_cue.wav
 
 BUILT_SOURCES = assets.c

@@ -96,8 +96,8 @@ secret_cond (void)
   return level_select_secret == 3;
 }
 
-extern unsigned char assets_assignment_wav[];
-extern int assets_assignment_wav_len;
+extern unsigned char assets_assignment_ogg[];
+extern int assets_assignment_ogg_len;
 
 extern int sound_title;
 
@@ -105,7 +105,7 @@ void
 level_select_init (void)
 {
   S_assignment
-      = smix_open_wav (assets_assignment_wav, assets_assignment_wav_len);
+      = smix_open_ogg (assets_assignment_ogg, assets_assignment_ogg_len);
 
   ui8_begin_stack ();
   ui8_text ("Info");
