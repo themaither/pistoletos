@@ -4,6 +4,7 @@
 
 #include <queue>
 #include <string.h>
+#include <stdlib.h>
 
 static std::queue<char *> S_recvl_queue;
 static std::queue<char *> S_recvl_info_queue;
