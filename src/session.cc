@@ -550,11 +550,13 @@ extern "C" void
 session_speed_wall (int id, int speed)
 {
   for (size_t i = 0; i < S_walls.size (); ++i)
-    if (S_walls[i].M_id == id)
-      {
-        S_walls[i].M_speed = 100;
-        return;
-      }
+    {
+      if (S_walls[i].M_id == id)
+        {
+          S_walls[i].M_speed = speed;
+          return;
+        }
+    }
   return;
 }
 
@@ -793,7 +795,7 @@ session_update (void)
 
               if (!hit && S_walls[j].M_button)
                 {
-                  session_speed_wall (1, 50);
+                  session_speed_wall (1, 400);
                   S_walls[j].M_texture = 5;
                 }
 

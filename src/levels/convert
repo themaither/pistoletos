@@ -24,6 +24,10 @@ while (<>)
   {
     print "level_tag (\"$1\");\n";
   }
+  if (/\s*level\s+id\s+([^\s]+)\s*/)
+  {
+    print "level_id = $1;\n";
+  }
   if (/\s*level\s+mkrectangle\s*/)
   {
     print "level_mkrectangle ();\n";
