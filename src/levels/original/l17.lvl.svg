@@ -26,9 +26,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="pt"
      showgrid="true"
-     inkscape:zoom="0.54551781"
-     inkscape:cx="450.03114"
-     inkscape:cy="155.81526"
+     inkscape:zoom="1.0910356"
+     inkscape:cx="624.63589"
+     inkscape:cy="-1.8331207"
      inkscape:window-width="1920"
      inkscape:window-height="1052"
      inkscape:window-x="0"
@@ -72,8 +72,8 @@
        style="fill:#ff00ff"
        width="20"
        height="20"
-       x="39.999992"
-       y="279.99997"
+       x="160"
+       y="320"
        id="rect13" />
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
@@ -237,5 +237,12 @@
       <desc
          id="desc10-9-9-2">tag camera_top_bound</desc>
     </rect>
+    <rect
+       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect21"
+       width="40"
+       height="40"
+       x="480"
+       y="-40" />
   </g>
 </svg>

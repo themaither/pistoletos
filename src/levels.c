@@ -91,6 +91,10 @@ levels (int note)
       break;
     case 17:
 #include <levels/l17.lvl.h>
+      session_switch_to_next = 1;
+      session_next_level = 18;
       break;
+    case 18:
+#include <levels/l18.lvl.h>
     }
 }
