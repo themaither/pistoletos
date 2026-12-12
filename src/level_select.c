@@ -163,6 +163,8 @@ level_select_init (void)
   ui8_button (mkdelegate_note (start_level, 17));
   ui8_text ("3");
   ui8_button (mkdelegate_note (start_level, 18));
+  ui8_text ("4");
+  ui8_button (mkdelegate_note (start_level, 19));
   ui8_hstack ();
   ui8_text ("Seasonal levels");
   ui8_append_top ();
