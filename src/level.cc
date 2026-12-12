@@ -46,6 +46,8 @@ level_height (float number)
   height = number;
 }
 
+int level_id = 0;
+
 extern "C" int
 level_tag (const char *field)
 {
@@ -128,6 +130,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
+          .M_id = level_id,
       });
       break;
     case TYPE_WALL_BREAKABLE:
@@ -141,6 +144,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
+          .M_id = level_id,
       });
       break;
     case TYPE_WALL_GRID:
@@ -154,6 +158,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
+          .M_id = level_id,
       });
       break;
     case TYPE_WALL_ICE:
@@ -167,6 +172,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
+          .M_id = level_id,
       });
       break;
     case TYPE_PLAYER:
@@ -217,6 +223,7 @@ level_mkrectangle ()
     }
 
   type = 0;
+  level_id = 0;
 }
 
 extern "C" void

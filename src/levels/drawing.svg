@@ -104,7 +104,8 @@
        x="439.99997"
        y="0">
       <desc
-         id="desc3">tag wall_grid</desc>
+         id="desc3">tag wall_grid
+id 1</desc>
     </rect>
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"

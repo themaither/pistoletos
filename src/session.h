@@ -22,12 +22,16 @@ void level_y (float);
 void level_width  (float);
 void level_height (float);
 int level_tag (const char *);
+extern int level_id;
 void level_mkrectangle (void);
 void level_reset (void);
 
 void session_start (void);
 void session_setnote (int);
 void session_clear (void);
+
+void session_destroy_wall (int id);
+void session_move_wall (int id, int x, int y, int speed);
 
 #ifdef __cplusplus
 }

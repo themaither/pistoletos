@@ -24,10 +24,29 @@ read_float (const char *c, float *number)
   return 0;
 }
 
+int
+read_int (const char *c, int *number)
+{
+  if (!c)
+    {
+      progmsg ("%s: Expected more fields", recvinfo ());
+      return 1;
+    }
+  else if (sscanf (c, "%d", number) != 1)
+    {
+      progmsg ("%s: Expected integer, got '%s'",
+               recvinfo (), c);
+      return 1;
+    }
+
+  return 0;
+}
+
 void
 level_cli (void)
 {
   float number;
+  int num;
   if (!strf (1))
     {
       progmsg ("%s: expected more fields after 'level'", recvinfo ());
@@ -76,6 +95,14 @@ level_cli (void)
         return;
 
       level_height (number);
+      return;
+    }
+  if (strcmp (strf (1), "id") == 0)
+    {
+      if (read_int (strf (2), &num))
+        return;
+
+      level_id = num;
       return;
     }
   if (strcmp (strf (1), "tag") == 0)

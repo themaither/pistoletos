@@ -53,6 +53,9 @@ struct wall
   float M_target_x = 0;
   float M_target_y = 0;
   float M_speed = 0;
+
+  /* Zero means no id. */
+  int M_id;
 };
 
 struct bullet

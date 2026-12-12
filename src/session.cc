@@ -497,6 +497,32 @@ collision_system_ULTRA (float sta_x, float sta_y, float sta_width,
 }
 
 extern "C" void
+session_destroy_wall (int id)
+{
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    if (S_walls[i].M_id == id)
+      {
+        S_walls[i].M_derelict = 1;
+        return;
+      }
+  return;
+}
+
+extern "C" void
+session_move_wall (int id, int x, int y, int speed)
+{
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    if (S_walls[i].M_id == id)
+      {
+        S_walls[i].M_target_x = x;
+        S_walls[i].M_target_y = y;
+        S_walls[i].M_speed = speed;
+        return;
+      }
+  return;
+}
+
+extern "C" void
 session_update (void)
 {
   smix_stop ();
