@@ -44,12 +44,15 @@ extern unsigned char assets_tile2_png[];
 extern int assets_tile2_png_len;
 extern unsigned char assets_tile3_png[];
 extern int assets_tile3_png_len;
+extern unsigned char assets_tile4_png[];
+extern int assets_tile4_png_len;
 extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
 
 static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
+static Texture2D S_tile4_texture;
 static Texture2D S_player_texture;
 
 int session_switch_to_next = 0;
@@ -224,6 +227,8 @@ session_init ()
       = LoadTextureFromMemory (assets_tile2_png, assets_tile2_png_len);
   S_tile3_texture
       = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
+  S_tile4_texture
+      = LoadTextureFromMemory (assets_tile4_png, assets_tile4_png_len);
   S_player_texture
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
 
@@ -382,6 +387,9 @@ session_draw (void)
           break;
         case 2:
           texture = S_tile3_texture;
+          break;
+        case 3:
+          texture = S_tile4_texture;
           break;
         }
 

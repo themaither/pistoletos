@@ -61,6 +61,10 @@ level_tag (const char *field)
     {
       type = TYPE_WALL_ICE;
     }
+  else if (strcmp (field, "wall_grid") == 0)
+    {
+      type = TYPE_WALL_GRID;
+    }
   else if (strcmp (field, "player") == 0)
     {
       type = TYPE_PLAYER;
@@ -127,6 +131,16 @@ level_mkrectangle ()
           .M_height = height,
           .M_breakable = 1,
           .M_texture = 1,
+      });
+      break;
+    case TYPE_WALL_GRID:
+      level.M_walls.push_back ({
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_texture = 3,
+          .M_skipsbullet = 1,
       });
       break;
     case TYPE_WALL_ICE:
