@@ -48,6 +48,11 @@ struct wall
 
   /* Bullet flies through wall like nothing there. */
   int M_skipsbullet = 0;
+
+  /* For moving walls. */
+  float M_target_x = 0;
+  float M_target_y = 0;
+  float M_speed = 0;
 };
 
 struct bullet

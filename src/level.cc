@@ -125,6 +125,9 @@ level_mkrectangle ()
           .M_width = width,
           .M_height = height,
           .M_texture = 0,
+          .M_target_x = x,
+          .M_target_y = y,
+          .M_speed = 0,
       });
       break;
     case TYPE_WALL_BREAKABLE:
@@ -135,6 +138,9 @@ level_mkrectangle ()
           .M_height = height,
           .M_breakable = 1,
           .M_texture = 1,
+          .M_target_x = x,
+          .M_target_y = y,
+          .M_speed = 0,
       });
       break;
     case TYPE_WALL_GRID:
@@ -145,6 +151,9 @@ level_mkrectangle ()
           .M_height = height,
           .M_texture = 3,
           .M_skipsbullet = 1,
+          .M_target_x = x,
+          .M_target_y = y,
+          .M_speed = 0,
       });
       break;
     case TYPE_WALL_ICE:
@@ -155,6 +164,9 @@ level_mkrectangle ()
           .M_height = height,
           .M_slippery = 1,
           .M_texture = 2,
+          .M_target_x = x,
+          .M_target_y = y,
+          .M_speed = 0,
       });
       break;
     case TYPE_PLAYER:

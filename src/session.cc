@@ -8,6 +8,7 @@
 #include <level_select.h>
 #include <math.h>
 #include <raylib.h>
+#include <raymath.h>
 #include <smix.h>
 #include <string.h>
 #include <tmlib.h>
@@ -499,6 +500,28 @@ extern "C" void
 session_update (void)
 {
   smix_stop ();
+
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    {
+      if (fabs (S_walls[i].M_x - S_walls[i].M_target_x) < 2.f)
+        S_walls[i].M_x = S_walls[i].M_target_x;
+
+      if (fabs (S_walls[i].M_y - S_walls[i].M_target_y) < 2.f)
+        S_walls[i].M_y = S_walls[i].M_target_y;
+
+      Vector2 curpos{ S_walls[i].M_x, S_walls[i].M_y };
+      Vector2 desrpos{ S_walls[i].M_target_x, S_walls[i].M_target_y };
+      Vector2 delta = Vector2Subtract (desrpos, curpos);
+      if (delta.x != 0.f || delta.y != 0.f)
+        {
+          delta = Vector2Normalize (delta);
+          delta = Vector2Scale (delta, S_walls[i].M_speed);
+          delta.x = fmin (delta.x, S_walls[i].M_target_x - S_walls[i].M_x);
+          delta.y = fmin (delta.y, S_walls[i].M_target_y - S_walls[i].M_y);
+          S_walls[i].M_x += delta.x * GetFrameTime ();
+          S_walls[i].M_y += delta.y * GetFrameTime ();
+        }
+    }
 
   if (S_timer_enable && S_timer <= 0)
     {
