@@ -55,7 +55,9 @@ struct wall
   float M_speed = 0;
 
   /* Zero means no id. */
-  int M_id;
+  int M_id = 0;
+  int M_button = 0;
+  int M_target_id = 1;
 };
 
 struct bullet
@@ -71,6 +73,8 @@ enum
   TYPE_WALL_BREAKABLE,
   TYPE_WALL_ICE,
   TYPE_WALL_GRID,
+  TYPE_WALL_DOOR,
+  TYPE_BUTTON,
   TYPE_PLAYER,
   TYPE_TRIGGER_NEXT,
   TYPE_TRIGGER_DEAD,

@@ -67,6 +67,14 @@ level_tag (const char *field)
     {
       type = TYPE_WALL_GRID;
     }
+  else if (strcmp (field, "wall_door") == 0)
+    {
+      type = TYPE_WALL_DOOR;
+    }
+  else if (strcmp (field, "button") == 0)
+    {
+      type = TYPE_BUTTON;
+    }
   else if (strcmp (field, "player") == 0)
     {
       type = TYPE_PLAYER;
@@ -147,6 +155,21 @@ level_mkrectangle ()
           .M_id = level_id,
       });
       break;
+    case TYPE_BUTTON:
+      level.M_walls.push_back ({
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_texture = 1,
+          .M_target_x = x,
+          .M_target_y = y,
+          .M_speed = 0,
+          .M_id = level_id,
+          .M_button = 1,
+          .M_target_id = 1,
+      });
+      break;
     case TYPE_WALL_GRID:
       level.M_walls.push_back ({
           .M_x = x,
@@ -171,6 +194,19 @@ level_mkrectangle ()
           .M_texture = 2,
           .M_target_x = x,
           .M_target_y = y,
+          .M_speed = 0,
+          .M_id = level_id,
+      });
+      break;
+    case TYPE_WALL_DOOR:
+      level.M_walls.push_back ({
+          .M_x = x,
+          .M_y = y,
+          .M_width = width,
+          .M_height = height,
+          .M_texture = 0,
+          .M_target_x = x,
+          .M_target_y = y - height,
           .M_speed = 0,
           .M_id = level_id,
       });

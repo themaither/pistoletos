@@ -523,6 +523,18 @@ session_move_wall (int id, int x, int y, int speed)
 }
 
 extern "C" void
+session_speed_wall (int id, int speed)
+{
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    if (S_walls[i].M_id == id)
+      {
+        S_walls[i].M_speed = 100;
+        return;
+      }
+  return;
+}
+
+extern "C" void
 session_update (void)
 {
   smix_stop ();
@@ -542,8 +554,12 @@ session_update (void)
         {
           delta = Vector2Normalize (delta);
           delta = Vector2Scale (delta, S_walls[i].M_speed);
-          delta.x = fmin (delta.x, S_walls[i].M_target_x - S_walls[i].M_x);
-          delta.y = fmin (delta.y, S_walls[i].M_target_y - S_walls[i].M_y);
+          delta.x = fmin (fabs (delta.x), fabs (S_walls[i].M_target_x - S_walls[i].M_x));
+          delta.y = fmin (fabs (delta.y), fabs (S_walls[i].M_target_y - S_walls[i].M_y));
+          if (delta.x > 0)
+            delta.x *= -1;
+          if (delta.y > 0)
+            delta.y *= -1;
           S_walls[i].M_x += delta.x * GetFrameTime ();
           S_walls[i].M_y += delta.y * GetFrameTime ();
         }
@@ -749,6 +765,11 @@ session_update (void)
               if (S_walls[j].M_breakable == 1)
                 {
                   S_walls[j].M_derelict = 1;
+                }
+
+              if (!hit && S_walls[j].M_button)
+                {
+                  session_speed_wall (1, 50);
                 }
 
               if (!hit && !S_walls[j].M_nobj && !session_nobj)
