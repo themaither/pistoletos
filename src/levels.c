@@ -104,5 +104,10 @@ levels (int note)
       session_switch_to_next = 1;
       session_next_level = 20;
       break;
+    case 20:
+#include <levels/l20.lvl.h>
+      session_switch_to_next = 1;
+      session_next_level = 20;
+      break;
     }
 }
