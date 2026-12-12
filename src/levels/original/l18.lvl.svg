@@ -26,9 +26,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="pt"
      showgrid="true"
-     inkscape:zoom="0.19286967"
-     inkscape:cx="1739.5167"
-     inkscape:cy="751.80303"
+     inkscape:zoom="4.3641424"
+     inkscape:cx="2779.2402"
+     inkscape:cy="1250.7612"
      inkscape:window-width="1920"
      inkscape:window-height="1052"
      inkscape:window-x="0"
@@ -55,9 +55,9 @@
      inkscape:groupmode="layer"
      id="layer1">
     <rect
-       style="fill:#000000;stroke-width:1.41421"
+       style="fill:#000000;stroke-width:5.29149"
        width="120.00001"
-       height="60"
+       height="840"
        x="-8.1062317e-06"
        y="339.99997"
        id="rect1" />
@@ -93,19 +93,19 @@
        x="79.999992"
        y="239.99998" />
     <rect
-       style="fill:#0000ff;stroke-width:4.28098;paint-order:markers stroke fill"
+       style="fill:#0000ff;stroke-width:7.61806;paint-order:markers stroke fill"
        id="rect5"
        width="520"
-       height="120"
+       height="379.99994"
        x="240"
        y="280" />
     <rect
-       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:1.3865;paint-order:markers stroke fill"
        id="rect6"
-       width="219.99998"
-       height="79.999992"
+       width="100"
+       height="40"
        x="-100"
-       y="160" />
+       y="200" />
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
        id="rect7"
@@ -114,18 +114,11 @@
        x="400"
        y="239.99998" />
     <rect
-       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:1.7538;paint-order:markers stroke fill"
        id="rect8"
        width="40"
-       height="219.99998"
+       height="79.999985"
        x="240"
-       y="-20" />
-    <rect
-       style="fill:#000000;stroke-width:4.02262;paint-order:markers stroke fill"
-       id="rect9"
-       width="880"
-       height="40"
-       x="280"
        y="120" />
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
@@ -142,26 +135,12 @@
        x="980"
        y="160" />
     <rect
-       style="fill:#0000ff;stroke-width:3.54498;paint-order:markers stroke fill"
+       style="fill:#0000ff;stroke-width:8.62289;paint-order:markers stroke fill"
        id="rect14"
-       width="1040"
-       height="120"
-       x="620"
+       width="1420"
+       height="520"
+       x="240"
        y="659.99994" />
-    <rect
-       style="fill:#0000ff;stroke-width:2.90835;paint-order:markers stroke fill"
-       id="rect15"
-       width="140"
-       height="260"
-       x="620"
-       y="400" />
-    <rect
-       style="fill:#000000;stroke-width:7.41487;paint-order:markers stroke fill"
-       id="rect16"
-       width="160"
-       height="259.99997"
-       x="760"
-       y="400" />
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
        id="rect18"
@@ -177,12 +156,12 @@
        x="1340"
        y="620" />
     <rect
-       style="fill:#000000;stroke-width:3.03767;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:4.5985;paint-order:markers stroke fill"
        id="rect20"
        width="40"
-       height="480"
+       height="1100"
        x="2020"
-       y="499.99997" />
+       y="-119.99999" />
     <rect
        style="fill:#0000ff;stroke-width:5.56907;paint-order:markers stroke fill"
        id="rect21"
@@ -191,17 +170,17 @@
        x="1939.9999"
        y="659.99994" />
     <rect
-       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:11.8138;paint-order:markers stroke fill"
        id="rect22"
        width="120"
-       height="40"
+       height="659.99994"
        x="1900"
-       y="499.99997" />
+       y="-119.99999" />
     <rect
-       style="fill:#000000;stroke-width:3.98242;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:5.63199;paint-order:markers stroke fill"
        id="rect23"
        width="299.99985"
-       height="40"
+       height="79.999954"
        x="1939.9999"
        y="1100" />
     <rect
@@ -221,8 +200,8 @@
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
        id="rect26"
-       width="60"
-       height="20"
+       width="59.99995"
+       height="20.000023"
        x="2060"
        y="959.99994" />
     <rect
@@ -233,11 +212,128 @@
        x="2200"
        y="839.99994" />
     <rect
-       style="fill:#000000;stroke-width:13.597;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:22.8475;paint-order:markers stroke fill"
        id="rect28"
        width="179.99995"
-       height="339.99997"
+       height="959.99994"
        x="2060"
-       y="499.99997" />
+       y="-119.99999" />
+    <rect
+       style="fill:#000000;stroke-width:7.41488;paint-order:markers stroke fill"
+       id="rect4"
+       width="300"
+       height="259.99997"
+       x="2320"
+       y="919.99994" />
+    <rect
+       style="fill:#000000;stroke-width:10.2826;paint-order:markers stroke fill"
+       id="rect16"
+       width="300"
+       height="500"
+       x="2320"
+       y="339.99997" />
+    <rect
+       style="fill:#00ff00;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect17"
+       width="160"
+       height="79.999992"
+       x="2460"
+       y="839.99994" />
+    <rect
+       style="fill:#ff0000;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect29"
+       width="120"
+       height="780"
+       x="120"
+       y="400" />
+    <rect
+       style="fill:#ff0000;stroke-width:2.82403;paint-order:markers stroke fill"
+       id="rect30"
+       width="659.99994"
+       height="179.99998"
+       x="1660"
+       y="1180" />
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-5"
+       width="40"
+       height="40"
+       x="-20"
+       y="39.999996">
+      <desc
+         id="desc10-3">tag camera_left_bound</desc>
+    </rect>
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-5-9"
+       width="40"
+       height="40"
+       x="1840"
+       y="-140">
+      <desc
+         id="desc10-3-1">tag camera_top_bound</desc>
+    </rect>
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-5-93"
+       width="40"
+       height="40"
+       x="1740"
+       y="1160">
+      <desc
+         id="desc10-3-6">tag camera_bottom_bound</desc>
+    </rect>
+    <rect
+       style="fill:#a0892c;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect10-5-93-6"
+       width="40"
+       height="40"
+       x="2440"
+       y="859.99988">
+      <desc
+         id="desc10-3-6-1">tag camera_right_bound</desc>
+    </rect>
+    <rect
+       style="fill:#000000;stroke-width:3.44121;paint-order:markers stroke fill"
+       id="rect31"
+       width="100"
+       height="280"
+       x="-100"
+       y="-80" />
+    <rect
+       style="fill:#0000ff;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect32"
+       width="879.99994"
+       height="40"
+       x="280"
+       y="120" />
+    <rect
+       style="fill:#0000ff;stroke-width:1.07398;paint-order:markers stroke fill"
+       id="rect32-7"
+       width="119.99999"
+       height="40"
+       x="3.5527137e-15"
+       y="199.99998" />
+    <rect
+       style="fill:#000000;stroke-width:2.6013;paint-order:markers stroke fill"
+       id="rect33"
+       width="240.00011"
+       height="40"
+       x="1660"
+       y="120" />
+    <rect
+       style="fill:#ffff00;stroke-width:2.90835;paint-order:markers stroke fill"
+       id="rect34"
+       width="40"
+       height="40"
+       x="1840"
+       y="60" />
+    <rect
+       style="fill:#0000ff;stroke-width:8.72505;paint-order:markers stroke fill"
+       id="rect35"
+       width="180"
+       height="359.99997"
+       x="1340"
+       y="120" />
   </g>
 </svg>
