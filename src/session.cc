@@ -48,11 +48,14 @@ extern unsigned char assets_tile4_png[];
 extern int assets_tile4_png_len;
 extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
+extern unsigned char assets_pickup_png[];
+extern int assets_pickup_png_len;
 
 static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
 static Texture2D S_tile4_texture;
+static Texture2D S_pickup_texture;
 static Texture2D S_player_texture;
 
 int session_switch_to_next = 0;
@@ -231,6 +234,8 @@ session_init ()
       = LoadTextureFromMemory (assets_tile4_png, assets_tile4_png_len);
   S_player_texture
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
+  S_pickup_texture
+      = LoadTextureFromMemory (assets_pickup_png, assets_pickup_png_len);
 
   ui8_begin_stack ();
   ui8_text ("Resume");
@@ -409,9 +414,9 @@ session_draw (void)
 
   if (S_has_bonus)
     {
-      DrawRectangle (S_bonus.M_x + session_offset_x - 10.f,
-                     S_bonus.M_y + session_offset_y - 10.f, 20.f, 20.f,
-                     YELLOW);
+      DrawTexture (S_pickup_texture,
+                   S_bonus.M_x + session_offset_x - 10.f,
+                   S_bonus.M_y + session_offset_y - 10.f, WHITE);
     }
 }
 
