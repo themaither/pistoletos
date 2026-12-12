@@ -47,6 +47,12 @@ extern unsigned char assets_tile3_png[];
 extern int assets_tile3_png_len;
 extern unsigned char assets_tile4_png[];
 extern int assets_tile4_png_len;
+extern unsigned char assets_tile5_png[];
+extern int assets_tile5_png_len;
+extern unsigned char assets_tile6_png[];
+extern int assets_tile6_png_len;
+extern unsigned char assets_tile7_png[];
+extern int assets_tile7_png_len;
 extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
 extern unsigned char assets_pickup_png[];
@@ -56,6 +62,9 @@ static Texture2D S_tile1_texture;
 static Texture2D S_tile2_texture;
 static Texture2D S_tile3_texture;
 static Texture2D S_tile4_texture;
+static Texture2D S_tile5_texture;
+static Texture2D S_tile6_texture;
+static Texture2D S_tile7_texture;
 static Texture2D S_pickup_texture;
 static Texture2D S_player_texture;
 
@@ -236,6 +245,12 @@ session_init ()
       = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
   S_tile4_texture
       = LoadTextureFromMemory (assets_tile4_png, assets_tile4_png_len);
+  S_tile5_texture
+      = LoadTextureFromMemory (assets_tile5_png, assets_tile5_png_len);
+  S_tile6_texture
+      = LoadTextureFromMemory (assets_tile6_png, assets_tile6_png_len);
+  S_tile7_texture
+      = LoadTextureFromMemory (assets_tile7_png, assets_tile7_png_len);
   S_player_texture
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
   S_pickup_texture
@@ -399,6 +414,15 @@ session_draw (void)
           break;
         case 3:
           texture = S_tile4_texture;
+          break;
+        case 4:
+          texture = S_tile5_texture;
+          break;
+        case 5:
+          texture = S_tile6_texture;
+          break;
+        case 6:
+          texture = S_tile7_texture;
           break;
         }
 
@@ -770,6 +794,7 @@ session_update (void)
               if (!hit && S_walls[j].M_button)
                 {
                   session_speed_wall (1, 50);
+                  S_walls[j].M_texture = 5;
                 }
 
               if (!hit && !S_walls[j].M_nobj && !session_nobj)

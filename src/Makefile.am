@@ -39,6 +39,9 @@ ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/tile2.png \
          $(srcdir)/assets/tile3.png \
          $(srcdir)/assets/tile4.png \
+         $(srcdir)/assets/tile5.png \
+         $(srcdir)/assets/tile6.png \
+         $(srcdir)/assets/tile7.png \
          $(srcdir)/assets/title.ogg \
          $(srcdir)/assets/win_cue.wav
 
