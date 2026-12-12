@@ -96,6 +96,7 @@ level_cli (void)
               stderr,
               " wall_breakable --- wall which breaks when bullet hits it\n");
           fprintf (stderr, " wall_ice --- wall which has no drag\n");
+          fprintf (stderr, " wall_grid --- wall without bullet jumping\n");
           fprintf (stderr, " player --- put player at rectangle position\n");
           fprintf (stderr,
                    " trigger_next --- trigger for completing the level\n");
@@ -108,6 +109,7 @@ level_cli (void)
           fprintf (stderr,
                    " camera_bottom_bound | --- limit how far camera can go\n");
           fprintf (stderr, " bonus --- ???\n");
+          fprintf (stderr, " disable_bj --- disables bullet jumping on the level\n");
           return;
         }
 

@@ -101,6 +101,10 @@ level_tag (const char *field)
     {
       type = TYPE_CAMERA_BOTTOM_BOUND;
     }
+  else if (strcmp (field, "disable_bj") == 0)
+    {
+      type = TYPE_DISABLE_BJ;
+    }
   else
     {
       return 0;
@@ -195,6 +199,9 @@ level_mkrectangle ()
       level.M_bonus.M_x = x;
       level.M_bonus.M_y = y;
       break;
+    case TYPE_DISABLE_BJ:
+      level.M_nobj = 1;
+      break;
     }
 
   type = 0;
@@ -216,4 +223,6 @@ level_reset (void)
   level.M_camera_left_bound = 0;
   level.M_camera_right_bound = 0;
   level.M_camera_bottom_bound = 0;
+
+  level.M_nobj = 0;
 }

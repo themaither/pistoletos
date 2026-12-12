@@ -64,6 +64,7 @@ int session_next_level = 0;
 float session_offset_x = 0;
 float session_offset_y = 0;
 int session_enable_camera = 0;
+int session_nobj = 0;
 
 enum
 {
@@ -142,6 +143,8 @@ session_start (void)
   session_camera_right_bound = level.M_camera_right_bound;
   session_camera_bottom_bound = level.M_camera_bottom_bound;
   session_camera_bounds = level.M_camera_bounds;
+
+  session_nobj = level.M_nobj;
 }
 
 extern "C" void
@@ -699,7 +702,7 @@ session_update (void)
                   S_walls[j].M_derelict = 1;
                 }
 
-              if (!hit && !S_walls[j].M_nobj)
+              if (!hit && !S_walls[j].M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
                   float x = S_player.M_x - S_bullets[i].M_x;

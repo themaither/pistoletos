@@ -72,6 +72,7 @@ enum
   TYPE_CAMERA_LEFT_BOUND,
   TYPE_CAMERA_RIGHT_BOUND,
   TYPE_CAMERA_BOTTOM_BOUND,
+  TYPE_DISABLE_BJ,
 };
 
 struct trigger
@@ -102,6 +103,7 @@ typedef struct
   int M_camera_bottom_bound;
   int M_camera_left_bound;
   int M_camera_right_bound;
+  int M_nobj;
 } level_t;
 
 extern level_t level;
