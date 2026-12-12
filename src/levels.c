@@ -112,10 +112,15 @@ levels (int note)
     case 21:
 #include <levels/l21.lvl.h>
       session_switch_to_next = 1;
-      session_next_level = 22;
+      session_next_level = 23;
       break;
     case 22:
 #include <levels/l22.lvl.h>
+      session_switch_to_next = 1;
+      session_next_level = 22;
+      break;
+    case 23:
+#include <levels/l23.lvl.h>
       session_switch_to_next = 1;
       session_next_level = 22;
       break;
