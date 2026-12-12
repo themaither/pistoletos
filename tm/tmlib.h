@@ -32,6 +32,8 @@ extern "C"
   fprintf (stderr, "   at %s:%d (%s): \n", __FILE__, __LINE__,                \
            __PRETTY_FUNCTION__);
 
+#define DELME(...) progmsg (__VA_ARGS__)
+
   /* Min and max for integers. */
   int min (int, int);
   int max (int, int);
