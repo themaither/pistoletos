@@ -16,8 +16,6 @@
 #include <ui8.h>
 #include <vector>
 
-extern "C" Texture2D bg0_texture;
-extern "C" Texture2D bg1_texture;
 
 extern "C" void levels (int note);
 
@@ -36,9 +34,8 @@ static int S_timer_cond = 0;
 static int S_pause_ui;
 static int S_note;
 
-static int S_win_sfx;
-static int S_death_sfx;
-static int S_secret_sfx;
+extern "C" Texture2D bg0_texture;
+extern "C" Texture2D bg1_texture;
 extern "C" Texture2D tile1_texture;
 extern "C" Texture2D tile2_texture;
 extern "C" Texture2D tile3_texture;
@@ -49,6 +46,9 @@ extern "C" Texture2D tile7_texture;
 extern "C" Texture2D tile8_texture;
 extern "C" Texture2D pickup_texture;
 extern "C" Texture2D player_texture;
+extern "C" int sound_win_sfx;
+extern "C" int sound_death_sfx;
+extern "C" int sound_secret_sfx;
 
 int session_switch_to_next = 0;
 int session_next_level = 0;
@@ -194,13 +194,6 @@ pause_quit (void)
   tmui_screen_host_pop ();
 }
 
-extern unsigned char assets_win_cue_wav[];
-extern int assets_win_cue_wav_len;
-extern unsigned char assets_death_cue_wav[];
-extern int assets_death_cue_wav_len;
-extern unsigned char assets_secret_cue_wav[];
-extern int assets_secret_cue_wav_len;
-
 extern "C" void session_cli (void);
 extern "C" void level_cli (void);
 
@@ -214,11 +207,6 @@ session_init ()
   clibus_doc ("Level commands");
   clibus_usage ("level (...)");
   clibus_push ("level", level_cli);
-
-  S_win_sfx = smix_open_wav (assets_win_cue_wav, assets_win_cue_wav_len);
-  S_death_sfx = smix_open_wav (assets_death_cue_wav, assets_death_cue_wav_len);
-  S_secret_sfx
-      = smix_open_wav (assets_secret_cue_wav, assets_secret_cue_wav_len);
 
   ui8_begin_stack ();
   ui8_text ("Resume");
@@ -702,7 +690,7 @@ session_update (void)
               if (S_timer_cond != 0)
                 break;
               S_timer_cond = 2;
-              smix_play_sfx (S_win_sfx);
+              smix_play_sfx (sound_win_sfx);
               S_timer = 0.3f;
               S_timer_enable = 1;
               break;
@@ -710,7 +698,7 @@ session_update (void)
               if (S_timer_cond != 0)
                 break;
               S_timer_cond = 1;
-              smix_play_sfx (S_death_sfx);
+              smix_play_sfx (sound_death_sfx);
               S_timer = 0.3f;
               S_timer_enable = 1;
               break;
@@ -736,7 +724,7 @@ session_update (void)
       if (CheckCollisionRecs (player, bonus))
         {
           S_has_bonus = 0;
-          smix_play_sfx (S_secret_sfx);
+          smix_play_sfx (sound_secret_sfx);
           level_select_secret |= S_note;
         }
     }

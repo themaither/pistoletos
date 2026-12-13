@@ -9,12 +9,8 @@
 #include <tmlib.h>
 #include <tmuilib.h>
 
-int sound_title;
-
-extern unsigned char assets_title_ogg[];
-extern int assets_title_ogg_len;
-
 extern "C" void load_textures (void);
+extern "C" void load_sounds (void);
 
 int
 main (int argc, char **argv)
@@ -28,8 +24,7 @@ main (int argc, char **argv)
 
   tmui_init ();
   load_textures ();
-
-  sound_title = smix_open_ogg (assets_title_ogg, assets_title_ogg_len);
+  load_sounds ();
 
   session_init ();
   level_select_init ();

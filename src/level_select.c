@@ -16,12 +16,13 @@
 static int S_top;
 static int S_info;
 
-static int S_assignment;
-
 uint16_t level_select_secret;
 
 extern void levels (int note);
 extern Texture2D bg_texture;
+
+extern int sound_title;
+extern int sound_assignment;
 
 static void
 start_level (int id)
@@ -69,7 +70,7 @@ info_close (void)
 static void
 info_update (void)
 {
-  smix_play (S_assignment);
+  smix_play (sound_assignment);
   ui8_begin_host ();
   ui8_update (S_info, 0, 0, 640, 400);
   ui8_host ();
@@ -96,17 +97,9 @@ secret_cond (void)
   return level_select_secret == 3;
 }
 
-extern unsigned char assets_assignment_ogg[];
-extern int assets_assignment_ogg_len;
-
-extern int sound_title;
-
 void
 level_select_init (void)
 {
-  S_assignment
-      = smix_open_ogg (assets_assignment_ogg, assets_assignment_ogg_len);
-
   ui8_begin_stack ();
   ui8_text ("Info");
   ui8_button (mkdelegate (info_open));
