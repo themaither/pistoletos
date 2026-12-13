@@ -30,6 +30,7 @@ nodist_pistoletos_SOURCES = assets.c
 ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/bg.png \
          $(srcdir)/assets/bg0.png \
+         $(srcdir)/assets/bg1.png \
          $(srcdir)/assets/death_cue.wav \
          $(srcdir)/assets/player.png \
          $(srcdir)/assets/roll.ogg \

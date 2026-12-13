@@ -17,6 +17,7 @@
 #include <vector>
 
 extern "C" Texture2D bg0_texture;
+extern "C" Texture2D bg1_texture;
 
 extern "C" void levels (int note);
 
@@ -70,6 +71,7 @@ static Texture2D S_player_texture;
 
 int session_switch_to_next = 0;
 int session_next_level = 0;
+int session_levelno = 0;
 
 float session_offset_x = 0;
 float session_offset_y = 0;
@@ -327,7 +329,14 @@ session_draw (void)
         }
     }
 
-  DrawTexture (bg0_texture, 0, 0, WHITE);
+  if (session_levelno >= 16)
+    {
+      DrawTexture (bg1_texture, 0, 0, WHITE);
+    }
+  else
+    {
+      DrawTexture (bg0_texture, 0, 0, WHITE);
+    }
 
   static int S_last_horiz = 1;
 

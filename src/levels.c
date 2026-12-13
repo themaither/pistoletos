@@ -7,6 +7,7 @@ levels (int note)
 {
   session_switch_to_next = 0;
   level_reset ();
+  session_levelno = note;
   switch (note)
     {
     case 0:

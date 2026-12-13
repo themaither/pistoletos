@@ -37,6 +37,13 @@ session_cli (void)
       session_start ();
       return;
     }
+  if (strcmp (strf (1), "what") == 0)
+    {
+      char *str = strdupf ("session play %d", session_levelno);
+      sendl (str);
+      free (str);
+      return;
+    }
   if (strcmp (strf (1), "play") == 0)
     {
       int number;

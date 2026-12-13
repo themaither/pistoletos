@@ -24,11 +24,14 @@ extern unsigned char assets_bg_png[];
 extern int assets_bg_png_len;
 extern unsigned char assets_bg0_png[];
 extern int assets_bg0_png_len;
+extern unsigned char assets_bg1_png[];
+extern int assets_bg1_png_len;
 extern unsigned char assets_title_ogg[];
 extern int assets_title_ogg_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
+Texture2D bg1_texture;
 
 int
 main (int argc, char **argv)
@@ -50,6 +53,7 @@ main (int argc, char **argv)
 
   bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
   bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
+  bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
 
   tmui_screen_host_push (mkdelegate (title_update), mkdelegate (title_draw));
 
