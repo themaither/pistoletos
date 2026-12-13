@@ -27,6 +27,8 @@ extern unsigned char assets_tile7_png[];
 extern int assets_tile7_png_len;
 extern unsigned char assets_tile8_png[];
 extern int assets_tile8_png_len;
+extern unsigned char assets_tile9_png[];
+extern int assets_tile9_png_len;
 extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
 extern unsigned char assets_pickup_png[];
@@ -40,6 +42,7 @@ Texture2D tile5_texture;
 Texture2D tile6_texture;
 Texture2D tile7_texture;
 Texture2D tile8_texture;
+Texture2D tile9_texture;
 Texture2D pickup_texture;
 Texture2D player_texture;
 
@@ -75,6 +78,8 @@ load_textures (void)
       = LoadTextureFromMemory (assets_tile7_png, assets_tile7_png_len);
   tile8_texture
       = LoadTextureFromMemory (assets_tile8_png, assets_tile8_png_len);
+  tile9_texture
+      = LoadTextureFromMemory (assets_tile9_png, assets_tile9_png_len);
   player_texture
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
   pickup_texture

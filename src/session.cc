@@ -44,6 +44,7 @@ extern "C" Texture2D tile5_texture;
 extern "C" Texture2D tile6_texture;
 extern "C" Texture2D tile7_texture;
 extern "C" Texture2D tile8_texture;
+extern "C" Texture2D tile9_texture;
 extern "C" Texture2D pickup_texture;
 extern "C" Texture2D player_texture;
 extern "C" int sound_win_sfx;
@@ -64,6 +65,9 @@ style ()
 {
   if (session_levelno >= 16 && session_levelno < 21)
     return 1;
+
+  if (session_levelno >= 21)
+    return 2;
 
   return 0;
 }
@@ -366,6 +370,10 @@ session_draw (void)
           if (style () == 1)
             {
               texture = tile8_texture;
+            }
+          else if (style () == 2)
+            {
+              texture = tile9_texture;
             }
           else
             {
