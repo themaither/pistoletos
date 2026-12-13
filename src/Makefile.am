@@ -24,7 +24,8 @@ pistoletos_SOURCES = main.cc \
                   title.c title.h \
                   level_select.c level_select.h \
                   levels.c \
-                  textures.c sounds.c
+                  textures.c sounds.c \
+                  l24l.cc
 
 nodist_pistoletos_SOURCES = assets.c
 

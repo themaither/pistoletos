@@ -60,6 +60,10 @@ float session_offset_y = 0;
 int session_enable_camera = 0;
 int session_nobj = 0;
 
+extern "C" void l24_start (void);
+extern "C" void l24_update (void);
+extern "C" void l24_draw (void);
+
 static int
 style ()
 {
@@ -86,7 +90,7 @@ int session_camera_bottom_bound = 0;
 int session_camera_left_bound = 0;
 int session_camera_right_bound = 0;
 
-static player S_player;
+player session_player;
 
 static std::vector<wall> S_walls;
 static std::vector<bullet> S_bullets;
@@ -107,10 +111,10 @@ session_clear (void)
   session_offset_x = 0;
   session_offset_y = 0;
 
-  S_player.M_x = 320;
-  S_player.M_y = 200;
-  S_player.M_sx = 0;
-  S_player.M_sy = 0;
+  session_player.M_x = 320;
+  session_player.M_y = 200;
+  session_player.M_sx = 0;
+  session_player.M_sy = 0;
 
   S_walls.clear ();
   S_triggers.clear ();
@@ -122,10 +126,10 @@ extern "C" void
 session_start (void)
 {
   session_clear ();
-  S_player.M_x = level.M_player.M_x;
-  S_player.M_y = level.M_player.M_y;
-  S_player.M_sx = 0;
-  S_player.M_sy = 0;
+  session_player.M_x = level.M_player.M_x;
+  session_player.M_y = level.M_player.M_y;
+  session_player.M_sx = 0;
+  session_player.M_sy = 0;
 
   S_walls = level.M_walls;
   S_triggers = level.M_triggers;
@@ -142,6 +146,9 @@ session_start (void)
   session_camera_bounds = level.M_camera_bounds;
 
   session_nobj = level.M_nobj;
+
+  if (session_levelno == 24)
+    l24_start ();
 }
 
 extern "C" void
@@ -253,13 +260,17 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
       }
 }
 
+
 extern "C" void
 session_draw (void)
 {
+  if (session_levelno == 24)
+    l24_draw ();
+
   if (session_enable_camera)
     {
-      session_offset_x = -flerpf (-session_offset_x, S_player.M_x - 320, 0.85);
-      session_offset_y = -flerpf (-session_offset_y, S_player.M_y - 200, 0.85);
+      session_offset_x = -flerpf (-session_offset_x, session_player.M_x - 320, 0.85);
+      session_offset_y = -flerpf (-session_offset_y, session_player.M_y - 200, 0.85);
 
       if (session_camera_bounds & LEFT)
         {
@@ -302,28 +313,28 @@ session_draw (void)
       if (!S_grounded)
         {
           DrawTexturePro (player_texture, { 0, 100, 20, 20 },
-                          { S_player.M_x - 10 + session_offset_x,
-                            S_player.M_y - 10 + session_offset_y, 20, 20 },
+                          { session_player.M_x - 10 + session_offset_x,
+                            session_player.M_y - 10 + session_offset_y, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
           DrawTexturePro (player_texture, { 0, 60, 20, 20 },
-                          { S_player.M_x - 10 + session_offset_x,
-                            S_player.M_y - 10 + session_offset_y, 20, 20 },
+                          { session_player.M_x - 10 + session_offset_x,
+                            session_player.M_y - 10 + session_offset_y, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
             DrawTexturePro (player_texture, { 0, 140, 20, 20 },
-                            { S_player.M_x - 10 + session_offset_x,
-                              S_player.M_y - 10 + session_offset_y, 20, 20 },
+                            { session_player.M_x - 10 + session_offset_x,
+                              session_player.M_y - 10 + session_offset_y, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
           else
             DrawTexturePro (player_texture, { 0, 60, 20, 20 },
-                            { S_player.M_x - 10 + session_offset_x,
-                              S_player.M_y - 10 + session_offset_y, 20, 20 },
+                            { session_player.M_x - 10 + session_offset_x,
+                              session_player.M_y - 10 + session_offset_y, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
         }
     }
@@ -332,28 +343,28 @@ session_draw (void)
       if (!S_grounded)
         {
           DrawTexturePro (player_texture, { 0, 80, 20, 20 },
-                          { S_player.M_x + session_offset_x - 10,
-                            S_player.M_y + session_offset_y - 10, 20, 20 },
+                          { session_player.M_x + session_offset_x - 10,
+                            session_player.M_y + session_offset_y - 10, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
           DrawTexturePro (player_texture, { 0, 40, 20, 20 },
-                          { S_player.M_x + session_offset_x - 10,
-                            S_player.M_y + session_offset_y - 10, 20, 20 },
+                          { session_player.M_x + session_offset_x - 10,
+                            session_player.M_y + session_offset_y - 10, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
             DrawTexturePro (player_texture, { 0, 120, 20, 20 },
-                            { S_player.M_x + session_offset_x - 10,
-                              S_player.M_y + session_offset_y - 10, 20, 20 },
+                            { session_player.M_x + session_offset_x - 10,
+                              session_player.M_y + session_offset_y - 10, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
           else
             DrawTexturePro (player_texture, { 0, 40, 20, 20 },
-                            { S_player.M_x + session_offset_x - 10,
-                              S_player.M_y + session_offset_y - 10, 20, 20 },
+                            { session_player.M_x + session_offset_x - 10,
+                              session_player.M_y + session_offset_y - 10, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
         }
     }
@@ -521,6 +532,20 @@ session_move_wall (int id, int x, int y, int speed)
 }
 
 extern "C" void
+session_move_wall_rel (int id, int x, int y, int speed)
+{
+  for (size_t i = 0; i < S_walls.size (); ++i)
+    if (S_walls[i].M_id == id)
+      {
+        S_walls[i].M_target_x += x;
+        S_walls[i].M_target_y += y;
+        S_walls[i].M_speed = speed;
+        return;
+      }
+  return;
+}
+
+extern "C" void
 session_speed_wall (int id, int speed)
 {
   for (size_t i = 0; i < S_walls.size (); ++i)
@@ -537,6 +562,9 @@ session_speed_wall (int id, int speed)
 extern "C" void
 session_update (void)
 {
+  if (session_levelno == 24)
+    l24_update ();
+
   smix_stop ();
 
   for (size_t i = 0; i < S_walls.size (); ++i)
@@ -554,14 +582,16 @@ session_update (void)
         {
           delta = Vector2Normalize (delta);
           delta = Vector2Scale (delta, S_walls[i].M_speed);
+          delta.x *= GetFrameTime ();
+          delta.y *= GetFrameTime ();
           delta.x = fmin (fabs (delta.x), fabs (S_walls[i].M_target_x - S_walls[i].M_x));
           delta.y = fmin (fabs (delta.y), fabs (S_walls[i].M_target_y - S_walls[i].M_y));
           if (delta.x > 0)
             delta.x *= -1;
           if (delta.y > 0)
             delta.y *= -1;
-          S_walls[i].M_x += delta.x * GetFrameTime ();
-          S_walls[i].M_y += delta.y * GetFrameTime ();
+          S_walls[i].M_x += delta.x;
+          S_walls[i].M_y += delta.y;
         }
     }
 
@@ -617,13 +647,13 @@ session_update (void)
     {
       if (S_grounded)
         {
-          S_player.M_sy = -350.f;
+          session_player.M_sy = -350.f;
           S_grounded = 0;
         }
     }
 
-  S_player.M_dx = S_horizontal * S_player.M_speed * GetFrameTime ();
-  S_player.M_dy = 0;
+  session_player.M_dx = S_horizontal * session_player.M_speed * GetFrameTime ();
+  session_player.M_dy = 0;
 
   if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
       || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
@@ -633,8 +663,8 @@ session_update (void)
         {
           bullet b;
 
-          b.M_x = S_player.M_x;
-          b.M_y = S_player.M_y;
+          b.M_x = session_player.M_x;
+          b.M_y = session_player.M_y;
           b.M_sx = S_horizontal;
 
           S_bullets.push_back (b);
@@ -651,9 +681,9 @@ session_update (void)
       Rectangle surf;
       Rectangle wall;
 
-      surf.x = S_player.M_x - S_player.M_width / 2;
-      surf.y = S_player.M_y + S_player.M_height;
-      surf.width = S_player.M_width;
+      surf.x = session_player.M_x - session_player.M_width / 2;
+      surf.y = session_player.M_y + session_player.M_height;
+      surf.width = session_player.M_width;
       surf.height = 4;
 
       wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
@@ -672,7 +702,7 @@ session_update (void)
 
   if (S_grounded && S_drag)
     {
-      S_player.M_sx /= powf (5000, GetFrameTime ());
+      session_player.M_sx /= powf (5000, GetFrameTime ());
     }
 
   for (size_t i = 0; i < S_triggers.size (); ++i)
@@ -685,8 +715,8 @@ session_update (void)
       trigger.width = S_triggers[i].M_width;
       trigger.height = S_triggers[i].M_height;
 
-      player.x = S_player.M_x - 10;
-      player.y = S_player.M_y - 10;
+      player.x = session_player.M_x - 10;
+      player.y = session_player.M_y - 10;
       player.width = 20;
       player.height = 20;
 
@@ -719,8 +749,8 @@ session_update (void)
       Rectangle bonus;
       Rectangle player;
 
-      player.x = S_player.M_x - 10;
-      player.y = S_player.M_y - 10;
+      player.x = session_player.M_x - 10;
+      player.y = session_player.M_y - 10;
       player.width = 20;
       player.height = 20;
 
@@ -776,20 +806,20 @@ session_update (void)
               if (!hit && !S_walls[j].M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
-                  float x = S_player.M_x - S_bullets[i].M_x;
-                  float y = S_player.M_y - S_bullets[i].M_y;
+                  float x = session_player.M_x - S_bullets[i].M_x;
+                  float y = session_player.M_y - S_bullets[i].M_y;
                   float distsqr = x * x + y * y;
                   float norm = (2750.f / (1.f + distsqr)) / 10.f;
 
                   if (x * x + y * y <= 2750.f)
                     {
-                      if (S_bullets[i].M_x < S_player.M_x)
+                      if (S_bullets[i].M_x < session_player.M_x)
                         {
-                          S_player.M_sx += 220.f * norm;
+                          session_player.M_sx += 220.f * norm;
                         }
-                      else if (S_bullets[i].M_x > S_player.M_x)
+                      else if (S_bullets[i].M_x > session_player.M_x)
                         {
-                          S_player.M_sx += -220.f * norm;
+                          session_player.M_sx += -220.f * norm;
                         }
                     }
                   hit = 1;
@@ -804,12 +834,12 @@ session_update (void)
     }
 
   /* Gravity. */
-  S_player.M_sy += 600.f * GetFrameTime ();
+  session_player.M_sy += 600.f * GetFrameTime ();
 
   /* Applying speed */
-  S_player.M_dx += S_player.M_sx * GetFrameTime ();
+  session_player.M_dx += session_player.M_sx * GetFrameTime ();
 
-  S_player.M_dy += S_player.M_sy * GetFrameTime ();
+  session_player.M_dy += session_player.M_sy * GetFrameTime ();
 
   /* Checking if player and wall will intersect on the next frame.  This is
      the easiest collision system that i know, and also the jankiest. */
@@ -825,31 +855,31 @@ session_update (void)
 
       collision_system_ULTRA (S_walls[i].M_x, S_walls[i].M_y,
                               S_walls[i].M_width, S_walls[i].M_height,
-                              S_player.M_x, S_player.M_y, 20, 20,
-                              S_player.M_dx, S_player.M_dy, &colx, &coly);
+                              session_player.M_x, session_player.M_y, 20, 20,
+                              session_player.M_dx, session_player.M_dy, &colx, &coly);
 
       if (colx != 0.f)
         {
-          S_player.M_x += colx;
-          S_player.M_sx = 0;
+          session_player.M_x += colx;
+          session_player.M_sx = 0;
         }
 
       if (coly != 0.f)
         {
-          S_player.M_y += coly;
-          S_player.M_sy = 0;
+          session_player.M_y += coly;
+          session_player.M_sy = 0;
         }
     }
 
   /* Very cheesy, but seems to work._. */
-  if (S_player.M_dy == 0)
-    S_player.M_sy = 0;
+  if (session_player.M_dy == 0)
+    session_player.M_sy = 0;
 
-  S_player.M_x += S_player.M_dx;
-  S_player.M_dx = 0;
+  session_player.M_x += session_player.M_dx;
+  session_player.M_dx = 0;
 
-  S_player.M_y += S_player.M_dy;
-  S_player.M_dy = 0;
+  session_player.M_y += session_player.M_dy;
+  session_player.M_dy = 0;
 }
 
 extern "C" void
