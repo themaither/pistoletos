@@ -39,38 +39,16 @@ static int S_note;
 static int S_win_sfx;
 static int S_death_sfx;
 static int S_secret_sfx;
-
-extern unsigned char assets_tile1_png[];
-extern int assets_tile1_png_len;
-extern unsigned char assets_tile2_png[];
-extern int assets_tile2_png_len;
-extern unsigned char assets_tile3_png[];
-extern int assets_tile3_png_len;
-extern unsigned char assets_tile4_png[];
-extern int assets_tile4_png_len;
-extern unsigned char assets_tile5_png[];
-extern int assets_tile5_png_len;
-extern unsigned char assets_tile6_png[];
-extern int assets_tile6_png_len;
-extern unsigned char assets_tile7_png[];
-extern int assets_tile7_png_len;
-extern unsigned char assets_tile8_png[];
-extern int assets_tile8_png_len;
-extern unsigned char assets_player_png[];
-extern int assets_player_png_len;
-extern unsigned char assets_pickup_png[];
-extern int assets_pickup_png_len;
-
-static Texture2D S_tile1_texture;
-static Texture2D S_tile2_texture;
-static Texture2D S_tile3_texture;
-static Texture2D S_tile4_texture;
-static Texture2D S_tile5_texture;
-static Texture2D S_tile6_texture;
-static Texture2D S_tile7_texture;
-static Texture2D S_tile8_texture;
-static Texture2D S_pickup_texture;
-static Texture2D S_player_texture;
+extern "C" Texture2D tile1_texture;
+extern "C" Texture2D tile2_texture;
+extern "C" Texture2D tile3_texture;
+extern "C" Texture2D tile4_texture;
+extern "C" Texture2D tile5_texture;
+extern "C" Texture2D tile6_texture;
+extern "C" Texture2D tile7_texture;
+extern "C" Texture2D tile8_texture;
+extern "C" Texture2D pickup_texture;
+extern "C" Texture2D player_texture;
 
 int session_switch_to_next = 0;
 int session_next_level = 0;
@@ -103,15 +81,6 @@ int session_camera_top_bound = 0;
 int session_camera_bottom_bound = 0;
 int session_camera_left_bound = 0;
 int session_camera_right_bound = 0;
-
-static Texture2D
-LoadTextureFromMemory (unsigned char *data, int length)
-{
-  Image image = LoadImageFromMemory (".png", data, length);
-  Texture2D texture = LoadTextureFromImage (image);
-  UnloadImage (image);
-  return texture;
-}
 
 static player S_player;
 
@@ -251,27 +220,6 @@ session_init ()
   S_secret_sfx
       = smix_open_wav (assets_secret_cue_wav, assets_secret_cue_wav_len);
 
-  S_tile1_texture
-      = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
-  S_tile2_texture
-      = LoadTextureFromMemory (assets_tile2_png, assets_tile2_png_len);
-  S_tile3_texture
-      = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
-  S_tile4_texture
-      = LoadTextureFromMemory (assets_tile4_png, assets_tile4_png_len);
-  S_tile5_texture
-      = LoadTextureFromMemory (assets_tile5_png, assets_tile5_png_len);
-  S_tile6_texture
-      = LoadTextureFromMemory (assets_tile6_png, assets_tile6_png_len);
-  S_tile7_texture
-      = LoadTextureFromMemory (assets_tile7_png, assets_tile7_png_len);
-  S_tile8_texture
-      = LoadTextureFromMemory (assets_tile8_png, assets_tile8_png_len);
-  S_player_texture
-      = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
-  S_pickup_texture
-      = LoadTextureFromMemory (assets_pickup_png, assets_pickup_png_len);
-
   ui8_begin_stack ();
   ui8_text ("Resume");
   ui8_button (mkdelegate (pause_resume));
@@ -361,14 +309,14 @@ session_draw (void)
     {
       if (!S_grounded)
         {
-          DrawTexturePro (S_player_texture, { 0, 100, 20, 20 },
+          DrawTexturePro (player_texture, { 0, 100, 20, 20 },
                           { S_player.M_x - 10 + session_offset_x,
                             S_player.M_y - 10 + session_offset_y, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
-          DrawTexturePro (S_player_texture, { 0, 60, 20, 20 },
+          DrawTexturePro (player_texture, { 0, 60, 20, 20 },
                           { S_player.M_x - 10 + session_offset_x,
                             S_player.M_y - 10 + session_offset_y, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
@@ -376,12 +324,12 @@ session_draw (void)
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro (S_player_texture, { 0, 140, 20, 20 },
+            DrawTexturePro (player_texture, { 0, 140, 20, 20 },
                             { S_player.M_x - 10 + session_offset_x,
                               S_player.M_y - 10 + session_offset_y, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
           else
-            DrawTexturePro (S_player_texture, { 0, 60, 20, 20 },
+            DrawTexturePro (player_texture, { 0, 60, 20, 20 },
                             { S_player.M_x - 10 + session_offset_x,
                               S_player.M_y - 10 + session_offset_y, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
@@ -391,14 +339,14 @@ session_draw (void)
     {
       if (!S_grounded)
         {
-          DrawTexturePro (S_player_texture, { 0, 80, 20, 20 },
+          DrawTexturePro (player_texture, { 0, 80, 20, 20 },
                           { S_player.M_x + session_offset_x - 10,
                             S_player.M_y + session_offset_y - 10, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
         }
       else if (S_horizontal == 0)
         {
-          DrawTexturePro (S_player_texture, { 0, 40, 20, 20 },
+          DrawTexturePro (player_texture, { 0, 40, 20, 20 },
                           { S_player.M_x + session_offset_x - 10,
                             S_player.M_y + session_offset_y - 10, 20, 20 },
                           { 0, 0 }, 0.f, WHITE);
@@ -406,12 +354,12 @@ session_draw (void)
       else
         {
           if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro (S_player_texture, { 0, 120, 20, 20 },
+            DrawTexturePro (player_texture, { 0, 120, 20, 20 },
                             { S_player.M_x + session_offset_x - 10,
                               S_player.M_y + session_offset_y - 10, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
           else
-            DrawTexturePro (S_player_texture, { 0, 40, 20, 20 },
+            DrawTexturePro (player_texture, { 0, 40, 20, 20 },
                             { S_player.M_x + session_offset_x - 10,
                               S_player.M_y + session_offset_y - 10, 20, 20 },
                             { 0, 0 }, 0.f, WHITE);
@@ -429,30 +377,30 @@ session_draw (void)
         case 0:
           if (style () == 1)
             {
-              texture = S_tile8_texture;
+              texture = tile8_texture;
             }
           else
             {
-              texture = S_tile1_texture;
+              texture = tile1_texture;
             }
           break;
         case 1:
-          texture = S_tile2_texture;
+          texture = tile2_texture;
           break;
         case 2:
-          texture = S_tile3_texture;
+          texture = tile3_texture;
           break;
         case 3:
-          texture = S_tile4_texture;
+          texture = tile4_texture;
           break;
         case 4:
-          texture = S_tile5_texture;
+          texture = tile5_texture;
           break;
         case 5:
-          texture = S_tile6_texture;
+          texture = tile6_texture;
           break;
         case 6:
-          texture = S_tile7_texture;
+          texture = tile7_texture;
           break;
         }
 
@@ -472,7 +420,7 @@ session_draw (void)
 
   if (S_has_bonus)
     {
-      DrawTexture (S_pickup_texture,
+      DrawTexture (pickup_texture,
                    S_bonus.M_x + session_offset_x - 10.f,
                    S_bonus.M_y + session_offset_y - 10.f, WHITE);
     }

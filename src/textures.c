@@ -1,0 +1,87 @@
+#include <config.h>
+
+#include <raylib.h>
+
+static Texture2D
+LoadTextureFromMemory (unsigned char *data, int length)
+{
+  Image image = LoadImageFromMemory (".png", data, length);
+  Texture2D texture = LoadTextureFromImage (image);
+  UnloadImage (image);
+  return texture;
+}
+
+extern unsigned char assets_tile1_png[];
+extern int assets_tile1_png_len;
+extern unsigned char assets_tile2_png[];
+extern int assets_tile2_png_len;
+extern unsigned char assets_tile3_png[];
+extern int assets_tile3_png_len;
+extern unsigned char assets_tile4_png[];
+extern int assets_tile4_png_len;
+extern unsigned char assets_tile5_png[];
+extern int assets_tile5_png_len;
+extern unsigned char assets_tile6_png[];
+extern int assets_tile6_png_len;
+extern unsigned char assets_tile7_png[];
+extern int assets_tile7_png_len;
+extern unsigned char assets_tile8_png[];
+extern int assets_tile8_png_len;
+extern unsigned char assets_player_png[];
+extern int assets_player_png_len;
+extern unsigned char assets_pickup_png[];
+extern int assets_pickup_png_len;
+
+Texture2D tile1_texture;
+Texture2D tile2_texture;
+Texture2D tile3_texture;
+Texture2D tile4_texture;
+Texture2D tile5_texture;
+Texture2D tile6_texture;
+Texture2D tile7_texture;
+Texture2D tile8_texture;
+Texture2D pickup_texture;
+Texture2D player_texture;
+
+extern unsigned char assets_bg_png[];
+extern int assets_bg_png_len;
+extern unsigned char assets_bg0_png[];
+extern int assets_bg0_png_len;
+extern unsigned char assets_bg1_png[];
+extern int assets_bg1_png_len;
+extern unsigned char assets_title_ogg[];
+extern int assets_title_ogg_len;
+
+Texture2D bg_texture;
+Texture2D bg0_texture;
+Texture2D bg1_texture;
+
+void
+load_textures (void)
+{
+  tile1_texture
+      = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
+  tile2_texture
+      = LoadTextureFromMemory (assets_tile2_png, assets_tile2_png_len);
+  tile3_texture
+      = LoadTextureFromMemory (assets_tile3_png, assets_tile3_png_len);
+  tile4_texture
+      = LoadTextureFromMemory (assets_tile4_png, assets_tile4_png_len);
+  tile5_texture
+      = LoadTextureFromMemory (assets_tile5_png, assets_tile5_png_len);
+  tile6_texture
+      = LoadTextureFromMemory (assets_tile6_png, assets_tile6_png_len);
+  tile7_texture
+      = LoadTextureFromMemory (assets_tile7_png, assets_tile7_png_len);
+  tile8_texture
+      = LoadTextureFromMemory (assets_tile8_png, assets_tile8_png_len);
+  player_texture
+      = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
+  pickup_texture
+      = LoadTextureFromMemory (assets_pickup_png, assets_pickup_png_len);
+
+  bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
+  bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
+  bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
+
+}

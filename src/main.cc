@@ -11,27 +11,10 @@
 
 int sound_title;
 
-static Texture2D
-LoadTextureFromMemory (unsigned char *data, int length)
-{
-  Image image = LoadImageFromMemory (".png", data, length);
-  Texture2D texture = LoadTextureFromImage (image);
-  UnloadImage (image);
-  return texture;
-}
-
-extern unsigned char assets_bg_png[];
-extern int assets_bg_png_len;
-extern unsigned char assets_bg0_png[];
-extern int assets_bg0_png_len;
-extern unsigned char assets_bg1_png[];
-extern int assets_bg1_png_len;
 extern unsigned char assets_title_ogg[];
 extern int assets_title_ogg_len;
 
-Texture2D bg_texture;
-Texture2D bg0_texture;
-Texture2D bg1_texture;
+extern "C" void load_textures (void);
 
 int
 main (int argc, char **argv)
@@ -44,16 +27,13 @@ main (int argc, char **argv)
   optbus_parse ();
 
   tmui_init ();
+  load_textures ();
 
   sound_title = smix_open_ogg (assets_title_ogg, assets_title_ogg_len);
 
   session_init ();
   level_select_init ();
   title_init ();
-
-  bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
-  bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
-  bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
 
   tmui_screen_host_push (mkdelegate (title_update), mkdelegate (title_draw));
 
