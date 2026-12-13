@@ -15,7 +15,7 @@
 #include <tmuilib.h>
 #include <ui8.h>
 #include <vector>
-
+#include <assert.h>
 
 extern "C" void levels (int note);
 
@@ -92,12 +92,23 @@ int session_camera_right_bound = 0;
 
 player session_player;
 
-static std::vector<wall> S_walls;
+std::vector<wall> session_walls;
 static std::vector<bullet> S_bullets;
 static std::vector<trigger> S_triggers;
 
 static bonus S_bonus;
 static int S_has_bonus;
+
+void
+session_kill_player (void)
+{
+  if (S_timer_cond != 0)
+    return;
+  S_timer_cond = 1;
+  smix_play_sfx (sound_death_sfx);
+  S_timer = 0.3f;
+  S_timer_enable = 1;
+}
 
 extern "C" void
 session_clear (void)
@@ -116,7 +127,7 @@ session_clear (void)
   session_player.M_sx = 0;
   session_player.M_sy = 0;
 
-  S_walls.clear ();
+  session_walls.clear ();
   S_triggers.clear ();
 
   S_has_bonus = 0;
@@ -131,7 +142,7 @@ session_start (void)
   session_player.M_sx = 0;
   session_player.M_sy = 0;
 
-  S_walls = level.M_walls;
+  session_walls = level.M_walls;
   S_triggers = level.M_triggers;
 
   S_has_bonus = level.M_has_bonus;
@@ -155,7 +166,7 @@ extern "C" void
 session_reset ()
 {
   S_done = 0;
-  S_walls.clear ();
+  session_walls.clear ();
   S_bullets.clear ();
   S_triggers.clear ();
 }
@@ -264,9 +275,6 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 extern "C" void
 session_draw (void)
 {
-  if (session_levelno == 24)
-    l24_draw ();
-
   if (session_enable_camera)
     {
       session_offset_x = -flerpf (-session_offset_x, session_player.M_x - 320, 0.85);
@@ -369,13 +377,13 @@ session_draw (void)
         }
     }
 
-  for (size_t i = 0; i < S_walls.size (); ++i)
+  for (size_t i = 0; i < session_walls.size (); ++i)
     {
-      if (S_walls[i].M_derelict)
+      if (session_walls[i].M_derelict)
         continue;
 
       Texture2D texture;
-      switch (S_walls[i].M_texture)
+      switch (session_walls[i].M_texture)
         {
         case 0:
           if (style () == 1)
@@ -413,9 +421,9 @@ session_draw (void)
 
       DrawTextureTiled (
           texture,
-          S_walls[i].M_x + session_offset_x - S_walls[i].M_width / 2.f,
-          S_walls[i].M_y + session_offset_y - S_walls[i].M_height / 2.f,
-          S_walls[i].M_width, S_walls[i].M_height);
+          session_walls[i].M_x + session_offset_x - session_walls[i].M_width / 2.f,
+          session_walls[i].M_y + session_offset_y - session_walls[i].M_height / 2.f,
+          session_walls[i].M_width, session_walls[i].M_height);
     }
 
   for (size_t i = 0; i < S_bullets.size (); ++i)
@@ -431,6 +439,9 @@ session_draw (void)
                    S_bonus.M_x + session_offset_x - 10.f,
                    S_bonus.M_y + session_offset_y - 10.f, WHITE);
     }
+
+  if (session_levelno == 24)
+    l24_draw ();
 }
 
 static Vector2
@@ -508,10 +519,10 @@ collision_system_ULTRA (float sta_x, float sta_y, float sta_width,
 extern "C" void
 session_destroy_wall (int id)
 {
-  for (size_t i = 0; i < S_walls.size (); ++i)
-    if (S_walls[i].M_id == id)
+  for (size_t i = 0; i < session_walls.size (); ++i)
+    if (session_walls[i].M_id == id)
       {
-        S_walls[i].M_derelict = 1;
+        session_walls[i].M_derelict = 1;
         return;
       }
   return;
@@ -520,12 +531,12 @@ session_destroy_wall (int id)
 extern "C" void
 session_move_wall (int id, int x, int y, int speed)
 {
-  for (size_t i = 0; i < S_walls.size (); ++i)
-    if (S_walls[i].M_id == id)
+  for (size_t i = 0; i < session_walls.size (); ++i)
+    if (session_walls[i].M_id == id)
       {
-        S_walls[i].M_target_x = x;
-        S_walls[i].M_target_y = y;
-        S_walls[i].M_speed = speed;
+        session_walls[i].M_target_x = x;
+        session_walls[i].M_target_y = y;
+        session_walls[i].M_speed = speed;
         return;
       }
   return;
@@ -534,12 +545,12 @@ session_move_wall (int id, int x, int y, int speed)
 extern "C" void
 session_move_wall_rel (int id, int x, int y, int speed)
 {
-  for (size_t i = 0; i < S_walls.size (); ++i)
-    if (S_walls[i].M_id == id)
+  for (size_t i = 0; i < session_walls.size (); ++i)
+    if (session_walls[i].M_id == id)
       {
-        S_walls[i].M_target_x += x;
-        S_walls[i].M_target_y += y;
-        S_walls[i].M_speed = speed;
+        session_walls[i].M_target_x += x;
+        session_walls[i].M_target_y += y;
+        session_walls[i].M_speed = speed;
         return;
       }
   return;
@@ -548,15 +559,29 @@ session_move_wall_rel (int id, int x, int y, int speed)
 extern "C" void
 session_speed_wall (int id, int speed)
 {
-  for (size_t i = 0; i < S_walls.size (); ++i)
+  for (size_t i = 0; i < session_walls.size (); ++i)
     {
-      if (S_walls[i].M_id == id)
+      if (session_walls[i].M_id == id)
         {
-          S_walls[i].M_speed = speed;
+          session_walls[i].M_speed = speed;
           return;
         }
     }
   return;
+}
+
+extern "C" int
+session_get_wall_idx (int id)
+{
+  for (size_t i = 0; i < session_walls.size (); ++i)
+    {
+      if (session_walls[i].M_id == id)
+        {
+          return i;
+        }
+    }
+  assert (("no such wall", 0));
+  return 0;
 }
 
 extern "C" void
@@ -567,31 +592,31 @@ session_update (void)
 
   smix_stop ();
 
-  for (size_t i = 0; i < S_walls.size (); ++i)
+  for (size_t i = 0; i < session_walls.size (); ++i)
     {
-      if (fabs (S_walls[i].M_x - S_walls[i].M_target_x) < 2.f)
-        S_walls[i].M_x = S_walls[i].M_target_x;
+      if (fabs (session_walls[i].M_x - session_walls[i].M_target_x) < 2.f)
+        session_walls[i].M_x = session_walls[i].M_target_x;
 
-      if (fabs (S_walls[i].M_y - S_walls[i].M_target_y) < 2.f)
-        S_walls[i].M_y = S_walls[i].M_target_y;
+      if (fabs (session_walls[i].M_y - session_walls[i].M_target_y) < 2.f)
+        session_walls[i].M_y = session_walls[i].M_target_y;
 
-      Vector2 curpos{ S_walls[i].M_x, S_walls[i].M_y };
-      Vector2 desrpos{ S_walls[i].M_target_x, S_walls[i].M_target_y };
+      Vector2 curpos{ session_walls[i].M_x, session_walls[i].M_y };
+      Vector2 desrpos{ session_walls[i].M_target_x, session_walls[i].M_target_y };
       Vector2 delta = Vector2Subtract (desrpos, curpos);
       if (delta.x != 0.f || delta.y != 0.f)
         {
           delta = Vector2Normalize (delta);
-          delta = Vector2Scale (delta, S_walls[i].M_speed);
+          delta = Vector2Scale (delta, session_walls[i].M_speed);
           delta.x *= GetFrameTime ();
           delta.y *= GetFrameTime ();
-          delta.x = fmin (fabs (delta.x), fabs (S_walls[i].M_target_x - S_walls[i].M_x));
-          delta.y = fmin (fabs (delta.y), fabs (S_walls[i].M_target_y - S_walls[i].M_y));
+          delta.x = fmin (fabs (delta.x), fabs (session_walls[i].M_target_x - session_walls[i].M_x));
+          delta.y = fmin (fabs (delta.y), fabs (session_walls[i].M_target_y - session_walls[i].M_y));
           if (delta.x > 0)
             delta.x *= -1;
           if (delta.y > 0)
             delta.y *= -1;
-          S_walls[i].M_x += delta.x;
-          S_walls[i].M_y += delta.y;
+          session_walls[i].M_x += delta.x;
+          session_walls[i].M_y += delta.y;
         }
     }
 
@@ -676,7 +701,7 @@ session_update (void)
 
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
-  for (size_t i = 0; i < S_walls.size (); ++i)
+  for (size_t i = 0; i < session_walls.size (); ++i)
     {
       Rectangle surf;
       Rectangle wall;
@@ -686,14 +711,14 @@ session_update (void)
       surf.width = session_player.M_width;
       surf.height = 4;
 
-      wall.x = S_walls[i].M_x - S_walls[i].M_width / 2;
-      wall.y = S_walls[i].M_y - S_walls[i].M_height / 2;
-      wall.width = S_walls[i].M_width;
-      wall.height = S_walls[i].M_height;
+      wall.x = session_walls[i].M_x - session_walls[i].M_width / 2;
+      wall.y = session_walls[i].M_y - session_walls[i].M_height / 2;
+      wall.width = session_walls[i].M_width;
+      wall.height = session_walls[i].M_height;
 
       if (CheckCollisionRecs (surf, wall))
         {
-          if (!S_walls[i].M_slippery && !S_walls[i].M_derelict)
+          if (!session_walls[i].M_slippery && !session_walls[i].M_derelict)
             S_drag = 1;
           S_grounded = true;
           break;
@@ -733,12 +758,7 @@ session_update (void)
               S_timer_enable = 1;
               break;
             case TYPE_TRIGGER_DEAD:
-              if (S_timer_cond != 0)
-                break;
-              S_timer_cond = 1;
-              smix_play_sfx (sound_death_sfx);
-              S_timer = 0.3f;
-              S_timer_enable = 1;
+              session_kill_player ();
               break;
             }
         }
@@ -775,9 +795,9 @@ session_update (void)
 
       /* This loop performed quite well even in JS, so i don't care
          about it having O(n^2) time complexity or something. */
-      for (size_t j = 0; j < S_walls.size (); ++j)
+      for (size_t j = 0; j < session_walls.size (); ++j)
         {
-          if (S_walls[j].M_derelict)
+          if (session_walls[j].M_derelict)
             continue;
 
           Vector2 bullet;
@@ -785,25 +805,25 @@ session_update (void)
           bullet.x = S_bullets[i].M_x;
           bullet.y = S_bullets[i].M_y;
 
-          wall.x = S_walls[j].M_x - S_walls[j].M_width / 2;
-          wall.y = S_walls[j].M_y - S_walls[j].M_height / 2;
-          wall.width = S_walls[j].M_width;
-          wall.height = S_walls[j].M_height;
+          wall.x = session_walls[j].M_x - session_walls[j].M_width / 2;
+          wall.y = session_walls[j].M_y - session_walls[j].M_height / 2;
+          wall.width = session_walls[j].M_width;
+          wall.height = session_walls[j].M_height;
 
-          if (!S_walls[j].M_skipsbullet && CheckCollisionPointRec (bullet, wall))
+          if (!session_walls[j].M_skipsbullet && CheckCollisionPointRec (bullet, wall))
             {
-              if (S_walls[j].M_breakable == 1)
+              if (session_walls[j].M_breakable == 1)
                 {
-                  S_walls[j].M_derelict = 1;
+                  session_walls[j].M_derelict = 1;
                 }
 
-              if (!hit && S_walls[j].M_button)
+              if (!hit && session_walls[j].M_button)
                 {
                   session_speed_wall (1, 400);
-                  S_walls[j].M_texture = 5;
+                  session_walls[j].M_texture = 5;
                 }
 
-              if (!hit && !S_walls[j].M_nobj && !session_nobj)
+              if (!hit && !session_walls[j].M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
                   float x = session_player.M_x - S_bullets[i].M_x;
@@ -843,9 +863,9 @@ session_update (void)
 
   /* Checking if player and wall will intersect on the next frame.  This is
      the easiest collision system that i know, and also the jankiest. */
-  for (size_t i = 0; i < S_walls.size (); ++i)
+  for (size_t i = 0; i < session_walls.size (); ++i)
     {
-      if (S_walls[i].M_derelict)
+      if (session_walls[i].M_derelict)
         {
           continue;
         }
@@ -853,8 +873,8 @@ session_update (void)
       float colx = 0.f;
       float coly = 0.f;
 
-      collision_system_ULTRA (S_walls[i].M_x, S_walls[i].M_y,
-                              S_walls[i].M_width, S_walls[i].M_height,
+      collision_system_ULTRA (session_walls[i].M_x, session_walls[i].M_y,
+                              session_walls[i].M_width, session_walls[i].M_height,
                               session_player.M_x, session_player.M_y, 20, 20,
                               session_player.M_dx, session_player.M_dy, &colx, &coly);
 
@@ -880,6 +900,8 @@ session_update (void)
 
   session_player.M_y += session_player.M_dy;
   session_player.M_dy = 0;
+
+
 }
 
 extern "C" void

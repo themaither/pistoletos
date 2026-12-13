@@ -34,6 +34,7 @@ void session_clear (void);
 void session_destroy_wall (int id);
 void session_move_wall (int id, int x, int y, int speed);
 void session_move_wall_rel (int id, int dx, int dy, int speed);
+void session_kill_player (void);
 
 #ifdef __cplusplus
 }
