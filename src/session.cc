@@ -54,6 +54,8 @@ extern unsigned char assets_tile6_png[];
 extern int assets_tile6_png_len;
 extern unsigned char assets_tile7_png[];
 extern int assets_tile7_png_len;
+extern unsigned char assets_tile8_png[];
+extern int assets_tile8_png_len;
 extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
 extern unsigned char assets_pickup_png[];
@@ -66,6 +68,7 @@ static Texture2D S_tile4_texture;
 static Texture2D S_tile5_texture;
 static Texture2D S_tile6_texture;
 static Texture2D S_tile7_texture;
+static Texture2D S_tile8_texture;
 static Texture2D S_pickup_texture;
 static Texture2D S_player_texture;
 
@@ -77,6 +80,15 @@ float session_offset_x = 0;
 float session_offset_y = 0;
 int session_enable_camera = 0;
 int session_nobj = 0;
+
+static int
+style ()
+{
+  if (session_levelno >= 16 && session_levelno < 21)
+    return 1;
+
+  return 0;
+}
 
 enum
 {
@@ -253,6 +265,8 @@ session_init ()
       = LoadTextureFromMemory (assets_tile6_png, assets_tile6_png_len);
   S_tile7_texture
       = LoadTextureFromMemory (assets_tile7_png, assets_tile7_png_len);
+  S_tile8_texture
+      = LoadTextureFromMemory (assets_tile8_png, assets_tile8_png_len);
   S_player_texture
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
   S_pickup_texture
@@ -329,7 +343,7 @@ session_draw (void)
         }
     }
 
-  if (session_levelno >= 16)
+  if (style () == 1)
     {
       DrawTexture (bg1_texture, 0, 0, WHITE);
     }
@@ -413,7 +427,14 @@ session_draw (void)
       switch (S_walls[i].M_texture)
         {
         case 0:
-          texture = S_tile1_texture;
+          if (style () == 1)
+            {
+              texture = S_tile8_texture;
+            }
+          else
+            {
+              texture = S_tile1_texture;
+            }
           break;
         case 1:
           texture = S_tile2_texture;
