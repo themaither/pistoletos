@@ -15,6 +15,10 @@ extern float session_offset_y;
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_mwall = 0;
+static int S_sentinel1 = 0;
+static int S_sentinel2 = 0;
+static int S_sentinel3 = 0;
+static int S_sentinel4 = 0;
 
 extern "C" int session_get_wall_idx (int id);
 
@@ -24,16 +28,21 @@ extern "C"
 void
 l24_start (void)
 {
+  session_camera_offset_y = -100;
   S_sta = 0;
   S_mwall = session_get_wall_idx (1);
+  S_sentinel1 = session_get_wall_idx (4);
+  S_sentinel2 = session_get_wall_idx (5);
+  S_sentinel3 = session_get_wall_idx (6);
+  S_sentinel4 = session_get_wall_idx (7);
 }
 
-Rectangle trigger;
 
 void
 l24_update (void)
 {
   Rectangle player;
+  Rectangle trigger;
 
   trigger.x = session_walls[S_mwall].M_x - session_walls[S_mwall].M_width / 2;
   trigger.y = session_walls[S_mwall].M_y - session_walls[S_mwall].M_height / 2 + 5.f;
@@ -52,7 +61,7 @@ l24_update (void)
 
   if (S_sta == 0 && session_player.M_x >= 400)
     {
-      ++S_sta;
+      S_sta += 3; //TODO: ++
       session_move_wall_rel (3, 0, -60, 200);
     }
 
@@ -72,14 +81,45 @@ l24_update (void)
 
   if (S_sta == 3)
     {
-      session_move_wall_rel (1, 0, -200, 100);
+      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel1].M_y)
+        ++S_sta;
+
+      session_move_wall_rel (1, 0, -10, 100);
+    }
+
+  if (S_sta == 4)
+    {
+      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel2].M_y)
+        ++S_sta;
+
+      session_move_wall_rel (1, 0, -10, 30);
+    }
+
+  if (S_sta == 5)
+    {
+      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel3].M_y)
+        ++S_sta;
+
+      session_move_wall_rel (1, 0, -10, 400);
+    }
+
+  if (S_sta == 6)
+    {
+      session_move_wall_rel (1, 0, -10, 80);
+
+      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel4].M_y)
+        ++S_sta;
+    }
+
+  if (S_sta == 7)
+    {
+      session_move_wall_rel (1, 0, 0, 0);
     }
 }
 
 void
 l24_draw (void)
 {
-  DrawRectangle (trigger.x + session_offset_x, trigger.y + session_offset_y, trigger.width, trigger.height, RED);
 }
 
 }

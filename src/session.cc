@@ -57,6 +57,10 @@ int session_levelno = 0;
 
 float session_offset_x = 0;
 float session_offset_y = 0;
+
+float session_camera_offset_x = 0;
+float session_camera_offset_y = 0;
+
 int session_enable_camera = 0;
 int session_nobj = 0;
 
@@ -169,6 +173,8 @@ session_reset ()
   session_walls.clear ();
   S_bullets.clear ();
   S_triggers.clear ();
+  session_camera_offset_x = 0;
+  session_camera_offset_y = 0;
 }
 
 static void
@@ -277,8 +283,8 @@ session_draw (void)
 {
   if (session_enable_camera)
     {
-      session_offset_x = -flerpf (-session_offset_x, session_player.M_x - 320, 0.85);
-      session_offset_y = -flerpf (-session_offset_y, session_player.M_y - 200, 0.85);
+      session_offset_x = -flerpf (-session_offset_x, (session_player.M_x - 320 + session_camera_offset_x), 0.85);
+      session_offset_y = -flerpf (-session_offset_y, (session_player.M_y - 200 + session_camera_offset_y), 0.85);
 
       if (session_camera_bounds & LEFT)
         {

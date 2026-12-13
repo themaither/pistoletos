@@ -12,6 +12,8 @@ extern "C"
 extern int session_switch_to_next;
 extern int session_next_level;
 extern int session_levelno;
+extern float session_camera_offset_x;
+extern float session_camera_offset_y;
 
 void session_init (void);
 void session_draw (void);
