@@ -131,6 +131,23 @@ l25_update (void)
           ++S_sco;
           shoot3 (0, 500, 80);
         }
+
+      if (S_sco == 1 && S_timer > 1.0f)
+        {
+          ++S_sco;
+          shoot3 (3, 320, 120);
+        }
+
+      if (S_timer > 2.5f)
+        {
+          S_timer = 0;
+          S_sco = 0;
+          ++S_sta;
+        }
+    }
+
+  if (S_sta == 3)
+    {
     }
 }
 
