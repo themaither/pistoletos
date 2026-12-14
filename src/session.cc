@@ -36,6 +36,7 @@ static int S_note;
 
 extern "C" Texture2D bg0_texture;
 extern "C" Texture2D bg1_texture;
+extern "C" Texture2D bg2_texture;
 extern "C" Texture2D tile1_texture;
 extern "C" Texture2D tile2_texture;
 extern "C" Texture2D tile3_texture;
@@ -311,6 +312,10 @@ session_draw (void)
   if (style () == 1)
     {
       DrawTexture (bg1_texture, 0, 0, WHITE);
+    }
+  else if (style () == 2)
+    {
+      DrawTexture (bg2_texture, 0, 0, WHITE);
     }
   else
     {
