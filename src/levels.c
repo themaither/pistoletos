@@ -127,6 +127,11 @@ levels (int note)
       break;
     case 24:
 #include <levels/l24.lvl.h>
+      session_switch_to_next = 1;
+      session_next_level = 25;
+      break;
+    case 25:
+#include <levels/l25.lvl.h>
       break;
     }
 }
