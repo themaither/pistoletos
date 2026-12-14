@@ -26,9 +26,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="pt"
      showgrid="true"
-     inkscape:zoom="0.77147867"
-     inkscape:cx="9.0734848"
-     inkscape:cy="-7105.1867"
+     inkscape:zoom="0.2727589"
+     inkscape:cx="916.56038"
+     inkscape:cy="-7667.9441"
      inkscape:window-width="1920"
      inkscape:window-height="1052"
      inkscape:window-x="0"
@@ -693,40 +693,19 @@ id 3</desc>
        x="240"
        y="-5180" />
     <rect
-       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:3.81137;paint-order:markers stroke fill"
        id="rect71"
        width="40"
-       height="920"
+       height="1579.9998"
        x="0"
-       y="-6180" />
+       y="-6839.9995" />
     <rect
-       style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
+       style="fill:#000000;stroke-width:3.81137;paint-order:markers stroke fill"
        id="rect72"
        width="40"
-       height="920"
+       height="1579.9998"
        x="600"
-       y="-6180" />
-    <rect
-       style="fill:#000000;stroke-width:2.37466;paint-order:markers stroke fill"
-       id="rect73"
-       width="79.999992"
-       height="20"
-       x="100"
-       y="-5640" />
-    <rect
-       style="fill:#000000;stroke-width:2.37466;paint-order:markers stroke fill"
-       id="rect73-3"
-       width="79.999992"
-       height="20"
-       x="280"
-       y="-5640" />
-    <rect
-       style="fill:#000000;stroke-width:2.37466;paint-order:markers stroke fill"
-       id="rect73-6"
-       width="79.999992"
-       height="20"
-       x="460"
-       y="-5640" />
+       y="-6839.9995" />
     <rect
        style="fill:#000000;stroke-width:2.90835;paint-order:markers stroke fill"
        id="rect74"
@@ -747,5 +726,12 @@ id 3</desc>
       <desc
          id="desc74-5">id 7</desc>
     </rect>
+    <rect
+       style="fill:#00ff00;stroke-width:3.80794;paint-order:markers stroke fill"
+       id="rect22"
+       width="560"
+       height="960.00012"
+       x="39.999992"
+       y="-6839.9995" />
   </g>
 </svg>

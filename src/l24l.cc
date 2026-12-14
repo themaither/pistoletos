@@ -61,7 +61,7 @@ l24_update (void)
 
   if (S_sta == 0 && session_player.M_x >= 400)
     {
-      S_sta += 3; //TODO: ++
+      ++S_sta;
       session_move_wall_rel (3, 0, -60, 200);
     }
 
@@ -105,15 +105,10 @@ l24_update (void)
 
   if (S_sta == 6)
     {
-      session_move_wall_rel (1, 0, -10, 80);
+      session_move_wall_rel (1, 0, -10, 500);
+      S_timer = 1.3f;
 
-      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel4].M_y)
-        ++S_sta;
-    }
-
-  if (S_sta == 7)
-    {
-      session_move_wall_rel (1, 0, 0, 0);
+      session_camera_offset_y += 500 * GetFrameTime ();
     }
 }
 
