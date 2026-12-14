@@ -54,11 +54,17 @@ extern unsigned char assets_bg1_png[];
 extern int assets_bg1_png_len;
 extern unsigned char assets_bg2_png[];
 extern int assets_bg2_png_len;
+extern unsigned char assets_bg3_png[];
+extern int assets_bg3_png_len;
+extern unsigned char assets_bg4_png[];
+extern int assets_bg4_png_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
 Texture2D bg1_texture;
 Texture2D bg2_texture;
+Texture2D bg3_texture;
+Texture2D bg4_texture;
 
 void
 load_textures (void)
@@ -90,4 +96,6 @@ load_textures (void)
   bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
   bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
   bg2_texture = LoadTextureFromMemory (assets_bg2_png, assets_bg2_png_len);
+  bg3_texture = LoadTextureFromMemory (assets_bg3_png, assets_bg3_png_len);
+  bg4_texture = LoadTextureFromMemory (assets_bg4_png, assets_bg4_png_len);
 }

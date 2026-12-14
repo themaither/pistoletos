@@ -309,18 +309,24 @@ session_draw (void)
         }
     }
 
-  if (style () == 1)
+  if (session_levelno != 24)
     {
-      DrawTexture (bg1_texture, 0, 0, WHITE);
+      if (style () == 1)
+        {
+          DrawTexture (bg1_texture, 0, 0, WHITE);
+        }
+      else if (style () == 2)
+        {
+          DrawTexture (bg2_texture, 0, 0, WHITE);
+        }
+      else
+        {
+          DrawTexture (bg0_texture, 0, 0, WHITE);
+        }
     }
-  else if (style () == 2)
-    {
-      DrawTexture (bg2_texture, 0, 0, WHITE);
-    }
-  else
-    {
-      DrawTexture (bg0_texture, 0, 0, WHITE);
-    }
+
+  if (session_levelno == 24)
+    l24_draw ();
 
   static int S_last_horiz = 1;
 
@@ -451,8 +457,6 @@ session_draw (void)
                    S_bonus.M_y + session_offset_y - 10.f, WHITE);
     }
 
-  if (session_levelno == 24)
-    l24_draw ();
 }
 
 static Vector2

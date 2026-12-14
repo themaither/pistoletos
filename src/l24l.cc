@@ -12,6 +12,9 @@ extern std::vector<wall> session_walls;
 extern float session_offset_x;
 extern float session_offset_y;
 
+extern Texture2D bg3_texture;
+extern Texture2D bg4_texture;
+
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_mwall = 0;
@@ -115,6 +118,11 @@ l24_update (void)
 void
 l24_draw (void)
 {
+  DrawTexture (bg3_texture, 0, session_offset_y / 4, WHITE);
+  DrawTexture (bg3_texture, 0, session_offset_y / 4 - 400, WHITE);
+  DrawTexture (bg3_texture, 0, session_offset_y / 4 - 400 * 2, WHITE);
+  DrawTexture (bg3_texture, 0, session_offset_y / 4 - 400 * 3, WHITE);
+  DrawTexture (bg4_texture, 0, session_offset_y / 4 - 400 * 4, WHITE);
 }
 
 }
