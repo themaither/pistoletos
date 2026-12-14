@@ -78,7 +78,6 @@ shoot3 (int i, int x, int y)
 void
 snowball_attack_pre_right_update (void)
 {
-  S_timer += GetFrameTime ();
   if (S_timer >= 2.f)
     {
       S_timer = 0;
@@ -95,7 +94,6 @@ snowball_attack_pre_right_draw (void)
 void
 snowball_attack_right_update (void)
 {
-  S_timer += GetFrameTime ();
   if (S_sco == 0 && S_timer > 0.5f)
     {
       ++S_sco;
@@ -125,7 +123,6 @@ snowball_attack_right_draw (void)
 void
 snowball_attack_left_update (void)
 {
-  S_timer += GetFrameTime ();
   if (S_sco == 0 && S_timer > 0.5f)
     {
       ++S_sco;
@@ -180,9 +177,10 @@ l25_update (void)
         }
     }
 
+  S_timer += GetFrameTime ();
+
   if (S_sta == 0)
     {
-      S_timer += GetFrameTime ();
       if (S_timer >= 1.f)
         {
           S_timer = 0;
@@ -203,6 +201,11 @@ l25_update (void)
   if (S_sta == 3)
     {
       snowball_attack_left_update ();
+    }
+
+  if (S_sta == 4)
+    {
+
     }
 }
 
