@@ -40,22 +40,30 @@ l24_start (void)
   S_sentinel4 = session_get_wall_idx (7);
 }
 
+static Rectangle
+rect2Rect (int x1, int y1, int width1, int height1)
+{
+  Rectangle trigger;
+
+  trigger.x = x1 - width1 / 2;
+  trigger.y = y1 - height1 / 2;
+  trigger.width = width1;
+  trigger.height = height1;
+
+  return trigger;
+}
 
 void
 l24_update (void)
 {
-  Rectangle player;
-  Rectangle trigger;
+  Rectangle player = rect2Rect (session_player.M_x,
+                                session_player.M_y,
+                                20, 20);
 
-  trigger.x = session_walls[S_mwall].M_x - session_walls[S_mwall].M_width / 2;
-  trigger.y = session_walls[S_mwall].M_y - session_walls[S_mwall].M_height / 2 + 5.f;
-  trigger.width = session_walls[S_mwall].M_width;
-  trigger.height = session_walls[S_mwall].M_height;
-
-  player.x = session_player.M_x - 10;
-  player.y = session_player.M_y - 10;
-  player.width = 20;
-  player.height = 20;
+  Rectangle trigger = rect2Rect (session_walls[S_mwall].M_x,
+                                 session_walls[S_mwall].M_y,
+                                 session_walls[S_mwall].M_width,
+                                 session_walls[S_mwall].M_height);
 
   if (CheckCollisionRecs (trigger, player))
     {

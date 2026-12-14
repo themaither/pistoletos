@@ -69,6 +69,10 @@ extern "C" void l24_start (void);
 extern "C" void l24_update (void);
 extern "C" void l24_draw (void);
 
+extern "C" void l25_start (void);
+extern "C" void l25_update (void);
+extern "C" void l25_draw (void);
+
 static int
 style ()
 {
@@ -165,6 +169,9 @@ session_start (void)
 
   if (session_levelno == 24)
     l24_start ();
+
+  if (session_levelno == 25)
+    l25_start ();
 }
 
 extern "C" void
@@ -309,7 +316,7 @@ session_draw (void)
         }
     }
 
-  if (session_levelno != 24)
+  if (session_levelno != 24 && session_levelno != 25)
     {
       if (style () == 1)
         {
@@ -327,6 +334,9 @@ session_draw (void)
 
   if (session_levelno == 24)
     l24_draw ();
+
+  if (session_levelno == 25)
+    l25_draw ();
 
   static int S_last_horiz = 1;
 
@@ -604,6 +614,9 @@ session_update (void)
 {
   if (session_levelno == 24)
     l24_update ();
+
+  if (session_levelno == 25)
+    l25_update ();
 
   smix_stop ();
 
