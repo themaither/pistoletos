@@ -7,12 +7,12 @@
 #include <raylib.h>
 
 static Rectangle
-rect2Rect (int x1, int y1, int width1, int height1)
+rect2Rect (float x1, float y1, float width1, float height1)
 {
   Rectangle trigger;
 
-  trigger.x = x1 - width1 / 2;
-  trigger.y = y1 - height1 / 2;
+  trigger.x = x1 - width1 / 2.f;
+  trigger.y = y1 - height1 / 2.f;
   trigger.width = width1;
   trigger.height = height1;
 
@@ -21,10 +21,13 @@ rect2Rect (int x1, int y1, int width1, int height1)
 
 extern player session_player;
 extern std::vector<wall> session_walls;
+extern std::vector<bullet> session_bullets;
 
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_sco = 0;
+
+static int S_bosshp = 100;
 
 extern "C" int session_get_wall_idx (int id);
 
@@ -44,8 +47,8 @@ extern "C"
 void
 l25_start (void)
 {
-  S_sco = 0;
   S_sta = 0;
+  S_sco = 0;
   S_timer = 0.f;
   for (size_t i = 0; i < 50; ++i)
     {
@@ -75,7 +78,7 @@ shoot3 (int i, int x, int y)
   S_snowballs[i + 2].M_active = 1;
 }
 
-void
+static void
 snowball_attack_pre_right_update (void)
 {
   if (S_timer >= 2.f)
@@ -85,13 +88,13 @@ snowball_attack_pre_right_update (void)
     }
 }
 
-void
+static void
 snowball_attack_pre_right_draw (void)
 {
   DrawRectangle (-80 + S_timer * 400, 20 + S_timer * 10, 60, 20, BLACK);
 }
 
-void
+static void
 snowball_attack_right_update (void)
 {
   if (S_sco == 0 && S_timer > 0.5f)
@@ -114,13 +117,13 @@ snowball_attack_right_update (void)
     }
 }
 
-void
+static void
 snowball_attack_right_draw (void)
 {
   DrawRectangle (640 - S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
 }
 
-void
+static void
 snowball_attack_left_update (void)
 {
   if (S_sco == 0 && S_timer > 0.5f)
@@ -143,10 +146,39 @@ snowball_attack_left_update (void)
     }
 }
 
-void
+static void
 snowball_attack_left_draw (void)
 {
   DrawRectangle (-300 + S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
+}
+
+static void
+sled_update (float x, float y, float width, float height)
+{
+  Rectangle player = rect2Rect (session_player.M_x,
+                                session_player.M_y,
+                                20, 20);
+
+  Rectangle sled = Rectangle{ x, y, width, height };
+
+  if (CheckCollisionRecs (player, sled))
+    {
+      session_kill_player ();
+    }
+
+  for (size_t i = 0; i < session_bullets.size (); ++i)
+    {
+      Rectangle bullet = rect2Rect (session_bullets[i].M_x,
+                                    session_bullets[i].M_y,
+                                    10, 10);
+
+      if (CheckCollisionRecs (bullet, sled))
+        {
+          std::iter_swap (session_bullets.begin () + i, session_bullets.end () - 1);
+          session_bullets.resize (session_bullets.size () - 1);
+          --S_bosshp;
+        }
+    }
 }
 
 void
@@ -205,7 +237,14 @@ l25_update (void)
 
   if (S_sta == 4)
     {
+      if (-100 + 300 * S_timer >= 180)
+        ++S_sta;
+      sled_update (420, -100 + 300 * S_timer, 160, 100);
+    }
 
+  if (S_sta == 5)
+    {
+      sled_update (420, 180, 160, 100);
     }
 }
 
@@ -235,6 +274,16 @@ l25_draw (void)
   if (S_sta == 3)
     {
       snowball_attack_left_draw ();
+    }
+
+  if (S_sta == 4)
+    {
+      DrawRectangle (420, -100 + 300 * S_timer, 160, 100, BLACK);
+    }
+
+  if (S_sta == 5)
+    {
+      DrawRectangle (420, 180, 160, 100, BLACK);
     }
 }
 

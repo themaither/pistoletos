@@ -102,7 +102,7 @@ int session_camera_right_bound = 0;
 player session_player;
 
 std::vector<wall> session_walls;
-static std::vector<bullet> S_bullets;
+std::vector<bullet> session_bullets;
 static std::vector<trigger> S_triggers;
 
 static bonus S_bonus;
@@ -179,7 +179,7 @@ session_reset ()
 {
   S_done = 0;
   session_walls.clear ();
-  S_bullets.clear ();
+  session_bullets.clear ();
   S_triggers.clear ();
   session_camera_offset_x = 0;
   session_camera_offset_y = 0;
@@ -453,10 +453,10 @@ session_draw (void)
           session_walls[i].M_width, session_walls[i].M_height);
     }
 
-  for (size_t i = 0; i < S_bullets.size (); ++i)
+  for (size_t i = 0; i < session_bullets.size (); ++i)
     {
-      DrawRectangle (S_bullets[i].M_x + session_offset_x - 2.5f,
-                     S_bullets[i].M_y + session_offset_y - 2.5f, 5.f, 5.f,
+      DrawRectangle (session_bullets[i].M_x + session_offset_x - 2.5f,
+                     session_bullets[i].M_y + session_offset_y - 2.5f, 5.f, 5.f,
                      YELLOW);
     }
 
@@ -720,7 +720,7 @@ session_update (void)
           b.M_y = session_player.M_y;
           b.M_sx = S_horizontal;
 
-          S_bullets.push_back (b);
+          session_bullets.push_back (b);
         }
     }
 
@@ -815,9 +815,9 @@ session_update (void)
         }
     }
 
-  for (size_t i = 0; i < S_bullets.size (); ++i)
+  for (size_t i = 0; i < session_bullets.size (); ++i)
     {
-      S_bullets[i].M_x += S_bullets[i].M_sx * 500 * GetFrameTime ();
+      session_bullets[i].M_x += session_bullets[i].M_sx * 500 * GetFrameTime ();
 
       int hit = 0;
 
@@ -830,8 +830,8 @@ session_update (void)
 
           Vector2 bullet;
           Rectangle wall;
-          bullet.x = S_bullets[i].M_x;
-          bullet.y = S_bullets[i].M_y;
+          bullet.x = session_bullets[i].M_x;
+          bullet.y = session_bullets[i].M_y;
 
           wall.x = session_walls[j].M_x - session_walls[j].M_width / 2;
           wall.y = session_walls[j].M_y - session_walls[j].M_height / 2;
@@ -854,18 +854,18 @@ session_update (void)
               if (!hit && !session_walls[j].M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
-                  float x = session_player.M_x - S_bullets[i].M_x;
-                  float y = session_player.M_y - S_bullets[i].M_y;
+                  float x = session_player.M_x - session_bullets[i].M_x;
+                  float y = session_player.M_y - session_bullets[i].M_y;
                   float distsqr = x * x + y * y;
                   float norm = (2750.f / (1.f + distsqr)) / 10.f;
 
                   if (x * x + y * y <= 2750.f)
                     {
-                      if (S_bullets[i].M_x < session_player.M_x)
+                      if (session_bullets[i].M_x < session_player.M_x)
                         {
                           session_player.M_sx += 220.f * norm;
                         }
-                      else if (S_bullets[i].M_x > session_player.M_x)
+                      else if (session_bullets[i].M_x > session_player.M_x)
                         {
                           session_player.M_sx += -220.f * norm;
                         }
@@ -873,8 +873,8 @@ session_update (void)
                   hit = 1;
                 }
 
-              std::iter_swap (S_bullets.begin () + i, S_bullets.end () - 1);
-              S_bullets.resize (S_bullets.size () - 1);
+              std::iter_swap (session_bullets.begin () + i, session_bullets.end () - 1);
+              session_bullets.resize (session_bullets.size () - 1);
 
               break;
             }
