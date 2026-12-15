@@ -30,7 +30,11 @@ static int S_ax_sta = 0;
 static const int S_maxbosshp = 50;
 static int S_bosshp = 0;
 
-static snowball S_snowballs[50];
+enum {
+  SNOWBALLS_COUNT = 60
+};
+
+static snowball S_snowballs[SNOWBALLS_COUNT];
 
 static Rectangle
 rect2Rect (float x1, float y1, float width1, float height1)
@@ -139,9 +143,16 @@ shoothp (int i, int x, int y)
 }
 
 static void
-shoot5_pro (int i, int x, int y)
+shoothp2 (int i, int x, int y)
 {
-  shoot5 (i, x, y);
+  if (S_bosshp > 40)
+    return;
+
+  if (S_bosshp > 20)
+    return shoot3 (i, x, y);
+
+  if (S_bosshp > 0)
+    return shoot54_pro (i, x, y);
 }
 
 static void
@@ -187,7 +198,7 @@ l25_start (void)
   S_sco = 0;
   S_timer = 0.f;
   S_bosshp = S_maxbosshp;
-  for (size_t i = 0; i < 50; ++i)
+  for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
     }
@@ -196,7 +207,7 @@ l25_start (void)
 void
 l25_update (void)
 {
-  for (size_t i = 0; i < 50; ++i)
+  for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)
         {
@@ -261,7 +272,7 @@ l25_draw (void)
 {
   ClearBackground (DARKBLUE);
 
-  for (size_t i = 0; i < 50; ++i)
+  for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)
         {
