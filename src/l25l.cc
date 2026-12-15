@@ -161,6 +161,11 @@ l25_update (void)
     {
       sled_land_right_update ();
     }
+
+  if (S_sta == 3)
+    {
+      snowball_attack_lr_update ();
+    }
 }
 
 void
@@ -184,6 +189,11 @@ l25_draw (void)
   if (S_sta == 2)
     {
       sled_land_right_draw ();
+    }
+
+  if (S_sta == 3)
+    {
+      snowball_attack_lr_draw ();
     }
 }
 
