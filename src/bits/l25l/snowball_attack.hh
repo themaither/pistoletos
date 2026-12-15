@@ -11,7 +11,7 @@ snowball_attack_pre_right_update (void)
 static void
 snowball_attack_pre_right_draw (void)
 {
-  DrawRectangle (-80 + S_timer * 400, 20 + S_timer * 10, 60, 20, BLACK);
+  DrawRectangle (-80 + S_timer * 400, 20 + S_timer * 10 + 50, 60, 20, BLACK);
 }
 
 static void
@@ -27,7 +27,7 @@ snowball_attack_pre_left_update (void)
 static void
 snowball_attack_pre_left_draw (void)
 {
-  DrawRectangle (640 - S_timer * 400, 20 + S_timer * 10, 60, 20, BLACK);
+  DrawRectangle (640 - S_timer * 400, 20 + S_timer * 10 + 50, 60, 20, BLACK);
 }
 
 static void

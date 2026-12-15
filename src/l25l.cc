@@ -27,7 +27,8 @@ static float S_timer = 0.f;
 static int S_sco = 0;
 static int S_ax_sta = 0;
 
-static int S_bosshp = 100;
+static const int S_maxbosshp = 50;
+static int S_bosshp = 0;
 
 static snowball S_snowballs[50];
 
@@ -109,6 +110,7 @@ l25_start (void)
   S_sta = 0;
   S_sco = 0;
   S_timer = 0.f;
+  S_bosshp = S_maxbosshp;
   for (size_t i = 0; i < 50; ++i)
     {
       S_snowballs[i].M_active = 0;
@@ -210,6 +212,9 @@ l25_draw (void)
     {
       sled_land_left_draw ();
     }
+
+  DrawText ("Boss:", 10, 10, 30, WHITE);
+  DrawRectangle (100, 10, (640 - 120) * S_bosshp / S_maxbosshp, 30, RED);
 }
 
 } /* extern "C" */
