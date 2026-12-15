@@ -26,6 +26,7 @@ extern std::vector<bullet> session_bullets;
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_sco = 0;
+static int S_land_sta = 0;
 
 static int S_bosshp = 100;
 
@@ -47,6 +48,7 @@ extern "C"
 void
 l25_start (void)
 {
+  S_land_sta = 0;
   S_sta = 4;
   S_sco = 0;
   S_timer = 0.f;
@@ -181,6 +183,7 @@ sled_update (float x, float y, float width, float height)
     }
 }
 
+
 void
 l25_update (void)
 {
@@ -235,30 +238,34 @@ l25_update (void)
       snowball_attack_left_update ();
     }
 
-  if (S_sta == 4)
+    if (S_sta == 4)
     {
-      if (-100 + 300 * S_timer >= 180)
-        ++S_sta;
-      sled_update (420, -100 + 300 * S_timer, 160, 100);
-    }
-
-  if (S_sta == 5)
-    {
-      sled_update (420, 180, 160, 100);
-      if (S_timer >= 3.f)
+      if (S_land_sta == 0)
         {
-          S_timer = 0;
-          ++S_sta;
+          if (-100 + 300 * S_timer >= 180)
+            ++S_land_sta;
+          sled_update (420, -100 + 300 * S_timer, 160, 100);
         }
-    }
 
-  if (S_sta == 6)
-    {
-      sled_update (420, 180 - 300 * S_timer, 160, 100);
-      if (S_timer >= 1.f)
+      if (S_land_sta == 1)
         {
-          S_timer = 0;
-          ++S_sta;
+          sled_update (420, 180, 160, 100);
+          if (S_timer >= 3.f)
+            {
+              S_timer = 0;
+              ++S_land_sta;
+            }
+        }
+
+      if (S_land_sta == 2)
+        {
+          sled_update (420, 180 - 300 * S_timer, 160, 100);
+          if (S_timer >= 1.f)
+            {
+              S_timer = 0;
+              S_land_sta = 0;
+              ++S_sta;
+            }
         }
     }
 }
@@ -292,19 +299,22 @@ l25_draw (void)
     }
 
   if (S_sta == 4)
-    {
-      DrawRectangle (420, -100 + 300 * S_timer, 160, 100, BLACK);
-    }
+  {
+    if (S_land_sta == 0)
+      {
+        DrawRectangle (420, -100 + 300 * S_timer, 160, 100, BLACK);
+      }
 
-  if (S_sta == 5)
-    {
-      DrawRectangle (420, 180, 160, 100, BLACK);
-    }
+    if (S_land_sta == 1)
+      {
+        DrawRectangle (420, 180, 160, 100, BLACK);
+      }
 
-  if (S_sta == 6)
-    {
-      DrawRectangle (420, 180 - 300 * S_timer, 160, 100, BLACK);
-    }
+    if (S_land_sta == 2)
+      {
+        DrawRectangle (420, 180 - 300 * S_timer, 160, 100, BLACK);
+      }
+  }
 }
 
 } /* extern "C" */
