@@ -45,28 +45,104 @@ rect2Rect (float x1, float y1, float width1, float height1)
   return trigger;
 }
 
+static float S_vel = 250.f;
+
 static void
 shoot3 (int i, int x, int y)
 {
   S_snowballs[i + 0].M_x = x;
   S_snowballs[i + 0].M_y = y;
   S_snowballs[i + 0].M_sx = 0.f;
-  S_snowballs[i + 0].M_sy = 250.f;
+  S_snowballs[i + 0].M_sy = S_vel;
   S_snowballs[i + 0].M_active = 1;
 
   S_snowballs[i + 1].M_x = x + 20;
   S_snowballs[i + 1].M_y = y;
   S_snowballs[i + 1].M_sx = 40.f;
-  S_snowballs[i + 1].M_sy = 250.f;
+  S_snowballs[i + 1].M_sy = S_vel;
   S_snowballs[i + 1].M_active = 1;
 
   S_snowballs[i + 2].M_x = x - 20;
   S_snowballs[i + 2].M_y = y;
   S_snowballs[i + 2].M_sx = -40.f;
-  S_snowballs[i + 2].M_sy = 250.f;
+  S_snowballs[i + 2].M_sy = S_vel;
   S_snowballs[i + 2].M_active = 1;
 }
 
+static void
+shoot5 (int i, int x, int y)
+{
+  shoot3 (i, x, y);
+
+  S_snowballs[i + 3].M_x = x - 40;
+  S_snowballs[i + 3].M_y = y;
+  S_snowballs[i + 3].M_sx = -80.f;
+  S_snowballs[i + 3].M_sy = S_vel;
+  S_snowballs[i + 3].M_active = 1;
+
+  S_snowballs[i + 4].M_x = x + 40;
+  S_snowballs[i + 4].M_y = y;
+  S_snowballs[i + 4].M_sx = 80.f;
+  S_snowballs[i + 4].M_sy = S_vel;
+  S_snowballs[i + 4].M_active = 1;
+}
+
+
+static void
+shoot4 (int i, int x, int y)
+{
+  S_snowballs[i + 0].M_x = x + 10;
+  S_snowballs[i + 0].M_y = y;
+  S_snowballs[i + 0].M_sx = 20.f;
+  S_snowballs[i + 0].M_sy = S_vel;
+  S_snowballs[i + 0].M_active = 1;
+
+  S_snowballs[i + 1].M_x = x - 10;
+  S_snowballs[i + 1].M_y = y;
+  S_snowballs[i + 1].M_sx = -20.f;
+  S_snowballs[i + 1].M_sy = S_vel;
+  S_snowballs[i + 1].M_active = 1;
+
+  S_snowballs[i + 2].M_x = x + 30;
+  S_snowballs[i + 2].M_y = y;
+  S_snowballs[i + 2].M_sx = 60.f;
+  S_snowballs[i + 2].M_sy = S_vel;
+  S_snowballs[i + 2].M_active = 1;
+
+  S_snowballs[i + 3].M_x = x - 30;
+  S_snowballs[i + 3].M_y = y;
+  S_snowballs[i + 3].M_sx = -60.f;
+  S_snowballs[i + 3].M_sy = S_vel;
+  S_snowballs[i + 3].M_active = 1;
+}
+
+static void
+shoot54_pro (int i, int x, int y)
+{
+  shoot5 (i, x, y);
+  S_vel = 190.f;
+  shoot4 (i + 5, x, y);
+  S_vel = 250.f;
+}
+
+static void
+shoothp (int i, int x, int y)
+{
+  if (S_bosshp > 40)
+    return shoot3 (i, x, y);
+
+  if (S_bosshp > 20)
+    return shoot5 (i, x, y);
+
+  if (S_bosshp > 0)
+    return shoot54_pro (i, x, y);
+}
+
+static void
+shoot5_pro (int i, int x, int y)
+{
+  shoot5 (i, x, y);
+}
 
 static void
 sled_update (float x, float y, float width, float height)

@@ -36,13 +36,13 @@ snowball_attack_right_update (void)
   if (S_sco == 0 && S_timer > 0.5f)
     {
       ++S_sco;
-      shoot3 (0, 500, 80);
+      shoothp (0, 500, 80);
     }
 
   if (S_sco == 1 && S_timer > 1.0f)
     {
       ++S_sco;
-      shoot3 (3, 320, 120);
+      shoothp (20, 320, 120);
     }
 
   if (S_timer > 2.5f)
@@ -65,13 +65,13 @@ snowball_attack_left_update (void)
   if (S_sco == 0 && S_timer > 0.5f)
     {
       ++S_sco;
-      shoot3 (0, 140, 80);
+      shoothp (0, 140, 80);
     }
 
   if (S_sco == 1 && S_timer > 1.0f)
     {
       ++S_sco;
-      shoot3 (3, 320, 120);
+      shoothp (20, 320, 120);
     }
 
   if (S_timer > 2.5f)
