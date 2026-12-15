@@ -26,7 +26,7 @@ extern std::vector<bullet> session_bullets;
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_sco = 0;
-static int S_land_sta = 0;
+static int S_ax_sta = 0;
 
 static int S_bosshp = 100;
 
@@ -48,7 +48,7 @@ extern "C"
 void
 l25_start (void)
 {
-  S_land_sta = 0;
+  S_ax_sta = 0;
   S_sta = 4;
   S_sco = 0;
   S_timer = 0.f;
@@ -80,79 +80,6 @@ shoot3 (int i, int x, int y)
   S_snowballs[i + 2].M_active = 1;
 }
 
-static void
-snowball_attack_pre_right_update (void)
-{
-  if (S_timer >= 2.f)
-    {
-      S_timer = 0;
-      ++S_sta;
-    }
-}
-
-static void
-snowball_attack_pre_right_draw (void)
-{
-  DrawRectangle (-80 + S_timer * 400, 20 + S_timer * 10, 60, 20, BLACK);
-}
-
-static void
-snowball_attack_right_update (void)
-{
-  if (S_sco == 0 && S_timer > 0.5f)
-    {
-      ++S_sco;
-      shoot3 (0, 500, 80);
-    }
-
-  if (S_sco == 1 && S_timer > 1.0f)
-    {
-      ++S_sco;
-      shoot3 (3, 320, 120);
-    }
-
-  if (S_timer > 2.5f)
-    {
-      S_timer = 0;
-      S_sco = 0;
-      ++S_sta;
-    }
-}
-
-static void
-snowball_attack_right_draw (void)
-{
-  DrawRectangle (640 - S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
-}
-
-static void
-snowball_attack_left_update (void)
-{
-  if (S_sco == 0 && S_timer > 0.5f)
-    {
-      ++S_sco;
-      shoot3 (0, 140, 80);
-    }
-
-  if (S_sco == 1 && S_timer > 1.0f)
-    {
-      ++S_sco;
-      shoot3 (3, 320, 120);
-    }
-
-  if (S_timer > 2.5f)
-    {
-      S_timer = 0;
-      S_sco = 0;
-      ++S_sta;
-    }
-}
-
-static void
-snowball_attack_left_draw (void)
-{
-  DrawRectangle (-300 + S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
-}
 
 static void
 sled_update (float x, float y, float width, float height)
@@ -183,6 +110,8 @@ sled_update (float x, float y, float width, float height)
     }
 }
 
+#include "bits/l25l/snowball_attack.hh"
+#include "bits/l25l/land.hh"
 
 void
 l25_update (void)
@@ -238,35 +167,9 @@ l25_update (void)
       snowball_attack_left_update ();
     }
 
-    if (S_sta == 4)
+  if (S_sta == 4)
     {
-      if (S_land_sta == 0)
-        {
-          if (-100 + 300 * S_timer >= 180)
-            ++S_land_sta;
-          sled_update (420, -100 + 300 * S_timer, 160, 100);
-        }
-
-      if (S_land_sta == 1)
-        {
-          sled_update (420, 180, 160, 100);
-          if (S_timer >= 3.f)
-            {
-              S_timer = 0;
-              ++S_land_sta;
-            }
-        }
-
-      if (S_land_sta == 2)
-        {
-          sled_update (420, 180 - 300 * S_timer, 160, 100);
-          if (S_timer >= 1.f)
-            {
-              S_timer = 0;
-              S_land_sta = 0;
-              ++S_sta;
-            }
-        }
+      sled_land_right_update ();
     }
 }
 
@@ -299,22 +202,9 @@ l25_draw (void)
     }
 
   if (S_sta == 4)
-  {
-    if (S_land_sta == 0)
-      {
-        DrawRectangle (420, -100 + 300 * S_timer, 160, 100, BLACK);
-      }
-
-    if (S_land_sta == 1)
-      {
-        DrawRectangle (420, 180, 160, 100, BLACK);
-      }
-
-    if (S_land_sta == 2)
-      {
-        DrawRectangle (420, 180 - 300 * S_timer, 160, 100, BLACK);
-      }
-  }
+    {
+      sled_land_right_draw ();
+    }
 }
 
 } /* extern "C" */
