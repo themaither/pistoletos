@@ -6,6 +6,20 @@
 #include <level.hh>
 #include <raylib.h>
 
+extern "C" int session_get_wall_idx (int id);
+
+extern player session_player;
+extern std::vector<wall> session_walls;
+extern std::vector<bullet> session_bullets;
+
+struct snowball {
+  float M_x = 0.f;
+  float M_y = 0.f;
+  float M_sx = 0.f;
+  float M_sy = 0.f;
+  int M_active = 0;
+};
+
 static Rectangle
 rect2Rect (float x1, float y1, float width1, float height1)
 {
@@ -19,10 +33,6 @@ rect2Rect (float x1, float y1, float width1, float height1)
   return trigger;
 }
 
-extern player session_player;
-extern std::vector<wall> session_walls;
-extern std::vector<bullet> session_bullets;
-
 static int S_sta = 0;
 static float S_timer = 0.f;
 static int S_sco = 0;
@@ -30,33 +40,7 @@ static int S_ax_sta = 0;
 
 static int S_bosshp = 100;
 
-extern "C" int session_get_wall_idx (int id);
-
-struct snowball {
-  float M_x = 0.f;
-  float M_y = 0.f;
-  float M_sx = 0.f;
-  float M_sy = 0.f;
-  int M_active = 0;
-};
-
 static snowball S_snowballs[50];
-
-extern "C"
-{
-
-void
-l25_start (void)
-{
-  S_ax_sta = 0;
-  S_sta = 4;
-  S_sco = 0;
-  S_timer = 0.f;
-  for (size_t i = 0; i < 50; ++i)
-    {
-      S_snowballs[i].M_active = 0;
-    }
-}
 
 static void
 shoot3 (int i, int x, int y)
@@ -112,6 +96,22 @@ sled_update (float x, float y, float width, float height)
 
 #include "bits/l25l/snowball_attack.hh"
 #include "bits/l25l/land.hh"
+
+extern "C"
+{
+
+void
+l25_start (void)
+{
+  S_ax_sta = 0;
+  S_sta = 4;
+  S_sco = 0;
+  S_timer = 0.f;
+  for (size_t i = 0; i < 50; ++i)
+    {
+      S_snowballs[i].M_active = 0;
+    }
+}
 
 void
 l25_update (void)
