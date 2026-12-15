@@ -47,7 +47,7 @@ extern "C"
 void
 l25_start (void)
 {
-  S_sta = 0;
+  S_sta = 4;
   S_sco = 0;
   S_timer = 0.f;
   for (size_t i = 0; i < 50; ++i)
@@ -245,6 +245,21 @@ l25_update (void)
   if (S_sta == 5)
     {
       sled_update (420, 180, 160, 100);
+      if (S_timer >= 3.f)
+        {
+          S_timer = 0;
+          ++S_sta;
+        }
+    }
+
+  if (S_sta == 6)
+    {
+      sled_update (420, 180 - 300 * S_timer, 160, 100);
+      if (S_timer >= 1.f)
+        {
+          S_timer = 0;
+          ++S_sta;
+        }
     }
 }
 
@@ -284,6 +299,11 @@ l25_draw (void)
   if (S_sta == 5)
     {
       DrawRectangle (420, 180, 160, 100, BLACK);
+    }
+
+  if (S_sta == 6)
+    {
+      DrawRectangle (420, 180 - 300 * S_timer, 160, 100, BLACK);
     }
 }
 
