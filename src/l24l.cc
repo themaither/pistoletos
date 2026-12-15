@@ -60,10 +60,10 @@ l24_update (void)
                                 session_player.M_y,
                                 20, 20);
 
-  Rectangle trigger = rect2Rect (session_walls[S_mwall].M_x,
-                                 session_walls[S_mwall].M_y,
-                                 session_walls[S_mwall].M_width,
-                                 session_walls[S_mwall].M_height);
+  Rectangle trigger = rect2Rect (session_walls[S_mwall].M_x + 5,
+                                 session_walls[S_mwall].M_y + 5,
+                                 session_walls[S_mwall].M_width - 10,
+                                 session_walls[S_mwall].M_height - 10);
 
   if (CheckCollisionRecs (trigger, player))
     {
