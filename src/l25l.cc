@@ -20,6 +20,15 @@ struct snowball {
   int M_active = 0;
 };
 
+static int S_sta = 0;
+static float S_timer = 0.f;
+static int S_sco = 0;
+static int S_ax_sta = 0;
+
+static int S_bosshp = 100;
+
+static snowball S_snowballs[50];
+
 static Rectangle
 rect2Rect (float x1, float y1, float width1, float height1)
 {
@@ -32,15 +41,6 @@ rect2Rect (float x1, float y1, float width1, float height1)
 
   return trigger;
 }
-
-static int S_sta = 0;
-static float S_timer = 0.f;
-static int S_sco = 0;
-static int S_ax_sta = 0;
-
-static int S_bosshp = 100;
-
-static snowball S_snowballs[50];
 
 static void
 shoot3 (int i, int x, int y)
@@ -104,7 +104,7 @@ void
 l25_start (void)
 {
   S_ax_sta = 0;
-  S_sta = 4;
+  S_sta = 0;
   S_sco = 0;
   S_timer = 0.f;
   for (size_t i = 0; i < 50; ++i)
@@ -154,20 +154,10 @@ l25_update (void)
 
   if (S_sta == 1)
     {
-      snowball_attack_pre_right_update ();
+      snowball_attack_rl_update ();
     }
 
   if (S_sta == 2)
-    {
-      snowball_attack_right_update ();
-    }
-
-  if (S_sta == 3)
-    {
-      snowball_attack_left_update ();
-    }
-
-  if (S_sta == 4)
     {
       sled_land_right_update ();
     }
@@ -188,20 +178,10 @@ l25_draw (void)
 
   if (S_sta == 1)
     {
-      snowball_attack_pre_right_draw ();
+      snowball_attack_rl_draw ();
     }
 
   if (S_sta == 2)
-    {
-      snowball_attack_right_draw ();
-    }
-
-  if (S_sta == 3)
-    {
-      snowball_attack_left_draw ();
-    }
-
-  if (S_sta == 4)
     {
       sled_land_right_draw ();
     }

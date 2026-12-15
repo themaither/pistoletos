@@ -4,7 +4,7 @@ snowball_attack_pre_right_update (void)
   if (S_timer >= 2.f)
     {
       S_timer = 0;
-      ++S_sta;
+      ++S_ax_sta;
     }
 }
 
@@ -33,7 +33,7 @@ snowball_attack_right_update (void)
     {
       S_timer = 0;
       S_sco = 0;
-      ++S_sta;
+      ++S_ax_sta;
     }
 }
 
@@ -62,7 +62,7 @@ snowball_attack_left_update (void)
     {
       S_timer = 0;
       S_sco = 0;
-      ++S_sta;
+      ++S_ax_sta;
     }
 }
 
@@ -70,4 +70,48 @@ static void
 snowball_attack_left_draw (void)
 {
   DrawRectangle (-300 + S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
+}
+
+static void
+snowball_attack_rl_update (void)
+{
+  if (S_ax_sta == 0)
+    {
+      snowball_attack_pre_right_update ();
+    }
+
+  if (S_ax_sta == 1)
+    {
+      snowball_attack_right_update ();
+    }
+
+  if (S_ax_sta == 2)
+    {
+      snowball_attack_left_update ();
+    }
+
+  if (S_ax_sta == 3)
+    {
+      S_ax_sta = 0;
+      ++S_sta;
+    }
+}
+
+static void
+snowball_attack_rl_draw (void)
+{
+  if (S_ax_sta == 0)
+    {
+      snowball_attack_pre_right_draw ();
+    }
+
+  if (S_ax_sta == 1)
+    {
+      snowball_attack_right_draw ();
+    }
+
+  if (S_ax_sta == 2)
+    {
+      snowball_attack_left_draw ();
+    }
 }
