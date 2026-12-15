@@ -7,6 +7,8 @@
 #include <raylib.h>
 
 extern "C" int session_get_wall_idx (int id);
+extern "C" Texture2D greennose_texture;
+extern "C" Texture2D greennose2_texture;
 
 extern player session_player;
 extern std::vector<wall> session_walls;

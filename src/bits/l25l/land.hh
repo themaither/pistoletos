@@ -35,17 +35,17 @@ sled_land_right_draw (void)
 {
   if (S_ax_sta == 0)
     {
-      DrawRectangle (420, -100 + 300 * S_timer, 160, 100, BLACK);
+      DrawTexture (greennose2_texture, 420, -100 + 300 * S_timer, WHITE);
     }
 
   if (S_ax_sta == 1)
     {
-      DrawRectangle (420, 180, 160, 100, BLACK);
+      DrawTexture (greennose2_texture, 420, 180, WHITE);
     }
 
   if (S_ax_sta == 2)
     {
-      DrawRectangle (420, 180 - 300 * S_timer, 160, 100, BLACK);
+      DrawTexture (greennose2_texture, 420, 180 - 300 * S_timer, WHITE);
     }
 }
 
@@ -86,16 +86,16 @@ sled_land_left_draw (void)
 {
   if (S_ax_sta == 0)
     {
-      DrawRectangle (60, -100 + 300 * S_timer, 160, 100, BLACK);
+      DrawTexture (greennose_texture, 60, -100 + 300 * S_timer, WHITE);
     }
 
   if (S_ax_sta == 1)
     {
-      DrawRectangle (60, 180, 160, 100, BLACK);
+      DrawTexture (greennose_texture, 60, 180, WHITE);
     }
 
   if (S_ax_sta == 2)
     {
-      DrawRectangle (60, 180 - 300 * S_timer, 160, 100, BLACK);
+      DrawTexture (greennose_texture, 60, 180 - 300 * S_timer, WHITE);
     }
 }

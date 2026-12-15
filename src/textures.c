@@ -33,19 +33,6 @@ extern unsigned char assets_player_png[];
 extern int assets_player_png_len;
 extern unsigned char assets_pickup_png[];
 extern int assets_pickup_png_len;
-
-Texture2D tile1_texture;
-Texture2D tile2_texture;
-Texture2D tile3_texture;
-Texture2D tile4_texture;
-Texture2D tile5_texture;
-Texture2D tile6_texture;
-Texture2D tile7_texture;
-Texture2D tile8_texture;
-Texture2D tile9_texture;
-Texture2D pickup_texture;
-Texture2D player_texture;
-
 extern unsigned char assets_bg_png[];
 extern int assets_bg_png_len;
 extern unsigned char assets_bg0_png[];
@@ -58,6 +45,10 @@ extern unsigned char assets_bg3_png[];
 extern int assets_bg3_png_len;
 extern unsigned char assets_bg4_png[];
 extern int assets_bg4_png_len;
+extern unsigned char assets_greennose_png[];
+extern int assets_greennose_png_len;
+extern unsigned char assets_greennose2_png[];
+extern int assets_greennose2_png_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
@@ -65,10 +56,29 @@ Texture2D bg1_texture;
 Texture2D bg2_texture;
 Texture2D bg3_texture;
 Texture2D bg4_texture;
+Texture2D tile1_texture;
+Texture2D tile2_texture;
+Texture2D tile3_texture;
+Texture2D tile4_texture;
+Texture2D tile5_texture;
+Texture2D tile6_texture;
+Texture2D tile7_texture;
+Texture2D tile8_texture;
+Texture2D tile9_texture;
+Texture2D pickup_texture;
+Texture2D player_texture;
+Texture2D greennose_texture;
+Texture2D greennose2_texture;
 
 void
 load_textures (void)
 {
+  bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
+  bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
+  bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
+  bg2_texture = LoadTextureFromMemory (assets_bg2_png, assets_bg2_png_len);
+  bg3_texture = LoadTextureFromMemory (assets_bg3_png, assets_bg3_png_len);
+  bg4_texture = LoadTextureFromMemory (assets_bg4_png, assets_bg4_png_len);
   tile1_texture
       = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
   tile2_texture
@@ -91,11 +101,8 @@ load_textures (void)
       = LoadTextureFromMemory (assets_player_png, assets_player_png_len);
   pickup_texture
       = LoadTextureFromMemory (assets_pickup_png, assets_pickup_png_len);
-
-  bg_texture = LoadTextureFromMemory (assets_bg_png, assets_bg_png_len);
-  bg0_texture = LoadTextureFromMemory (assets_bg0_png, assets_bg0_png_len);
-  bg1_texture = LoadTextureFromMemory (assets_bg1_png, assets_bg1_png_len);
-  bg2_texture = LoadTextureFromMemory (assets_bg2_png, assets_bg2_png_len);
-  bg3_texture = LoadTextureFromMemory (assets_bg3_png, assets_bg3_png_len);
-  bg4_texture = LoadTextureFromMemory (assets_bg4_png, assets_bg4_png_len);
+  greennose_texture
+      = LoadTextureFromMemory (assets_greennose_png, assets_greennose_png_len);
+  greennose2_texture
+      = LoadTextureFromMemory (assets_greennose2_png, assets_greennose2_png_len);
 }

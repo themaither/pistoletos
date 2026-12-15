@@ -51,7 +51,9 @@ ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/tile8.png \
          $(srcdir)/assets/tile9.png \
          $(srcdir)/assets/title.ogg \
-         $(srcdir)/assets/win_cue.wav
+         $(srcdir)/assets/win_cue.wav \
+         $(srcdir)/assets/greennose.png \
+         $(srcdir)/assets/greennose2.png
 
 BUILT_SOURCES = assets.c
 
