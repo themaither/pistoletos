@@ -56,7 +56,7 @@ snowball_attack_right_update (void)
 static void
 snowball_attack_right_draw (void)
 {
-  DrawRectangle (640 - S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
+  DrawTexture (greennose2_texture, 640 - S_timer * 400 + 70, 20 + S_timer * 10, WHITE);
 }
 
 static void
@@ -85,7 +85,7 @@ snowball_attack_left_update (void)
 static void
 snowball_attack_left_draw (void)
 {
-  DrawRectangle (-300 + S_timer * 400, 20 + S_timer * 10, 300, 80, BLACK);
+  DrawTexture (greennose_texture, -300 + S_timer * 400 + 70, 20 + S_timer * 10, WHITE);
 }
 
 static void
