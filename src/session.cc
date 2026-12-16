@@ -618,7 +618,8 @@ session_update (void)
   if (session_levelno == 25)
     l25_update ();
 
-  smix_stop ();
+  if (session_levelno != 24 && session_levelno != 25)
+    smix_stop ();
 
   for (size_t i = 0; i < session_walls.size (); ++i)
     {

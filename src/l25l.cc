@@ -6,6 +6,7 @@
 #include <level.hh>
 #include <raylib.h>
 #include <math.h>
+#include <smix.h>
 
 extern "C" int session_get_wall_idx (int id);
 extern "C" Texture2D greennose_texture;
@@ -18,6 +19,7 @@ extern "C" Texture2D contraption2_texture;
 extern player session_player;
 extern std::vector<wall> session_walls;
 extern std::vector<bullet> session_bullets;
+extern int sound_greennose;
 
 struct snowball {
   float M_x = 0.f;
@@ -250,6 +252,7 @@ l25_start (void)
 void
 l25_update (void)
 {
+  smix_play (sound_greennose);
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)

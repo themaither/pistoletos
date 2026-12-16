@@ -5,6 +5,7 @@
 #include <tmlib.h>
 #include <level.hh>
 #include <raylib.h>
+#include <smix.h>
 
 extern player session_player;
 extern std::vector<wall> session_walls;
@@ -22,6 +23,8 @@ static int S_sentinel1 = 0;
 static int S_sentinel2 = 0;
 static int S_sentinel3 = 0;
 static int S_sentinel4 = 0;
+
+extern int sound_suspense;
 
 extern "C" int session_get_wall_idx (int id);
 
@@ -70,6 +73,11 @@ l24_update (void)
       session_kill_player ();
     }
 
+  if (S_sta == 0)
+    {
+      smix_stop ();
+    }
+
   if (S_sta == 0 && session_player.M_x >= 400)
     {
       ++S_sta;
@@ -92,6 +100,7 @@ l24_update (void)
 
   if (S_sta == 3)
     {
+      smix_play (sound_suspense);
       if (session_walls[S_mwall].M_y <= session_walls[S_sentinel1].M_y)
         ++S_sta;
 
