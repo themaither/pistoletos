@@ -36,6 +36,9 @@ ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/bg2.png \
          $(srcdir)/assets/bg3.png \
          $(srcdir)/assets/bg4.png \
+         $(srcdir)/assets/bg5.png \
+         $(srcdir)/assets/tree.png \
+         $(srcdir)/assets/contraption.png \
          $(srcdir)/assets/death_cue.wav \
          $(srcdir)/assets/player.png \
          $(srcdir)/assets/roll.ogg \

@@ -49,6 +49,12 @@ extern unsigned char assets_greennose_png[];
 extern int assets_greennose_png_len;
 extern unsigned char assets_greennose2_png[];
 extern int assets_greennose2_png_len;
+extern unsigned char assets_bg5_png[];
+extern int assets_bg5_png_len;
+extern unsigned char assets_tree_png[];
+extern int assets_tree_png_len;
+extern unsigned char assets_contraption_png[];
+extern int assets_contraption_png_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
@@ -69,6 +75,9 @@ Texture2D pickup_texture;
 Texture2D player_texture;
 Texture2D greennose_texture;
 Texture2D greennose2_texture;
+Texture2D bg5_texture;
+Texture2D tree_texture;
+Texture2D contraption_texture;
 
 void
 load_textures (void)
@@ -79,6 +88,9 @@ load_textures (void)
   bg2_texture = LoadTextureFromMemory (assets_bg2_png, assets_bg2_png_len);
   bg3_texture = LoadTextureFromMemory (assets_bg3_png, assets_bg3_png_len);
   bg4_texture = LoadTextureFromMemory (assets_bg4_png, assets_bg4_png_len);
+  bg5_texture = LoadTextureFromMemory (assets_bg5_png, assets_bg5_png_len);
+  tree_texture = LoadTextureFromMemory (assets_tree_png, assets_tree_png_len);
+  contraption_texture = LoadTextureFromMemory (assets_contraption_png, assets_contraption_png_len);
   tile1_texture
       = LoadTextureFromMemory (assets_tile1_png, assets_tile1_png_len);
   tile2_texture

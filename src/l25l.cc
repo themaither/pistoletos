@@ -9,6 +9,9 @@
 extern "C" int session_get_wall_idx (int id);
 extern "C" Texture2D greennose_texture;
 extern "C" Texture2D greennose2_texture;
+extern "C" Texture2D bg5_texture;
+extern "C" Texture2D tree_texture;
+extern "C" Texture2D contraption_texture;
 
 extern player session_player;
 extern std::vector<wall> session_walls;
@@ -29,6 +32,7 @@ static int S_ax_sta = 0;
 
 static const int S_maxbosshp = 50;
 static int S_bosshp = 0;
+static float S_animtime = 0.f;
 
 enum {
   SNOWBALLS_COUNT = 60
@@ -47,6 +51,27 @@ rect2Rect (float x1, float y1, float width1, float height1)
   trigger.height = height1;
 
   return trigger;
+}
+
+static void
+drawbg (void)
+{
+  DrawTexture (bg5_texture, 0, 0, WHITE);
+  Color c = WHITE;
+  c.r = 80;
+  c.g = 80;
+  c.b = 80;
+  if (S_animtime * 3 < 90)
+    {
+      DrawTexturePro (contraption_texture, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
+      DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
+    }
+  else
+    {
+      DrawTexturePro (contraption_texture, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, 0, WHITE);
+      DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
+    }
+  DrawRectangle (0, 215, 640, 400, c);
 }
 
 static float S_vel = 250.f;
@@ -198,6 +223,7 @@ l25_start (void)
   S_sco = 0;
   S_timer = 0.f;
   S_bosshp = S_maxbosshp;
+  S_animtime = 0.f;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
@@ -207,6 +233,7 @@ l25_start (void)
 void
 l25_update (void)
 {
+  S_animtime += GetFrameTime ();
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)
@@ -271,6 +298,8 @@ void
 l25_draw (void)
 {
   ClearBackground (DARKBLUE);
+
+  drawbg ();
 
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
