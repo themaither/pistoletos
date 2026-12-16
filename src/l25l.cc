@@ -263,7 +263,7 @@ l25_update (void)
 
           Rectangle snowball = rect2Rect (S_snowballs[i].M_x,
                                           S_snowballs[i].M_y,
-                                          10, 10);
+                                          9, 9);
 
           if (CheckCollisionRecs (player, snowball))
             {
