@@ -5,6 +5,7 @@
 #include <tmlib.h>
 #include <level.hh>
 #include <raylib.h>
+#include <math.h>
 
 extern "C" int session_get_wall_idx (int id);
 extern "C" Texture2D greennose_texture;
@@ -12,6 +13,7 @@ extern "C" Texture2D greennose2_texture;
 extern "C" Texture2D bg5_texture;
 extern "C" Texture2D tree_texture;
 extern "C" Texture2D contraption_texture;
+extern "C" Texture2D contraption2_texture;
 
 extern player session_player;
 extern std::vector<wall> session_walls;
@@ -56,6 +58,15 @@ rect2Rect (float x1, float y1, float width1, float height1)
 static void
 drawbg (void)
 {
+  Texture2D contrt;
+  if (fmod (GetTime (), 2) < 1.f)
+    {
+      contrt = contraption_texture;
+    }
+  else
+    {
+      contrt = contraption2_texture;
+    }
   DrawTexture (bg5_texture, 0, 0, WHITE);
   Color c = WHITE;
   c.r = 80;
@@ -63,12 +74,12 @@ drawbg (void)
   c.b = 80;
   if (S_animtime * 3 < 90)
     {
-      DrawTexturePro (contraption_texture, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
+      DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
       DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
     }
   else
     {
-      DrawTexturePro (contraption_texture, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, 0, WHITE);
+      DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, 0, WHITE);
       DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
     }
   DrawRectangle (0, 215, 640, 400, c);
