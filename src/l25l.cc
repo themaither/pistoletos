@@ -35,6 +35,7 @@ static int S_ax_sta = 0;
 static const int S_maxbosshp = 50;
 static int S_bosshp = 0;
 static float S_animtime = 0.f;
+static float S_animtime2 = 0.f;
 
 enum {
   SNOWBALLS_COUNT = 60
@@ -72,14 +73,18 @@ drawbg (void)
   c.r = 80;
   c.g = 80;
   c.b = 80;
+
   if (S_animtime * 3 < 90)
     {
+      S_animtime += GetFrameTime ();
       DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
       DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
     }
   else
     {
-      DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, 0, WHITE);
+      if (S_animtime2 < 10.f)
+        S_animtime2 += GetFrameTime ();
+      DrawTexturePro (contrt, {0, 0, 98, 101}, {308 + S_animtime2 * 6, 258, 98, 101}, {-5, 136}, 0, WHITE);
       DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
     }
   DrawRectangle (0, 215, 640, 400, c);
@@ -235,6 +240,7 @@ l25_start (void)
   S_timer = 0.f;
   S_bosshp = S_maxbosshp;
   S_animtime = 0.f;
+  S_animtime2 = 0.f;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
@@ -244,7 +250,6 @@ l25_start (void)
 void
 l25_update (void)
 {
-  S_animtime += GetFrameTime ();
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)
