@@ -46,6 +46,7 @@ static int S_bosshp = 0;
 static float S_animtime = 0.f;
 static float S_animtime2 = 0.f;
 static float S_animtime3 = 0.f;
+static float S_time2death = 80.f;
 
 enum {
   SNOWBALLS_COUNT = 60
@@ -94,6 +95,14 @@ drawbg (void)
     {
       if (S_animtime2 < 10.f)
         S_animtime2 += GetFrameTime ();
+      else
+        {
+          // TODO: sucks
+          char *t = strdupf ("%d", (int)(S_time2death));
+          DrawText (t, 194, 125, 30, RED);
+          free (t);
+        }
+
       DrawTexturePro (contrt, {0, 0, 98, 101}, {308 + S_animtime2 * 6, 258, 98, 101}, {-5, 136}, 0, WHITE);
       DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
     }
@@ -262,6 +271,7 @@ l25_start (void)
 static void
 l25_fight (void)
 {
+  S_time2death -= GetFrameTime ();
   smix_play (sound_greennose);
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
