@@ -10,6 +10,7 @@ int sound_win_sfx;
 int sound_death_sfx;
 int sound_secret_sfx;
 int sound_explosion;
+int sound_launch;
 
 extern unsigned char assets_title_ogg[];
 extern int assets_title_ogg_len;
@@ -27,6 +28,8 @@ extern unsigned char assets_secret_cue_wav[];
 extern int assets_secret_cue_wav_len;
 extern unsigned char assets_explosion_wav[];
 extern int assets_explosion_wav_len;
+extern unsigned char assets_launch_ogg[];
+extern int assets_launch_ogg_len;
 
 void
 load_sounds (void)
@@ -42,4 +45,5 @@ load_sounds (void)
       = smix_open_wav (assets_secret_cue_wav, assets_secret_cue_wav_len);
   sound_explosion
       = smix_open_wav (assets_explosion_wav, assets_explosion_wav_len);
+  sound_launch = smix_open_ogg (assets_launch_ogg, assets_launch_ogg_len);
 }

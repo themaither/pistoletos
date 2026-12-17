@@ -58,6 +58,7 @@ ASSETS = $(srcdir)/assets/assignment.ogg \
          $(srcdir)/assets/explosion2.png \
          $(srcdir)/assets/fire.png \
          $(srcdir)/assets/explosion.wav \
+         $(srcdir)/assets/launch.ogg \
          $(srcdir)/assets/title.ogg \
          $(srcdir)/assets/suspense.ogg \
          $(srcdir)/assets/greennose.ogg \

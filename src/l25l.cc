@@ -19,6 +19,7 @@ extern "C" Texture2D explosion1_texture;
 extern "C" Texture2D explosion2_texture;
 extern "C" Texture2D fire_texture;
 extern "C" int sound_explosion;
+extern "C" int sound_launch;
 
 extern player session_player;
 extern std::vector<wall> session_walls;
@@ -28,6 +29,7 @@ extern int sound_greennose;
 static int S_bossx = 0;
 static int S_bossy = 0;
 static int S_n0 = 0;
+static int S_n1 = 0;
 static int S_gamecond = 0;
 
 struct snowball {
@@ -142,7 +144,6 @@ drawbg_dead (void)
 
   if (S_sit == 0 && S_animtime4 > 5.f)
     session_kill_player ();
-
 
   if (S_sit == 1)
     {
@@ -315,6 +316,7 @@ l25_start (void)
   S_animtime4 = 0.f;
   S_time2death = 80.f;
   S_n0 = 0;
+  S_n1 = 0;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
@@ -324,7 +326,15 @@ l25_start (void)
 static void
 l25_fight (void)
 {
+  if (S_time2death > 0)
   S_time2death -= GetFrameTime ();
+
+  if (S_time2death <= 10 && !S_n1)
+    {
+      S_n1 = 1;
+      smix_play_sfx (sound_launch);
+    }
+
   if (S_time2death <= 0)
     S_gamecond = 2;
   smix_play (sound_greennose);
