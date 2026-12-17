@@ -36,16 +36,22 @@ sled_land_right_draw (void)
   if (S_ax_sta == 0)
     {
       DrawTexture (greennose2_texture, 420, -100 + 300 * S_timer, WHITE);
+      S_bossx = 420;
+      S_bossy = -100 + 300 * S_timer;
     }
 
   if (S_ax_sta == 1)
     {
       DrawTexture (greennose2_texture, 420, 180, WHITE);
+      S_bossx = 420;
+      S_bossy = 180;
     }
 
   if (S_ax_sta == 2)
     {
       DrawTexture (greennose2_texture, 420, 180 - 300 * S_timer, WHITE);
+      S_bossx = 420;
+      S_bossy = 180 - 300 * S_timer;
     }
 }
 
@@ -87,15 +93,21 @@ sled_land_left_draw (void)
   if (S_ax_sta == 0)
     {
       DrawTexture (greennose_texture, 60, -100 + 300 * S_timer, WHITE);
+      S_bossx = 60;
+      S_bossy = -100 + 300 * S_timer;
     }
 
   if (S_ax_sta == 1)
     {
       DrawTexture (greennose_texture, 60, 180, WHITE);
+      S_bossx = 60;
+      S_bossy = 180;
     }
 
   if (S_ax_sta == 2)
     {
       DrawTexture (greennose_texture, 60, 180 - 300 * S_timer, WHITE);
+      S_bossx = 60;
+      S_bossy = 180 - 300 * S_timer;
     }
 }

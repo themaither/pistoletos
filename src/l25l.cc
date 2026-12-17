@@ -15,11 +15,18 @@ extern "C" Texture2D bg5_texture;
 extern "C" Texture2D tree_texture;
 extern "C" Texture2D contraption_texture;
 extern "C" Texture2D contraption2_texture;
+extern "C" Texture2D explosion1_texture;
+extern "C" Texture2D explosion2_texture;
+extern "C" int sound_explosion;
 
 extern player session_player;
 extern std::vector<wall> session_walls;
 extern std::vector<bullet> session_bullets;
 extern int sound_greennose;
+
+static int S_bossx = 0;
+static int S_bossy = 0;
+static int S_n0 = 0;
 
 struct snowball {
   float M_x = 0.f;
@@ -38,6 +45,7 @@ static const int S_maxbosshp = 50;
 static int S_bosshp = 0;
 static float S_animtime = 0.f;
 static float S_animtime2 = 0.f;
+static float S_animtime3 = 0.f;
 
 enum {
   SNOWBALLS_COUNT = 60
@@ -243,14 +251,16 @@ l25_start (void)
   S_bosshp = S_maxbosshp;
   S_animtime = 0.f;
   S_animtime2 = 0.f;
+  S_animtime3 = 0.f;
+  S_n0 = 0;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
     }
 }
 
-void
-l25_update (void)
+static void
+l25_fight (void)
 {
   smix_play (sound_greennose);
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
@@ -314,42 +324,75 @@ l25_update (void)
 }
 
 void
+l25_update (void)
+{
+  if (S_bosshp > 0)
+    {
+      l25_fight ();
+      return;
+    }
+
+  smix_stop ();
+}
+
+void
 l25_draw (void)
 {
-  ClearBackground (DARKBLUE);
-
   drawbg ();
 
-  for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
+  if (S_bosshp > 0)
     {
-      if (S_snowballs[i].M_active)
+      for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
         {
-          DrawRectangle (S_snowballs[i].M_x - 10, S_snowballs[i].M_y - 10, 20, 20, WHITE);
+          if (S_snowballs[i].M_active)
+            {
+              DrawRectangle (S_snowballs[i].M_x - 10, S_snowballs[i].M_y - 10, 20, 20, WHITE);
+            }
+        }
+
+      if (S_sta == 1)
+        {
+          snowball_attack_rl_draw ();
+        }
+
+      if (S_sta == 2)
+        {
+          sled_land_right_draw ();
+        }
+
+      if (S_sta == 3)
+        {
+          snowball_attack_lr_draw ();
+        }
+
+      if (S_sta == 4)
+        {
+          sled_land_left_draw ();
+        }
+
+      DrawText ("Boss:", 10, 10, 30, WHITE);
+      DrawRectangle (100, 10, (640 - 120) * S_bosshp / S_maxbosshp, 30, RED);
+    }
+  else
+    {
+      S_animtime3 += GetFrameTime ();
+      if (S_n0 == 0)
+        {
+          smix_play_sfx (sound_explosion);
+          ++S_n0;
+        }
+      if (S_animtime3 <= 0.5f)
+        {
+          Texture2D ext;
+          if (fmod (GetTime (), 0.2f) < 0.1f)
+            ext = explosion1_texture;
+          else
+            ext = explosion2_texture;
+
+          DrawTexture (ext, S_bossx, S_bossy, WHITE);
         }
     }
 
-  if (S_sta == 1)
-    {
-      snowball_attack_rl_draw ();
-    }
-
-  if (S_sta == 2)
-    {
-      sled_land_right_draw ();
-    }
-
-  if (S_sta == 3)
-    {
-      snowball_attack_lr_draw ();
-    }
-
-  if (S_sta == 4)
-    {
-      sled_land_left_draw ();
-    }
-
-  DrawText ("Boss:", 10, 10, 30, WHITE);
-  DrawRectangle (100, 10, (640 - 120) * S_bosshp / S_maxbosshp, 30, RED);
 }
 
 } /* extern "C" */
