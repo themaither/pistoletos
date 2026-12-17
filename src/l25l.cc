@@ -17,6 +17,7 @@ extern "C" Texture2D contraption_texture;
 extern "C" Texture2D contraption2_texture;
 extern "C" Texture2D explosion1_texture;
 extern "C" Texture2D explosion2_texture;
+extern "C" Texture2D fire_texture;
 extern "C" int sound_explosion;
 
 extern player session_player;
@@ -27,6 +28,7 @@ extern int sound_greennose;
 static int S_bossx = 0;
 static int S_bossy = 0;
 static int S_n0 = 0;
+static int S_gamecond = 0;
 
 struct snowball {
   float M_x = 0.f;
@@ -46,6 +48,7 @@ static int S_bosshp = 0;
 static float S_animtime = 0.f;
 static float S_animtime2 = 0.f;
 static float S_animtime3 = 0.f;
+static float S_animtime4 = 0.f;
 static float S_time2death = 80.f;
 
 static int S_sit = 0;
@@ -129,6 +132,31 @@ drawbg (void)
 
   if (S_sit == 1)
     DrawRectangle (0, 215, 640, 400, c);
+}
+
+static void
+drawbg_dead (void)
+{
+  if (S_sit == 0)
+    S_animtime4 += GetFrameTime ();
+
+  if (S_sit == 0 && S_animtime4 > 5.f)
+    session_kill_player ();
+
+
+  if (S_sit == 1)
+    {
+      DrawTexture (bg5_texture, 0, 0, WHITE);
+      Color c;
+      c = WHITE;
+      c.r = 80;
+      c.g = 80;
+      c.b = 80;
+      DrawTexturePro (contraption_texture, {0, 0, 98, 101}, {308 + 60, 258, 98, 101}, {-5, 136}, 0, WHITE);
+      DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258 - S_animtime4 * 120, 51, 102}, {25, 142}, 0, WHITE);
+      DrawTexture (fire_texture, 308 - 58, 258 - S_animtime4 * 120 - 40, WHITE);
+      DrawRectangle (0, 215, 640, 400, c);
+    }
 }
 
 static float S_vel = 250.f;
@@ -280,9 +308,12 @@ l25_start (void)
   S_sco = 0;
   S_timer = 0.f;
   S_bosshp = S_maxbosshp;
+  S_gamecond = 0;
   S_animtime = 0.f;
   S_animtime2 = 0.f;
   S_animtime3 = 0.f;
+  S_animtime4 = 0.f;
+  S_time2death = 80.f;
   S_n0 = 0;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
@@ -294,6 +325,8 @@ static void
 l25_fight (void)
 {
   S_time2death -= GetFrameTime ();
+  if (S_time2death <= 0)
+    S_gamecond = 2;
   smix_play (sound_greennose);
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
@@ -359,9 +392,14 @@ void
 l25_update (void)
 {
   S_sit = 0;
-  drawbg ();
 
-  if (S_bosshp > 0)
+  if (S_gamecond == 0)
+    drawbg ();
+
+  if (S_gamecond == 2)
+    drawbg_dead ();
+
+  if (S_bosshp > 0 && S_time2death > 0)
     {
       l25_fight ();
       return;
@@ -374,6 +412,7 @@ l25_update (void)
     }
   else
     {
+      S_gamecond = 1;
       S_animtime3 += GetFrameTime ();
     }
 }
@@ -382,9 +421,14 @@ void
 l25_draw (void)
 {
   S_sit = 1;
-  drawbg ();
 
-  if (S_bosshp > 0)
+  if (S_gamecond == 0)
+    drawbg ();
+
+  if (S_gamecond == 2)
+    drawbg_dead ();
+
+  if (S_bosshp > 0 && S_time2death > 0)
     {
       for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
         {
@@ -417,7 +461,7 @@ l25_draw (void)
       DrawText ("Boss:", 10, 10, 30, WHITE);
       DrawRectangle (100, 10, (640 - 120) * S_bosshp / S_maxbosshp, 30, RED);
     }
-  else
+  else if (S_time2death > 0)
     {
       if (S_n0 == 0)
         {

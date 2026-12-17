@@ -61,6 +61,8 @@ extern unsigned char assets_explosion1_png[];
 extern int assets_explosion1_png_len;
 extern unsigned char assets_explosion2_png[];
 extern int assets_explosion2_png_len;
+extern unsigned char assets_fire_png[];
+extern int assets_fire_png_len;
 
 Texture2D bg_texture;
 Texture2D bg0_texture;
@@ -87,6 +89,7 @@ Texture2D greennose2_texture;
 Texture2D tree_texture;
 Texture2D contraption_texture;
 Texture2D contraption2_texture;
+Texture2D fire_texture;
 
 void
 load_textures (void)
@@ -131,4 +134,6 @@ load_textures (void)
       = LoadTextureFromMemory (assets_greennose_png, assets_greennose_png_len);
   greennose2_texture
       = LoadTextureFromMemory (assets_greennose2_png, assets_greennose2_png_len);
+  fire_texture
+      = LoadTextureFromMemory (assets_fire_png, assets_fire_png_len);
 }
