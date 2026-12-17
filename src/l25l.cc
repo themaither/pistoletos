@@ -48,6 +48,8 @@ static float S_animtime2 = 0.f;
 static float S_animtime3 = 0.f;
 static float S_time2death = 80.f;
 
+static int S_sit = 0;
+
 enum {
   SNOWBALLS_COUNT = 60
 };
@@ -71,42 +73,62 @@ static void
 drawbg (void)
 {
   Texture2D contrt;
-  if (fmod (GetTime (), 2) < 1.f)
+  Color c;
+  if (S_sit == 1)
     {
-      contrt = contraption_texture;
+      if (fmod (GetTime (), 2) < 1.f)
+        {
+          contrt = contraption_texture;
+        }
+      else
+        {
+          contrt = contraption2_texture;
+        }
+      DrawTexture (bg5_texture, 0, 0, WHITE);
+      c = WHITE;
+      c.r = 80;
+      c.g = 80;
+      c.b = 80;
     }
-  else
-    {
-      contrt = contraption2_texture;
-    }
-  DrawTexture (bg5_texture, 0, 0, WHITE);
-  Color c = WHITE;
-  c.r = 80;
-  c.g = 80;
-  c.b = 80;
 
   if (S_animtime * 3 < 90)
     {
-      S_animtime += GetFrameTime ();
-      DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
-      DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
+      if (S_sit == 0)
+        S_animtime += GetFrameTime ();
+
+      if (S_sit == 1)
+        {
+          DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
+          DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
+        }
     }
   else
     {
       if (S_animtime2 < 10.f)
-        S_animtime2 += GetFrameTime ();
+        {
+          if (S_sit == 0)
+            S_animtime2 += GetFrameTime ();
+        }
       else
         {
-          // TODO: sucks
-          char *t = strdupf ("%d", (int)(S_time2death));
-          DrawText (t, 194, 125, 30, RED);
-          free (t);
+          if (S_sit == 1)
+            {
+              // TODO: sucks
+              char *t = strdupf ("%d", (int)(S_time2death));
+              DrawText (t, 194, 125, 30, RED);
+              free (t);
+            }
         }
 
-      DrawTexturePro (contrt, {0, 0, 98, 101}, {308 + S_animtime2 * 6, 258, 98, 101}, {-5, 136}, 0, WHITE);
-      DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
+      if (S_sit == 1)
+        {
+          DrawTexturePro (contrt, {0, 0, 98, 101}, {308 + S_animtime2 * 6, 258, 98, 101}, {-5, 136}, 0, WHITE);
+          DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
+        }
     }
-  DrawRectangle (0, 215, 640, 400, c);
+
+  if (S_sit == 1)
+    DrawRectangle (0, 215, 640, 400, c);
 }
 
 static float S_vel = 250.f;
@@ -336,6 +358,9 @@ l25_fight (void)
 void
 l25_update (void)
 {
+  S_sit = 0;
+  drawbg ();
+
   if (S_bosshp > 0)
     {
       l25_fight ();
@@ -343,11 +368,20 @@ l25_update (void)
     }
 
   smix_stop ();
+  if (S_bosshp > 0)
+    {
+
+    }
+  else
+    {
+      S_animtime3 += GetFrameTime ();
+    }
 }
 
 void
 l25_draw (void)
 {
+  S_sit = 1;
   drawbg ();
 
   if (S_bosshp > 0)
@@ -385,7 +419,6 @@ l25_draw (void)
     }
   else
     {
-      S_animtime3 += GetFrameTime ();
       if (S_n0 == 0)
         {
           smix_play_sfx (sound_explosion);
