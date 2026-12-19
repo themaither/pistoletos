@@ -23,7 +23,19 @@ main (int argc, char **argv)
   optbus_parse ();
 
   tmui_init ();
+
+  BeginDrawing ();
+  ClearBackground (BLACK);
+  DrawText ("Loading textures ...", 0, 0, 30, WHITE);
+  EndDrawing ();
+
   load_textures ();
+
+  BeginDrawing ();
+  ClearBackground (BLACK);
+  DrawText ("Loading sounds ...", 0, 0, 30, WHITE);
+  EndDrawing ();
+
   load_sounds ();
 
   sit = 0;
