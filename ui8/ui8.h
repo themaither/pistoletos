@@ -150,6 +150,7 @@ void ui8_begin (void);
 void ui8_update (int d, int x, int y, int width, int height);
 void ui8_draw (int d, int x, int y, int width, int height);
 void ui8_min_request (int d, int *min_width, int *min_height);
+void ui8 (int d, int x, int y, int width, int height);
 
 /* Functions for controls described in ui8_control_t */
 void ui8_cupdate (ui8_control_t, int x, int y, int width, int height);

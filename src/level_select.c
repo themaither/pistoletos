@@ -77,10 +77,7 @@ info (void)
     DrawTexture (bg_texture, 0, 0, WHITE);
 
   ui8_begin_host ();
-  if (sit == SITUPDATE)
-    ui8_update (S_info, 0, 0, 640, 400);
-  else if (sit == SITDRAW)
-    ui8_draw (S_info, 0, 0, 640, 400);
+  ui8 (S_info, 0, 0, 640, 400);
   ui8_host ();
 }
 
@@ -209,10 +206,6 @@ level_select (void)
     }
 
   ui8_begin_host ();
-  if (sit == SITDRAW)
-    ui8_draw (S_top, 0, 0, 640, 400);
-
-  if (sit == SITUPDATE)
-    ui8_update (S_top, 0, 0, 640, 400);
+  ui8 (S_top, 0, 0, 640, 400);
   ui8_host ();
 }

@@ -185,28 +185,23 @@ session_reset ()
   session_camera_offset_y = 0;
 }
 
-static void
-pause_menu_update (void)
-{
-  ui8_begin_host ();
-  ui8_update (S_pause_ui, 0, 0, 640, 400);
-  ui8_host ();
-  if (IsKeyPressed (KEY_ESCAPE))
-    {
-      tmui_screen_host_pop ();
-    }
-}
-
 extern "C" void session_draw (void);
 
 static void
-pause_menu_draw (void)
+pause_menu (void)
 {
-  session_draw ();
-  DrawRectangle (0, 0, 640, 400, { 0, 0, 0, 127 });
+  if (sit == SITDRAW)
+    {
+      session_draw ();
+      DrawRectangle (0, 0, 640, 400, { 0, 0, 0, 127 });
+    }
+
   ui8_begin_host ();
-  ui8_draw (S_pause_ui, 0, 0, 640, 400);
+  ui8 (S_pause_ui, 0, 0, 640, 400);
   ui8_host ();
+
+  if (sit == SITUPDATE && IsKeyPressed (KEY_ESCAPE))
+    tmui_screen_host_pop ();
 }
 
 static void
@@ -681,8 +676,8 @@ session_update (void)
 
   if (IsKeyPressed (KEY_ESCAPE))
     {
-      tmui_screen_host_push (mkdelegate (pause_menu_update),
-                             mkdelegate (pause_menu_draw));
+      tmui_screen_host_push (mkdelegate (pause_menu),
+                             mkdelegate (pause_menu));
     }
 
   S_vertical = 0;

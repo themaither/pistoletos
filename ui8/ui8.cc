@@ -139,6 +139,20 @@ ui8_draw (int idx, int x, int y, int width, int height)
 }
 
 extern "C" void
+ui8 (int idx, int x, int y, int width, int height)
+{
+  switch (sit)
+    {
+    case SITUPDATE:
+      ui8_update (idx, x, y, width, height);
+      break;
+    case SITDRAW:
+      ui8_draw (idx, x, y, width, height);
+      break;
+    }
+}
+
+extern "C" void
 ui8_min_request (int idx, int *min_width, int *min_height)
 {
   ui8_cmin_request (S_numerated[idx], min_width, min_height);

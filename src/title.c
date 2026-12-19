@@ -76,10 +76,6 @@ title (void)
     }
 
   ui8_begin_host ();
-  if (sit == SITUPDATE)
-    ui8_update (S_control, 0, 0, 640, 400);
-
-  if (sit == SITDRAW)
-    ui8_draw (S_control, 0, 0, 640, 400);
+  ui8 (S_control, 0, 0, 640, 400);
   ui8_host ();
 }
