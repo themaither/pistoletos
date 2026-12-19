@@ -26,7 +26,7 @@ extern "C" int sound_launch;
 extern player session_player;
 extern std::vector<wall> session_walls;
 extern std::vector<bullet> session_bullets;
-extern int sound_greennose;
+extern int sound_greennose_theme;
 
 static int S_bossx = 0;
 static int S_bossy = 0;
@@ -405,7 +405,7 @@ l25_fight (void)
 
   if (S_time2death <= 0)
     S_gamecond = 2;
-  smix_play (sound_greennose);
+  smix_play (sound_greennose_theme);
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       if (S_snowballs[i].M_active)

@@ -1,0 +1,24 @@
+#!/usr/bin/perl
+
+my $dir = shift;
+for my $file (glob "$dir/*")
+{
+  if ($file =~ /png$/)
+  {
+    print <<EOF;
+file $file
+type LoadTextureFromImage
+defasset
+EOF
+    next;
+  }
+  if ($file =~ /wav$/ || $file =~ /ogg$/)
+  {
+    print <<EOF;
+file $file
+type smix_open_*
+defasset
+EOF
+    next;
+  }
+}

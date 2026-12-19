@@ -1,0 +1,75 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+
+my $file = "";
+my $name = "";
+my $type = "";
+
+my $externpart = "";
+my $varspart = "";
+my $initpart = "";
+
+while (<>)
+{
+  if (/^\s*file\s+([^\s]+)\s*$/g)
+  {
+    $file = $1;
+    next;
+  }
+  if (/^\s*name\s+([^\s]+)\s*$/g)
+  {
+    $name = $1;
+    next;
+  }
+  if (/^\s*type\s+([^\s]+)\s*$/g)
+  {
+    $type = $1;
+    next;
+  }
+  if (/^\s*defasset\s*$/g)
+  {
+    next if $type ne "smix_open_*";
+    my $item_name = `basename $file`;
+    chomp $item_name;
+    $item_name =~ s/\./_/g;
+    my $full_item_name = $item_name;
+    $item_name =~ s/_[^\s_]+$//g;
+    $externpart .= "extern unsigned char assets_".$item_name."[];\n";
+    $externpart .= "extern int assets_".$item_name."_len;\n";
+    $varspart .= "int sound_".$item_name.";\n";
+    if ($full_item_name =~ /ogg$/)
+    {
+      $initpart .= "sound_$item_name = smix_open_ogg (assets_".$item_name.", assets_".$item_name."_len);\n";
+      next;
+    }
+    if ($full_item_name =~ /wav$/)
+    {
+      $initpart .= "sound_$item_name = smix_open_wav (assets_".$item_name.", assets_".$item_name."_len);\n";
+      next;
+    }
+    else
+    {
+      die "bad file format $item_name";
+    }
+
+    next;
+  }
+}
+print <<EOF;
+#include <stdint.h>
+#include <stddef.h>
+
+int  smix_open_wav  (uint8_t *data, size_t len);
+int  smix_open_ogg  (uint8_t *data, size_t len);
+
+$externpart
+
+$varspart
+
+void
+load_sounds (void)
+{
+$initpart
+}
+EOF

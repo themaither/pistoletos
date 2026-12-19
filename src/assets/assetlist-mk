@@ -1,0 +1,68 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+
+my $file;
+my $name;
+
+my $binpart = "";
+my $deplist = "";
+my $deplisto = "";
+my $cleanpart = "";
+
+while (<>)
+{
+  if (/^\s*file\s+([^\s]+)\s*$/g)
+  {
+    $file = $1;
+    next;
+  }
+  if (/^\s*name\s+([^\s]+)\s*$/g)
+  {
+    $name = $1;
+    next;
+  }
+  if (/^\s*defasset\s*$/g)
+  {
+    my $item_name = `basename $file`;
+    chomp $item_name;
+    $item_name =~ s/\./_/g;
+    $item_name =~ s/_[^\s_]+$//g;
+    $binpart .= <<EOF;
+$item_name-bin.c : Makefile assetlist \$(srcdir)/bin2c $file
+	\$(srcdir)/bin2c $file >$item_name-bin.c
+EOF
+    $cleanpart .= <<EOF;
+	rm -f $item_name-bin.c
+	rm -f $item_name-bin.o
+EOF
+    $deplist .= " $item_name-bin.c";
+    $deplisto .= " $item_name-bin.o";
+  }
+}
+print <<EOF;
+clean :
+$cleanpart
+	rm -f libassets.a
+	rm -f libtextures.a
+	rm -f sounds.c
+	rm -f sounds.o
+	rm -f textures.c
+	rm -f textures.o
+	rm -f Makefile
+	rm -f generated.mk
+	rm -f assetlist
+
+$binpart
+
+textures.c : Makefile generated.mk \$(srcdir)/assetlist-textures-c assetlist
+	\$(srcdir)/assetlist-textures-c <assetlist >textures.c
+
+sounds.c : Makefile generated.mk \$(srcdir)/assetlist-sounds-c assetlist
+	\$(srcdir)/assetlist-sounds-c <assetlist >sounds.c
+
+libassets.a : Makefile generated.mk $deplist textures.c sounds.c
+	\$(CC) -c $deplist textures.c sounds.c
+	\$(AR) r libassets.a $deplisto textures.o sounds.o
+
+EOF

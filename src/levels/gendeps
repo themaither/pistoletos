@@ -8,7 +8,7 @@ for my $ins (glob "$path/*.lvl.svg")
   $ins =~ /^$path\/(.*).lvl.svg$/g;
   my $name = $1;
   print <<EOF;
-$name.lvl.h : Makefile \${srcdir}/convert $ins
+$name.lvl.h : Makefile \$(builddir)/levels.mk \${srcdir}/convert $ins
 	xsltproc \${srcdir}/svg2rects.xslt $ins | \${srcdir}/rects2lvl | \${srcdir}/convert >$name.lvl.h
 EOF
 }

@@ -40,6 +40,7 @@ AC_CONFIG_FILES([
   ui8/Makefile
   src/Makefile
   src/levels/Makefile
+  src/assets/Makefile
 ])
 
 AC_CONFIG_HEADERS([config.h])

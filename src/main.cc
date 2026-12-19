@@ -26,9 +26,10 @@ main (int argc, char **argv)
   load_textures ();
   load_sounds ();
 
-  session_init ();
-  level_select_init ();
-  title_init ();
+  sit = 0;
+  session ();
+  level_select ();
+  title ();
 
   tmui_screen_host_push (mkdelegate (title), mkdelegate (title));
 

@@ -1,0 +1,66 @@
+#!/usr/bin/perl
+use strict;
+use warnings;
+
+my $file = "";
+my $name = "";
+my $type = "";
+
+my $externpart = "";
+my $varspart = "";
+my $initpart = "";
+
+while (<>)
+{
+  if (/^\s*file\s+([^\s]+)\s*$/g)
+  {
+    $file = $1;
+    next;
+  }
+  if (/^\s*name\s+([^\s]+)\s*$/g)
+  {
+    $name = $1;
+    next;
+  }
+  if (/^\s*type\s+([^\s]+)\s*$/g)
+  {
+    $type = $1;
+    next;
+  }
+  if (/^\s*defasset\s*$/g)
+  {
+    next if $type ne "LoadTextureFromImage";
+    my $item_name = `basename $file`;
+    chomp $item_name;
+    $item_name =~ s/\./_/g;
+    $item_name =~ s/_[^\s_]+$//g;
+    $externpart .= "extern unsigned char assets_".$item_name."[];\n";
+    $externpart .= "extern int assets_".$item_name."_len;\n";
+    $varspart .= "Texture2D ".$item_name."_texture;\n";
+    $initpart .= $item_name."_texture = LoadTextureFromMemory (assets_".$item_name.", assets_".$item_name."_len);\n";
+    next;
+  }
+}
+print <<EOF;
+#include <raylib.h>
+
+static Texture2D
+LoadTextureFromMemory (unsigned char *data, int length)
+{
+  Image image = LoadImageFromMemory (".png", data, length);
+  Texture2D texture = LoadTextureFromImage (image);
+  UnloadImage (image);
+  return texture;
+}
+
+$externpart
+
+$varspart
+
+void
+load_textures (void)
+{
+$initpart
+}
+
+EOF
