@@ -85,14 +85,6 @@ info (void)
 }
 
 static void
-info_draw (void)
-{
-  ui8_begin_host ();
-  ui8_draw (S_info, 0, 0, 640, 400);
-  ui8_host ();
-}
-
-static void
 info_open (void)
 {
   tmui_screen_host_push (mkdelegate (info), mkdelegate (info));
@@ -105,138 +97,122 @@ secret_cond (void)
 }
 
 void
-level_select_init (void)
-{
-  ui8_begin_stack ();
-  ui8_text ("Info");
-  ui8_button (mkdelegate (info_open));
-  ui8_begin_stack ();
-  ui8_text ("1");
-  ui8_button (mkdelegate_note (start_level, 1));
-  ui8_text ("2");
-  ui8_button (mkdelegate_note (start_level, 2));
-  ui8_text ("3");
-  ui8_button (mkdelegate_note (start_level, 3));
-  ui8_text ("4");
-  ui8_button (mkdelegate_note (start_level, 4));
-  ui8_text ("5");
-  ui8_button (mkdelegate_note (start_level, 5));
-  ui8_text ("6");
-  ui8_button (mkdelegate_note (start_level, 6));
-  ui8_text ("7");
-  ui8_button (mkdelegate_note (start_level, 7));
-  ui8_text ("8");
-  ui8_button (mkdelegate_note (start_level, 8));
-  ui8_text ("9");
-  ui8_button (mkdelegate_note (start_level, 9));
-  ui8_text ("10");
-  ui8_button (mkdelegate_note (start_level, 10));
-  ui8_text ("11");
-  ui8_button (mkdelegate_note (start_level, 11));
-  ui8_text ("12");
-  ui8_button (mkdelegate_note (start_level, 12));
-  ui8_hstack ();
-  ui8_text ("Facility Zero");
-  ui8_append_top ();
-
-  ui8_text ("???");
-  ui8_accent (DARKGRAY);
-  ui8_border ();
-
-  ui8_begin_stack ();
-  ui8_text ("1");
-  ui8_button (mkdelegate_note (start_level, 13));
-  ui8_text ("2");
-  ui8_button (mkdelegate_note (start_level, 14));
-  ui8_text ("3");
-  ui8_button (mkdelegate_note (start_level, 15));
-  ui8_hstack ();
-  ui8_text ("Bonus levels");
-  ui8_append_top ();
-
-  ui8_replace_if (secret_cond);
-
-  ui8_begin_stack ();
-  ui8_text ("1");
-  ui8_button (mkdelegate_note (start_level, 16));
-  ui8_text ("2");
-  ui8_button (mkdelegate_note (start_level, 17));
-  ui8_text ("3");
-  ui8_button (mkdelegate_note (start_level, 18));
-  ui8_text ("4");
-  ui8_button (mkdelegate_note (start_level, 19));
-  ui8_text ("5");
-  ui8_button (mkdelegate_note (start_level, 20));
-  ui8_text ("6");
-  ui8_button (mkdelegate_note (start_level, 21));
-  ui8_text ("7");
-  ui8_button (mkdelegate_note (start_level, 23));
-  ui8_text ("8");
-  ui8_button (mkdelegate_note (start_level, 22));
-  ui8_text ("9");
-  ui8_button (mkdelegate_note (start_level, 24));
-  ui8_text ("10");
-  ui8_button (mkdelegate_note (start_level, 25));
-  ui8_hstack ();
-  ui8_text ("Arctic Base");
-  ui8_append_top ();
-
-  ui8_stack ();
-  ui8_accent (BROWN);
-  ui8_light (WHITE);
-  ui8_dark (BLACK);
-  ui8_border ();
-  ui8_text ("<-- Back");
-  ui8_button (mkdelegate (back));
-  ui8_append_top ();
-  ui8_center ();
-  ui8_text ("=== Level Select ===");
-  ui8_append_top ();
-
-  S_top = ui8_hold ();
-
-  ui8_begin_stack ();
-  ui8_text ("You wake up in this wacky facility without");
-  ui8_text ("any memories of the past.  You don't feel");
-  ui8_text ("like being here, so escape at any cost!");
-  ui8_text ("Got it");
-  ui8_button (mkdelegate (info_close));
-  ui8_stack ();
-  ui8_text ("Lore");
-  ui8_my_window ();
-  ui8_center ();
-  S_info = ui8_hold ();
-}
-
-void
-level_select_draw (void)
-{
-  DrawTexture (bg_texture, 0, 0, WHITE);
-  ui8_begin_host ();
-  ui8_draw (S_top, 0, 0, 640, 400);
-  ui8_host ();
-}
-
-void
-level_select_update (void)
-{
-  smix_play (sound_title);
-
-  ui8_begin_host ();
-  ui8_update (S_top, 0, 0, 640, 400);
-  ui8_host ();
-}
-
-void
 level_select (void)
 {
-  switch (sit)
+  if (sit == SITUPDATE)
+    smix_play (sound_title);
+
+  if (sit == SITDRAW)
+    DrawTexture (bg_texture, 0, 0, WHITE);
+
+  if (sit == SITINIT)
     {
-    case SITINIT:
-      return level_select_init ();
-    case SITUPDATE:
-      return level_select_update ();
-    case SITDRAW:
-      return level_select_draw ();
+      ui8_begin_stack ();
+      ui8_text ("Info");
+      ui8_button (mkdelegate (info_open));
+      ui8_begin_stack ();
+      ui8_text ("1");
+      ui8_button (mkdelegate_note (start_level, 1));
+      ui8_text ("2");
+      ui8_button (mkdelegate_note (start_level, 2));
+      ui8_text ("3");
+      ui8_button (mkdelegate_note (start_level, 3));
+      ui8_text ("4");
+      ui8_button (mkdelegate_note (start_level, 4));
+      ui8_text ("5");
+      ui8_button (mkdelegate_note (start_level, 5));
+      ui8_text ("6");
+      ui8_button (mkdelegate_note (start_level, 6));
+      ui8_text ("7");
+      ui8_button (mkdelegate_note (start_level, 7));
+      ui8_text ("8");
+      ui8_button (mkdelegate_note (start_level, 8));
+      ui8_text ("9");
+      ui8_button (mkdelegate_note (start_level, 9));
+      ui8_text ("10");
+      ui8_button (mkdelegate_note (start_level, 10));
+      ui8_text ("11");
+      ui8_button (mkdelegate_note (start_level, 11));
+      ui8_text ("12");
+      ui8_button (mkdelegate_note (start_level, 12));
+      ui8_hstack ();
+      ui8_text ("Facility Zero");
+      ui8_append_top ();
+
+      ui8_text ("???");
+      ui8_accent (DARKGRAY);
+      ui8_border ();
+
+      ui8_begin_stack ();
+      ui8_text ("1");
+      ui8_button (mkdelegate_note (start_level, 13));
+      ui8_text ("2");
+      ui8_button (mkdelegate_note (start_level, 14));
+      ui8_text ("3");
+      ui8_button (mkdelegate_note (start_level, 15));
+      ui8_hstack ();
+      ui8_text ("Bonus levels");
+      ui8_append_top ();
+
+      ui8_replace_if (secret_cond);
+
+      ui8_begin_stack ();
+      ui8_text ("1");
+      ui8_button (mkdelegate_note (start_level, 16));
+      ui8_text ("2");
+      ui8_button (mkdelegate_note (start_level, 17));
+      ui8_text ("3");
+      ui8_button (mkdelegate_note (start_level, 18));
+      ui8_text ("4");
+      ui8_button (mkdelegate_note (start_level, 19));
+      ui8_text ("5");
+      ui8_button (mkdelegate_note (start_level, 20));
+      ui8_text ("6");
+      ui8_button (mkdelegate_note (start_level, 21));
+      ui8_text ("7");
+      ui8_button (mkdelegate_note (start_level, 23));
+      ui8_text ("8");
+      ui8_button (mkdelegate_note (start_level, 22));
+      ui8_text ("9");
+      ui8_button (mkdelegate_note (start_level, 24));
+      ui8_text ("10");
+      ui8_button (mkdelegate_note (start_level, 25));
+      ui8_hstack ();
+      ui8_text ("Arctic Base");
+      ui8_append_top ();
+
+      ui8_stack ();
+      ui8_accent (BROWN);
+      ui8_light (WHITE);
+      ui8_dark (BLACK);
+      ui8_border ();
+      ui8_text ("<-- Back");
+      ui8_button (mkdelegate (back));
+      ui8_append_top ();
+      ui8_center ();
+      ui8_text ("=== Level Select ===");
+      ui8_append_top ();
+
+      S_top = ui8_hold ();
+
+      ui8_begin_stack ();
+      ui8_text ("You wake up in this wacky facility without");
+      ui8_text ("any memories of the past.  You don't feel");
+      ui8_text ("like being here, so escape at any cost!");
+      ui8_text ("Got it");
+      ui8_button (mkdelegate (info_close));
+      ui8_stack ();
+      ui8_text ("Lore");
+      ui8_my_window ();
+      ui8_center ();
+      S_info = ui8_hold ();
     }
+
+  ui8_begin_host ();
+  if (sit == SITDRAW)
+    ui8_draw (S_top, 0, 0, 640, 400);
+
+  if (sit == SITUPDATE)
+    ui8_update (S_top, 0, 0, 640, 400);
+  ui8_host ();
 }
