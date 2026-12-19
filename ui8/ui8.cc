@@ -389,3 +389,9 @@ ui8_push_screen (int h)
 {
   tmui_screen_host_push (mkdelegate_note (S_ui8_update, h), mkdelegate_note (S_ui8_draw, h));
 }
+
+int
+ui8_descriptor (int idx)
+{
+  return S_numerated[idx].M_descriptor;
+}

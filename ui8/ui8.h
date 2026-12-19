@@ -150,9 +150,15 @@ void ui8_begin (void);
 void ui8_update (int d, int x, int y, int width, int height);
 void ui8_draw (int d, int x, int y, int width, int height);
 void ui8_min_request (int d, int *min_width, int *min_height);
+
+/* Either updates or draws depending on value of 'sit' variable. */
 void ui8 (int d, int x, int y, int width, int height);
 
-/* Functions for controls described in ui8_control_t */
+/* Returns internal descriptor of an element.  Should only be used
+   by code which creates the control, not the user of it. */
+int ui8_descriptor (int d);
+
+/* Functions for controls described in ui8_control_t. */
 void ui8_cupdate (ui8_control_t, int x, int y, int width, int height);
 void ui8_cdraw (ui8_control_t, int x, int y, int width, int height);
 void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
@@ -160,27 +166,31 @@ void ui8_cmin_request (ui8_control_t, int *min_width, int *min_height);
 void ui8_begin_host (void);
 void ui8_host (void);
 
-/* Showing ui8 */
+/* Showing ui8. */
 void ui8_push_screen (int d);
 
-/* Does this control do important stuff on user input */
+/* Does this control do important stuff on user input. */
 void ui8_select (void);
 void ui8_deselect (void);
 int ui8_selected (void);
 
-/* Prepare navigation state for next operation */
+/* Prepare navigation state for next operation. */
 void ui8_nav_reset (void);
 
-/* Check if navigation event was handled already */
+/* Check if navigation event was handled already. */
 int ui8_nav_handled (void);
 
-/* Indicate that you handled navigation event */
+/* Indicate that you handled navigation event. */
 void ui8_nav_handle (void);
 
-/* Queries */
+/* Queries. */
 int ui8_pressed (int d);
 
-/* Custom */
+/* For specific controls. */
+
+/* Pushes currently defined control to the back of the stack (or hstack)
+   control */
+extern void ui8_stack_push (int ui8h);
 
 #ifdef __cplusplus
 }

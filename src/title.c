@@ -16,6 +16,7 @@
 static int S_control;
 extern int sound_title;
 extern Texture2D bg_texture;
+int title_elements;
 
 static void
 play (void)
@@ -60,6 +61,7 @@ title (void)
 #endif
 
       ui8_stack ();
+      title_elements = ui8_hold ();
 
       ui8_accent (DARKBLUE);
       ui8_light (BLACK);

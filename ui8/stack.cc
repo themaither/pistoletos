@@ -243,3 +243,20 @@ ui8_hstack (void)
   ui8_create (desc);
   ui8_args_reset ();
 }
+
+extern "C" void
+ui8_stack_push (int ui8h)
+{
+  struct cont_stack &self = S_c_stacks.at (ui8_descriptor (ui8h));
+  ui8_control_t control = ui8_pop ();
+  self.M_controls.push_back (control);
+  if (control.M_interactive)
+    {
+      self.M_selids.push_back (self.M_whaton_cap);
+      ++self.M_whaton_cap;
+    }
+  else
+    {
+      self.M_selids.push_back (-1);
+    }
+}

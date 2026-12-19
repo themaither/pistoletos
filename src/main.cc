@@ -9,9 +9,11 @@
 #include <tmlib.h>
 #include <tmuilib.h>
 #include <progname.h>
+#include <ui8.h>
 
 extern "C" void load_textures (void);
 extern "C" void load_sounds (void);
+extern "C" void test_site (void);
 
 int
 main (int argc, char **argv)
@@ -43,6 +45,14 @@ main (int argc, char **argv)
   session ();
   level_select ();
   title ();
+  test_site ();
+
+  ui8_text ("Test site");
+  ui8_button (mkdelegate ([] {
+    tmui_screen_host_push (mkdelegate (test_site), mkdelegate (test_site));
+  }));
+
+  ui8_stack_push (title_elements);
 
   tmui_screen_host_push (mkdelegate (title), mkdelegate (title));
 

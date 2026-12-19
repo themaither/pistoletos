@@ -13,6 +13,7 @@ void title_init (void);
 void title_draw (void);
 void title_update (void);
 void title (void);
+extern int title_elements;
 
 #ifdef __cplusplus
 }

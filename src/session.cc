@@ -267,6 +267,7 @@ session_init ()
 
   ui8_center ();
   S_pause_ui = ui8_hold ();
+  ui8_pop ();
 }
 
 static void
