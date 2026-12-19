@@ -41,6 +41,8 @@ extern "C"
     SITDRAW
   };
 
+  /* Shitty way of doing coroutines. Changes behaviouer of some functions
+     when set to values from previosly defined enum. */
   extern int sit;
 
   /* Min and max for integers. */
@@ -52,6 +54,7 @@ extern "C"
   double fclamp (double, double low, double high);
   float fclampf (float, float low, float high);
 
+  /* You're not a true game developer if you don't know how lerp works. */
   float flerpf (float lh, float rh, float amount);
 
   /* Structure, that can store functions with different arguments.  You

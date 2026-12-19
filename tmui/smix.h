@@ -20,6 +20,8 @@ void smix_close_ogg (int);
 
 void smix_play    (int);
 void smix_stop    (void);
+
+/* Cannot be stopped.  Plays over sound started using 'smix_play'. */
 void smix_play_sfx (int);
 
 #ifdef __cplusplus

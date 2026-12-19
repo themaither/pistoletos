@@ -6,7 +6,8 @@
 namespace tmlib
 {
 
-/* Makes indicies without leaving gaps. */
+/* Generates unique numbers inside range which can then be freed and reused
+   (essentially malloc and free but for integers). */
 template <size_t Size> class linear_handle_allocator
 {
 private:
@@ -14,6 +15,7 @@ private:
   int M_count = 0;
 
 public:
+  /* Generates unique number. */
   int
   open (void)
   {
@@ -30,6 +32,7 @@ public:
     return -1;
   }
 
+  /* Closes numbers and makes it possible to generate it again. */
   void
   close (int i)
   {
@@ -38,6 +41,7 @@ public:
     --M_count;
   }
 
+  /* Check if we can still generate more numbers. */
   int
   free (void) const
   {

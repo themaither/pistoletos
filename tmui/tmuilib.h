@@ -18,13 +18,18 @@ void tmui_preinit (void);
 void tmui_init    (void);
 void tmui_unload  (void);
 
+/* You should put your update logic between 'tmui_begin_update' and
+   'tmui_update' */
 void tmui_begin_update   (void);
 void tmui_update         (void);
+
+/* Updates game state without waiting for frame end. */
 void tmui_logical_update (void);
 
 int  tmui_done    (void);
 void tmui_close   (void);
 
+/* Im going to deprecate all of that so no one cares. */
 void tmui_setdraw (void (*)(void));
 
 /* Can be set before 'tmui_init'. */
