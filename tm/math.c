@@ -35,5 +35,5 @@ fclampf (float x, float low, float high)
 float
 flerpf (float lhs, float rhs, float coef)
 {
-  return lhs * coef + rhs * (1.f - coef);
+  return rhs * coef + lhs * (1.f - coef);
 }
