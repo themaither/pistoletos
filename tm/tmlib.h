@@ -34,6 +34,15 @@ extern "C"
 
 #define DELME(...) progmsg (__VA_ARGS__)
 
+  enum
+  {
+    SITINIT,
+    SITUPDATE,
+    SITDRAW
+  };
+
+  extern int sit;
+
   /* Min and max for integers. */
   int min (int, int);
   int max (int, int);

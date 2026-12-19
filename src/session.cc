@@ -938,3 +938,17 @@ session_setnote (int note)
 {
   S_note = note;
 }
+
+extern "C" void
+session (void)
+{
+  switch (sit)
+    {
+    case SITINIT:
+      return session_init ();
+    case SITUPDATE:
+      return session_update ();
+    case SITDRAW:
+      return session_draw ();
+    }
+}

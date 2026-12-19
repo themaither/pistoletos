@@ -28,8 +28,8 @@ static void
 start_level (int id)
 {
   levels (id);
-  tmui_screen_host_push (mkdelegate (session_update),
-                         mkdelegate (session_draw));
+  tmui_screen_host_push (mkdelegate (session),
+                         mkdelegate (session));
   session_clear ();
   session_start ();
 }
@@ -68,18 +68,25 @@ info_close (void)
 }
 
 static void
-info_update (void)
+info (void)
 {
-  smix_play (sound_assignment);
+  if (sit == SITUPDATE)
+    smix_play (sound_assignment);
+
+  if (sit == SITDRAW)
+    DrawTexture (bg_texture, 0, 0, WHITE);
+
   ui8_begin_host ();
-  ui8_update (S_info, 0, 0, 640, 400);
+  if (sit == SITUPDATE)
+    ui8_update (S_info, 0, 0, 640, 400);
+  else if (sit == SITDRAW)
+    ui8_draw (S_info, 0, 0, 640, 400);
   ui8_host ();
 }
 
 static void
 info_draw (void)
 {
-  DrawTexture (bg_texture, 0, 0, WHITE);
   ui8_begin_host ();
   ui8_draw (S_info, 0, 0, 640, 400);
   ui8_host ();
@@ -88,7 +95,7 @@ info_draw (void)
 static void
 info_open (void)
 {
-  tmui_screen_host_push (mkdelegate (info_update), mkdelegate (info_draw));
+  tmui_screen_host_push (mkdelegate (info), mkdelegate (info));
 }
 
 static int
@@ -218,4 +225,18 @@ level_select_update (void)
   ui8_begin_host ();
   ui8_update (S_top, 0, 0, 640, 400);
   ui8_host ();
+}
+
+void
+level_select (void)
+{
+  switch (sit)
+    {
+    case SITINIT:
+      return level_select_init ();
+    case SITUPDATE:
+      return level_select_update ();
+    case SITDRAW:
+      return level_select_draw ();
+    }
 }

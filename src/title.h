@@ -12,6 +12,7 @@ extern "C"
 void title_init (void);
 void title_draw (void);
 void title_update (void);
+void title (void);
 
 #ifdef __cplusplus
 }

@@ -5,6 +5,7 @@
 const char *tmlib_progname;
 int tmlib_argc;
 char **tmlib_argv;
+int sit;
 
 void
 set_programname (const char *progname)

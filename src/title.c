@@ -20,8 +20,8 @@ extern Texture2D bg_texture;
 static void
 play (void)
 {
-  tmui_screen_host_push (mkdelegate (level_select_update),
-                         mkdelegate (level_select_draw));
+  tmui_screen_host_push (mkdelegate (level_select),
+                         mkdelegate (level_select));
 }
 
 static void
@@ -83,4 +83,18 @@ title_update (void)
   ui8_begin_host ();
   ui8_update (S_control, 0, 0, 640, 400);
   ui8_host ();
+}
+
+void
+title (void)
+{
+  switch (sit)
+    {
+    case SITINIT:
+      return title_init ();
+    case SITUPDATE:
+      return title_update ();
+    case SITDRAW:
+      return title_draw ();
+    }
 }

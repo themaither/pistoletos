@@ -108,6 +108,7 @@ tmui_begin_update (void)
 void
 tmui_logical_update (void)
 {
+  sit = SITUPDATE;
   hial_frame ();
 }
 
@@ -117,6 +118,7 @@ extern void tmui_screen_host_draw (void);
 void
 tmui_update (void)
 {
+  sit = SITUPDATE;
   if (!S_begin_update)
     tmui_begin_update ();
   S_begin_update = 0;
@@ -134,6 +136,7 @@ tmui_update (void)
     }
 
   BeginDrawing ();
+  sit = SITDRAW;
   ClearBackground (BLACK);
   if (S_draw)
     S_draw ();

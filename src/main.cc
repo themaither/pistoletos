@@ -30,7 +30,7 @@ main (int argc, char **argv)
   level_select_init ();
   title_init ();
 
-  tmui_screen_host_push (mkdelegate (title_update), mkdelegate (title_draw));
+  tmui_screen_host_push (mkdelegate (title), mkdelegate (title));
 
   while (!tmui_done ())
     {
