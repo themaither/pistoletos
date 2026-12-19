@@ -18,6 +18,8 @@ extern "C" Texture2D contraption2_texture;
 extern "C" Texture2D explosion1_texture;
 extern "C" Texture2D explosion2_texture;
 extern "C" Texture2D fire_texture;
+extern "C" Texture2D lights1_texture;
+extern "C" Texture2D lights2_texture;
 extern "C" int sound_explosion;
 extern "C" int sound_launch;
 
@@ -52,6 +54,7 @@ static float S_animtime2 = 0.f;
 static float S_animtime3 = 0.f;
 static float S_animtime4 = 0.f;
 static float S_time2death = 80.f;
+static float S_time2win = 10.f;
 
 static int S_sit = 0;
 
@@ -158,6 +161,70 @@ drawbg_dead (void)
       DrawTexture (fire_texture, 308 - 58, 258 - S_animtime4 * 120 - 40, WHITE);
       DrawRectangle (0, 215, 640, 400, c);
     }
+}
+
+static void
+drawbg_win (void)
+{
+  if (S_sit == 1)
+    {
+      DrawTexture (bg5_texture, 0, 0, WHITE);
+    }
+
+  if (S_sit == 0)
+    S_time2win -= GetFrameTime ();
+
+  if (S_sit == 1)
+    {
+      if (S_time2win > 0.f)
+        {
+          // TODO: sucks
+          char *t = strdupf ("%d", (int)(S_time2win));
+          DrawText (t, 194, 125, 30, RED);
+          free (t);
+        }
+    }
+
+  if (S_sit == 1)
+    {
+      DrawTexturePro (contraption_texture, { 0, 0, 98, 101 },
+                      { 308 + 60, 258, 98, 101 }, { -5, 136 }, 0,
+                      WHITE);
+      DrawTexturePro (tree_texture, { 0, 0, 51, 102 }, { 308, 258, 51, 102 },
+                      { 25, 142 }, 0, WHITE);
+    }
+
+  if (S_sit == 1)
+    {
+      Color c;
+      c = WHITE;
+      c.r = 80;
+      c.g = 80;
+      c.b = 80;
+      DrawRectangle (0, 215, 640, 400, c);
+    }
+
+  if (-S_time2win > 1.f)
+    {
+      Texture2D lights;
+      if (fmod (GetTime (), 2) < 1.f)
+        {
+          lights = lights1_texture;
+        }
+      else
+        {
+          lights = lights2_texture;
+        }
+      DrawTexture (lights, 0, 0, WHITE);
+    }
+
+  if (-S_time2win > 1.f && -S_time2win < 3.f)
+    {
+      Color c = WHITE;
+      c.a = 255 - (255 * (-(S_time2win + 1.f) / 2.f) - 1.f);
+      DrawRectangle (0, 0, 640, 400, c);
+    }
+
 }
 
 static float S_vel = 250.f;
@@ -315,6 +382,7 @@ l25_start (void)
   S_animtime3 = 0.f;
   S_animtime4 = 0.f;
   S_time2death = 80.f;
+  S_time2win = 10.f;
   S_n0 = 0;
   S_n1 = 0;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
@@ -406,6 +474,9 @@ l25_update (void)
   if (S_gamecond == 0)
     drawbg ();
 
+  if (S_gamecond == 1)
+    drawbg_win ();
+
   if (S_gamecond == 2)
     drawbg_dead ();
 
@@ -434,6 +505,9 @@ l25_draw (void)
 
   if (S_gamecond == 0)
     drawbg ();
+
+  if (S_gamecond == 1)
+    drawbg_win ();
 
   if (S_gamecond == 2)
     drawbg_dead ();
