@@ -56,8 +56,6 @@ static float S_animtime4 = 0.f;
 static float S_time2death = 80.f;
 static float S_time2win = 10.f;
 
-static int S_sit = 0;
-
 enum {
   SNOWBALLS_COUNT = 60
 };
@@ -82,7 +80,7 @@ drawbg (void)
 {
   Texture2D contrt;
   Color c;
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       if (fmod (GetTime (), 2) < 1.f)
         {
@@ -101,10 +99,10 @@ drawbg (void)
 
   if (S_animtime * 3 < 90)
     {
-      if (S_sit == 0)
+      if (sit == SITUPDATE)
         S_animtime += GetFrameTime ();
 
-      if (S_sit == 1)
+      if (sit == SITDRAW)
         {
           DrawTexturePro (contrt, {0, 0, 98, 101}, {308, 258, 98, 101}, {-5, 136}, -S_animtime * 3 + 90, WHITE);
           DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, -S_animtime * 3 + 90, WHITE);
@@ -114,12 +112,12 @@ drawbg (void)
     {
       if (S_animtime2 < 10.f)
         {
-          if (S_sit == 0)
+          if (sit == SITUPDATE)
             S_animtime2 += GetFrameTime ();
         }
       else
         {
-          if (S_sit == 1)
+          if (sit == SITDRAW)
             {
               // TODO: sucks
               char *t = strdupf ("%d", (int)(S_time2death));
@@ -128,27 +126,27 @@ drawbg (void)
             }
         }
 
-      if (S_sit == 1)
+      if (sit == SITDRAW)
         {
           DrawTexturePro (contrt, {0, 0, 98, 101}, {308 + S_animtime2 * 6, 258, 98, 101}, {-5, 136}, 0, WHITE);
           DrawTexturePro (tree_texture, {0, 0, 51, 102}, {308, 258, 51, 102}, {25, 142}, 0, WHITE);
         }
     }
 
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     DrawRectangle (0, 215, 640, 400, c);
 }
 
 static void
 drawbg_dead (void)
 {
-  if (S_sit == 0)
+  if (sit == SITUPDATE)
     S_animtime4 += GetFrameTime ();
 
-  if (S_sit == 0 && S_animtime4 > 5.f)
+  if (sit == SITUPDATE && S_animtime4 > 5.f)
     session_kill_player ();
 
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       DrawTexture (bg5_texture, 0, 0, WHITE);
       Color c;
@@ -166,15 +164,15 @@ drawbg_dead (void)
 static void
 drawbg_win (void)
 {
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       DrawTexture (bg5_texture, 0, 0, WHITE);
     }
 
-  if (S_sit == 0)
+  if (sit == SITUPDATE)
     S_time2win -= GetFrameTime ();
 
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       if (S_time2win > 0.f)
         {
@@ -185,7 +183,7 @@ drawbg_win (void)
         }
     }
 
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       DrawTexturePro (contraption_texture, { 0, 0, 98, 101 },
                       { 308 + 60, 258, 98, 101 }, { -5, 136 }, 0,
@@ -194,7 +192,7 @@ drawbg_win (void)
                       { 25, 142 }, 0, WHITE);
     }
 
-  if (S_sit == 1)
+  if (sit == SITDRAW)
     {
       Color c;
       c = WHITE;
@@ -202,29 +200,28 @@ drawbg_win (void)
       c.g = 80;
       c.b = 80;
       DrawRectangle (0, 215, 640, 400, c);
-    }
 
-  if (-S_time2win > 1.f)
-    {
-      Texture2D lights;
-      if (fmod (GetTime (), 2) < 1.f)
+      if (-S_time2win > 1.f)
         {
-          lights = lights1_texture;
+          Texture2D lights;
+          if (fmod (GetTime (), 2) < 1.f)
+            {
+              lights = lights1_texture;
+            }
+          else
+            {
+              lights = lights2_texture;
+            }
+          DrawTexture (lights, 0, 0, WHITE);
         }
-      else
+
+      if (-S_time2win > 1.f && -S_time2win < 3.f)
         {
-          lights = lights2_texture;
+          Color c = WHITE;
+          c.a = 255 - (255 * (-(S_time2win + 1.f) / 2.f) - 1.f);
+          DrawRectangle (0, 0, 640, 400, c);
         }
-      DrawTexture (lights, 0, 0, WHITE);
     }
-
-  if (-S_time2win > 1.f && -S_time2win < 3.f)
-    {
-      Color c = WHITE;
-      c.a = 255 - (255 * (-(S_time2win + 1.f) / 2.f) - 1.f);
-      DrawRectangle (0, 0, 640, 400, c);
-    }
-
 }
 
 static float S_vel = 250.f;
@@ -469,8 +466,6 @@ l25_fight (void)
 void
 l25_update (void)
 {
-  S_sit = 0;
-
   if (S_gamecond == 0)
     drawbg ();
 
@@ -501,8 +496,6 @@ l25_update (void)
 void
 l25_draw (void)
 {
-  S_sit = 1;
-
   if (S_gamecond == 0)
     drawbg ();
 
