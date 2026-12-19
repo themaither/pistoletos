@@ -2,16 +2,9 @@
 
 #include "tmlib.h"
 
-const char *tmlib_progname;
 int tmlib_argc;
 char **tmlib_argv;
 int sit;
-
-void
-set_programname (const char *progname)
-{
-  tmlib_progname = progname;
-}
 
 void screen_host_init (void);
 void strfields_init (void);

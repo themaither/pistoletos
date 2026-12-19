@@ -1,6 +1,6 @@
 #!/usr/bin/sh
 echo Running gnulib-tool
-${GNULIB_TOOL:-gnulib-tool} --import string-buffer >/dev/null
+${GNULIB_TOOL:-gnulib-tool} --import string-buffer progname >/dev/null
 
 echo Running autoheader
 ${AUTOHEADER:-autoheader}

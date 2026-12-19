@@ -16,12 +16,6 @@ extern "C"
   /* Does what 'tm_init' does, but in opposite way. */
   void tm_unload (void);
 
-  /* Usually set to argv[0]. */
-  void set_programname (const char *);
-
-  /* Get program name. */
-  const char *programname (void);
-
   /* Print a stylized message. */
   void progmsg (const char *fmt, ...);
 

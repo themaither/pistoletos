@@ -4,8 +4,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-
-extern const char *tmlib_progname;
+#include <progname.h>
 
 void
 progmsg (const char *fmt, ...)
@@ -13,7 +12,7 @@ progmsg (const char *fmt, ...)
   va_list args;
   va_start (args, fmt);
 
-  fprintf (stderr, "%s: ", tmlib_progname);
+  fprintf (stderr, "%s: ", program_name);
   vfprintf (stderr, fmt, args);
   fprintf (stderr, "\n");
 
@@ -23,7 +22,7 @@ progmsg (const char *fmt, ...)
 void
 vprogmsg (const char *fmt, va_list ap)
 {
-  fprintf (stderr, "%s: ", tmlib_progname);
+  fprintf (stderr, "%s: ", program_name);
   vfprintf (stderr, fmt, ap);
   fprintf (stderr, "\n");
 

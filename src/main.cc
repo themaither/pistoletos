@@ -8,6 +8,7 @@
 #include <title.h>
 #include <tmlib.h>
 #include <tmuilib.h>
+#include <progname.h>
 
 extern "C" void load_textures (void);
 extern "C" void load_sounds (void);
@@ -16,7 +17,7 @@ int
 main (int argc, char **argv)
 {
   tm_init (argc, argv);
-  set_programname (argv[0]);
+  set_program_name (argv[0]);
   iosync_timeout (0);
   tmui_preinit ();
 
