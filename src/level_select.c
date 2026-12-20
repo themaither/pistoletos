@@ -90,6 +90,7 @@ level_select (void)
       ui8_accent (DARKGRAY);
       ui8_border ();
 
+      /*
       ui8_begin_stack ();
       ui8_text ("1");
       ui8_button (mkdelegate_note (start_level, 13));
@@ -102,6 +103,7 @@ level_select (void)
       ui8_append_top ();
 
       ui8_replace_if (secret_cond);
+      */ /* sorry */
 
       ui8_begin_stack ();
       ui8_text ("1");

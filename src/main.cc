@@ -47,12 +47,15 @@ main (int argc, char **argv)
   title ();
   test_site ();
 
-  ui8_text ("Test site");
-  ui8_button (mkdelegate ([] {
-    tmui_screen_host_push (mkdelegate (test_site), mkdelegate (test_site));
-  }));
+  if (false)
+    {
+      ui8_text ("Test site");
+      ui8_button (mkdelegate ([] {
+        tmui_screen_host_push (mkdelegate (test_site), mkdelegate (test_site));
+      }));
 
-  ui8_stack_push (title_elements);
+      ui8_stack_push (title_elements);
+    }
 
   tmui_screen_host_push (mkdelegate (title), mkdelegate (title));
 
