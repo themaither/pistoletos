@@ -3,6 +3,10 @@
                 xmlns:s="http://www.w3.org/2000/svg" version="1.0">
   <xsl:output method="text" indent="yes"/>
 
+  <xsl:template match="text()|@*">
+    <xsl:apply-templates />
+  </xsl:template>
+
   <xsl:template match="s:g/s:rect">
     x <xsl:value-of select="@x"/>
     y <xsl:value-of select="@y"/>

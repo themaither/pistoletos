@@ -14,7 +14,6 @@
 #include <ui8.h>
 
 static int S_top;
-static int S_info;
 
 uint16_t level_select_secret;
 
@@ -40,53 +39,6 @@ back (void)
   tmui_screen_host_pop ();
 }
 
-/*
-  '* any control *' ; body
-  '* any control *' ; title
-  'ui8_my_window'
-*/
-static void
-ui8_my_window ()
-{
-  ui8_control_t title = ui8_pop ();
-
-  ui8_accent (DARKBLUE);
-  ui8_light (BLACK);
-  ui8_dark (WHITE);
-  ui8_border ();
-
-  ui8_push (title);
-  ui8_append_top ();
-
-  ui8_border ();
-}
-
-static void
-info_close (void)
-{
-  tmui_screen_host_pop ();
-}
-
-static void
-info (void)
-{
-  if (sit == SITUPDATE)
-    smix_play (sound_assignment);
-
-  if (sit == SITDRAW)
-    DrawTexture (bg_texture, 0, 0, WHITE);
-
-  ui8_begin_host ();
-  ui8 (S_info, 0, 0, 640, 400);
-  ui8_host ();
-}
-
-static void
-info_open (void)
-{
-  tmui_screen_host_push (mkdelegate (info), mkdelegate (info));
-}
-
 static int
 secret_cond (void)
 {
@@ -105,8 +57,6 @@ level_select (void)
   if (sit == SITINIT)
     {
       ui8_begin_stack ();
-      ui8_text ("Info");
-      ui8_button (mkdelegate (info_open));
       ui8_begin_stack ();
       ui8_text ("1");
       ui8_button (mkdelegate_note (start_level, 1));
@@ -191,18 +141,6 @@ level_select (void)
       ui8_append_top ();
 
       S_top = ui8_hold ();
-
-      ui8_begin_stack ();
-      ui8_text ("You wake up in this wacky facility without");
-      ui8_text ("any memories of the past.  You don't feel");
-      ui8_text ("like being here, so escape at any cost!");
-      ui8_text ("Got it");
-      ui8_button (mkdelegate (info_close));
-      ui8_stack ();
-      ui8_text ("Lore");
-      ui8_my_window ();
-      ui8_center ();
-      S_info = ui8_hold ();
     }
 
   ui8_begin_host ();
