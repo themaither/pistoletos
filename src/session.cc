@@ -176,6 +176,12 @@ info (void)
       ui8_text ("You wake up in this wacky facility without");
       ui8_text ("any memories of the past.  You don't feel");
       ui8_text ("like being here, so escape at any cost!");
+      ui8_text ("");
+      ui8_text (" == Controls == ");
+      ui8_text ("A,D --- move");
+      ui8_text ("Space --- jump");
+      ui8_text ("E,Enter,Numpad+,Backslash,Mouse --- shoot");
+      ui8_text ("Alt+F4 --- win");
       ui8_text ("Got it");
       ui8_button (mkdelegate (tmui_screen_host_pop));
       ui8_stack ();
