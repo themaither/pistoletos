@@ -7,6 +7,24 @@
 #include <raylib.h>
 #include <math.h>
 #include <smix.h>
+#include <ui8.h>
+#include <tmuilib.h>
+
+static void
+ui8_my_window ()
+{
+  ui8_control_t title = ui8_pop ();
+
+  ui8_accent (DARKBLUE);
+  ui8_light (BLACK);
+  ui8_dark (WHITE);
+  ui8_border ();
+
+  ui8_push (title);
+  ui8_append_top ();
+
+  ui8_border ();
+}
 
 extern "C" int session_get_wall_idx (int id);
 extern "C" Texture2D greennose_texture;
@@ -21,6 +39,7 @@ extern "C" Texture2D fire_texture;
 extern "C" Texture2D lights1_texture;
 extern "C" Texture2D lights2_texture;
 extern "C" int sound_explosion;
+extern "C" int sound_roll;
 extern "C" int sound_launch;
 
 extern player session_player;
@@ -33,6 +52,36 @@ static int S_bossy = 0;
 static int S_n0 = 0;
 static int S_n1 = 0;
 static int S_gamecond = 0;
+
+static void
+info (void)
+{
+  static int S_info;
+  if (sit == SITINIT)
+    {
+      ui8_begin_stack ();
+      ui8_text ("Greennose was defeated!");
+      ui8_text ("We are grateful for your service.");
+      ui8_text ("You may wander around and then quit from pause menu.");
+      ui8_text ("Yea");
+      ui8_button (mkdelegate (tmui_screen_host_pop));
+      ui8_stack ();
+      ui8_text ("Good news!");
+      ui8_my_window ();
+      ui8_center ();
+      S_info = ui8_hold ();
+    }
+
+  if (sit == SITUPDATE)
+    smix_play (sound_roll);
+
+  if (sit == SITDRAW)
+    session ();
+
+  ui8_begin_host ();
+  ui8 (S_info, 0, 0, 640, 400);
+  ui8_host ();
+}
 
 struct snowball {
   float M_x = 0.f;
@@ -222,6 +271,24 @@ drawbg_win (void)
           DrawRectangle (0, 0, 640, 400, c);
         }
     }
+
+  static int S_sow;
+  if (sit == SITINIT)
+    S_sow = 0;
+
+  if (sit == SITUPDATE)
+    {
+      if (-S_time2win > 5.f)
+        {
+          smix_play (sound_roll);
+        }
+
+      if (-S_time2win > 12.5f && !S_sow)
+        {
+          tmui_screen_host_push (mkdelegate (info), mkdelegate (info));
+          S_sow = 1;
+        }
+    }
 }
 
 static float S_vel = 250.f;
@@ -382,6 +449,10 @@ l25_start (void)
   S_time2win = 10.f;
   S_n0 = 0;
   S_n1 = 0;
+  int bsit = sit;
+  sit = SITINIT;
+  info ();
+  sit = bsit;
   for (size_t i = 0; i < SNOWBALLS_COUNT; ++i)
     {
       S_snowballs[i].M_active = 0;
@@ -481,6 +552,7 @@ l25_update (void)
       return;
     }
 
+  if (-S_time2win < 5.f)
   smix_stop ();
   if (S_bosshp > 0)
     {
