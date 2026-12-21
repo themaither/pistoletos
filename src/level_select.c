@@ -86,24 +86,6 @@ level_select (void)
       ui8_text ("Facility Zero");
       ui8_append_top ();
 
-      ui8_text ("???");
-      ui8_accent (DARKGRAY);
-      ui8_border ();
-
-      /*
-      ui8_begin_stack ();
-      ui8_text ("1");
-      ui8_button (mkdelegate_note (start_level, 13));
-      ui8_text ("2");
-      ui8_button (mkdelegate_note (start_level, 14));
-      ui8_text ("3");
-      ui8_button (mkdelegate_note (start_level, 15));
-      ui8_hstack ();
-      ui8_text ("Bonus levels");
-      ui8_append_top ();
-
-      ui8_replace_if (secret_cond);
-      */ /* sorry */
 
       ui8_begin_stack ();
       ui8_text ("1");
@@ -129,6 +111,25 @@ level_select (void)
       ui8_hstack ();
       ui8_text ("Arctic Base");
       ui8_append_top ();
+
+      ui8_text ("???");
+      ui8_accent (DARKGRAY);
+      ui8_border ();
+
+      /*
+      ui8_begin_stack ();
+      ui8_text ("1");
+      ui8_button (mkdelegate_note (start_level, 13));
+      ui8_text ("2");
+      ui8_button (mkdelegate_note (start_level, 14));
+      ui8_text ("3");
+      ui8_button (mkdelegate_note (start_level, 15));
+      ui8_hstack ();
+      ui8_text ("Bonus levels");
+      ui8_append_top ();
+
+      ui8_replace_if (secret_cond);
+      */ /* sorry */
 
       ui8_stack ();
       ui8_accent (BROWN);
