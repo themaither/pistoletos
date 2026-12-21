@@ -83,11 +83,6 @@ main (int argc, char **argv)
               progmsg ("%s: unrecognized command '%s'", recvinfo (), strf (0));
               progmsg ("%s: type 'help' for more info", recvinfo ());
             }
-
-          if (feof (stdin))
-            {
-              break;
-            }
         }
 
       tmui_update ();

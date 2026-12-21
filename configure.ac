@@ -3,8 +3,8 @@
 
 AC_PREREQ([2.73])
 AC_INIT([Pistoletos],
-        m4_esyscmd_s([git describe --always --tags]),
-        m4_esyscmd_s([git config get user.email]))
+        [v0.1.0],
+        [themaither@gmail.com])
 AC_CONFIG_MACRO_DIRS([m4])
 AM_INIT_AUTOMAKE([foreign subdir-objects])
 
