@@ -535,9 +535,6 @@ session_draw (void)
 
   for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
     {
-      if (wall.M_derelict)
-        continue;
-
       Texture2D texture;
       switch (wall.M_texture)
         {
@@ -677,7 +674,7 @@ session_destroy_wall (int id)
   for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
     if (wall.M_id == id)
       {
-        wall.M_derelict = 1;
+        session_registry.destroy (entity);
         return;
       }
 }
@@ -889,7 +886,7 @@ session_update (void)
 
       if (CheckCollisionRecs (surf, wall_rect))
         {
-          if (!wall.M_slippery && !wall.M_derelict)
+          if (!wall.M_slippery)
             S_drag = 1;
           S_grounded = true;
           break;
@@ -968,9 +965,6 @@ session_update (void)
          about it having O(n^2) time complexity or something. */
       for (auto &&[wall_entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
         {
-          if (wall.M_derelict)
-            continue;
-
           Vector2 bullet_rect;
           Rectangle wall_rect;
           bullet_rect.x = bulletpos.M_x;
@@ -985,7 +979,7 @@ session_update (void)
             {
               if (wall.M_breakable == 1)
                 {
-                  wall.M_derelict = 1;
+                  session_registry.destroy (wall_entity);
                 }
 
               if (!hit && wall.M_button)
@@ -1016,7 +1010,7 @@ session_update (void)
                   hit = 1;
                 }
 
-              session_registry.erase<struct bullet> (bullet_entity);
+              session_registry.destroy (bullet_entity);
 
               break;
             }
@@ -1035,11 +1029,6 @@ session_update (void)
      the easiest collision system that i know, and also the jankiest. */
   for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
     {
-      if (wall.M_derelict)
-        {
-          continue;
-        }
-
       float colx = 0.f;
       float coly = 0.f;
 

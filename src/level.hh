@@ -52,9 +52,6 @@ struct wall
   /* Removed if bullet hits it. */
   int M_breakable = 0;
 
-  /* Wall does not exist. */
-  int M_derelict = 0;
-
   /* What texture wall has. */
   int M_texture = 0;
 
