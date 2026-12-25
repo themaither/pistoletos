@@ -132,8 +132,8 @@ player session_player;
 
 entt::registry session_registry;
 
-static bonus S_bonus;
-static int S_has_bonus;
+static bonus session_bonus;
+static int session_has_bonus;
 
 void
 session_kill_player (void)
@@ -165,7 +165,7 @@ session_clear (void)
 
   session_registry.clear ();
 
-  S_has_bonus = 0;
+  session_has_bonus = 0;
 }
 
 static void
@@ -289,39 +289,6 @@ session_start (void)
 
   session_clear ();
   level2session ();
-#if 0 // This should be in 'session_mkrectangle'
-  session_player.M_x = level.M_player.M_x;
-  session_player.M_y = level.M_player.M_y;
-  session_player.M_sx = 0;
-  session_player.M_sy = 0;
-
-  for (auto &&wall : level.M_walls)
-    {
-      auto entity = session_registry.create();
-      session_registry.emplace<struct position> (entity, wall.M_x, wall.M_y);
-      session_registry.emplace<struct wall> (entity, wall);
-    }
-
-  for (auto &&trigger : level.M_triggers)
-    {
-      auto entity = session_registry.create();
-      session_registry.emplace<struct position> (entity, trigger.M_x, trigger.M_y);
-      session_registry.emplace<struct trigger> (entity, trigger);
-    }
-
-  S_has_bonus = level.M_has_bonus;
-  S_bonus.M_x = level.M_bonus.M_x;
-  S_bonus.M_y = level.M_bonus.M_y;
-
-  session_enable_camera = level.M_enable_camera;
-  session_camera_top_bound = level.M_camera_top_bound;
-  session_camera_left_bound = level.M_camera_left_bound;
-  session_camera_right_bound = level.M_camera_right_bound;
-  session_camera_bottom_bound = level.M_camera_bottom_bound;
-  session_camera_bounds = level.M_camera_bounds;
-
-  session_nobj = level.M_nobj;
-#endif
   if (session_levelno == 24)
     l24_start ();
 
@@ -617,11 +584,11 @@ session_draw (void)
                      YELLOW);
     }
 
-  if (S_has_bonus)
+  if (session_has_bonus)
     {
       DrawTexture (pickup_texture,
-                   S_bonus.M_x + session_offset_x - 10.f,
-                   S_bonus.M_y + session_offset_y - 10.f, WHITE);
+                   session_bonus.M_x + session_offset_x - 10.f,
+                   session_bonus.M_y + session_offset_y - 10.f, WHITE);
     }
 
 }
@@ -960,7 +927,7 @@ session_update (void)
         }
     }
 
-  if (S_has_bonus)
+  if (session_has_bonus)
     {
       Rectangle bonus;
       Rectangle player;
@@ -970,14 +937,14 @@ session_update (void)
       player.width = 20;
       player.height = 20;
 
-      bonus.x = S_bonus.M_x - 10;
-      bonus.y = S_bonus.M_y - 10;
+      bonus.x = session_bonus.M_x - 10;
+      bonus.y = session_bonus.M_y - 10;
       bonus.width = 20;
       bonus.height = 20;
 
       if (CheckCollisionRecs (player, bonus))
         {
-          S_has_bonus = 0;
+          session_has_bonus = 0;
           smix_play_sfx (sound_secret_sfx);
           level_select_secret |= S_note;
         }
