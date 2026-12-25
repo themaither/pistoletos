@@ -65,15 +65,11 @@ struct wall
 
 struct bullet
 {
-  float M_x;
-  float M_y;
   float M_sx = 0;
 };
 
 struct trigger
 {
-  float M_x;
-  float M_y;
   float M_width = 0;
   float M_height = 0;
   int M_type;
