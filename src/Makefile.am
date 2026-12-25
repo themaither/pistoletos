@@ -23,6 +23,9 @@ pistoletos_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libt
 pistoletos_SOURCES = main.cc \
                   session.cc session.h session_cli.c bits/session/level_interface.hh \
                   bits/session/bonus.hh \
+                  bits/session/triggers.hh \
+                  bits/session/camera.hh \
+                  bits/session/pause_screen.hh \
                   level.hh level.cc level_cli.c \
                   title.c title.h \
                   level_select.c level_select.h \

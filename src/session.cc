@@ -524,41 +524,14 @@ session_setnote (int note)
 }
 
 #include <bits/session/bonus.hh>
+#include <bits/session/triggers.hh>
+#include <bits/session/camera.hh>
+#include <bits/session/pause_screen.hh>
 
 extern "C" void
 session (void)
 {
-  /* Camera */
-  if (sit == SITDRAW)
-    {
-      if (session_enable_camera)
-        {
-          session_offset_x = -flerpf (-session_offset_x, (session_player.M_x - 320 + session_camera_offset_x), 0.35);
-          session_offset_y = -flerpf (-session_offset_y, (session_player.M_y - 200 + session_camera_offset_y), 0.35);
-
-          if (session_camera_bounds & LEFT)
-            {
-              session_offset_x
-                  = fminf (session_offset_x, -session_camera_left_bound);
-            }
-          if (session_camera_bounds & TOP)
-            {
-              session_offset_y
-                  = fminf (session_offset_y, -session_camera_top_bound);
-            }
-          if (session_camera_bounds & RIGHT)
-            {
-              session_offset_x
-                  = fmaxf (session_offset_x, -session_camera_right_bound + 640);
-            }
-          if (session_camera_bounds & BOTTOM)
-            {
-              session_offset_y
-                  = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
-            }
-        }
-
-    }
+  camera ();
 
   /* Background */
   if (sit == SITDRAW)
@@ -580,7 +553,6 @@ session (void)
         }
     }
 
-
   /* Information screens */
   if (sit == SITINIT)
     {
@@ -601,47 +573,7 @@ session (void)
       clibus_push ("level", level_cli);
     }
 
-  /* Pause screen */
-  if (sit == SITINIT)
-    {
-      ui8_begin_stack ();
-      ui8_text ("Resume");
-      ui8_button (mkdelegate (pause_resume));
-      ui8_text ("Restart");
-      ui8_button (mkdelegate (pause_restart));
-
-      ui8_text ("Sound: off");
-      ui8_button (mkdelegate (smix_enable));
-
-      ui8_text ("Sound: on");
-      ui8_button (mkdelegate (smix_disable));
-
-      ui8_replace_if (smix_enabled);
-
-      ui8_text ("Quit");
-      ui8_button (mkdelegate (pause_quit));
-
-      ui8_stack ();
-      ui8_accent (DARKBLUE);
-      ui8_light (BLACK);
-      ui8_dark (WHITE);
-      ui8_border ();
-      ui8_text ("Game paused");
-      ui8_append_top ();
-      ui8_border ();
-
-      ui8_center ();
-      S_pause_ui = ui8_hold ();
-      ui8_pop ();
-    }
-  if (sit == SITUPDATE)
-    {
-      if (IsKeyPressed (KEY_ESCAPE))
-        {
-          tmui_screen_host_push (mkdelegate (pause_menu),
-                                 mkdelegate (pause_menu));
-        }
-    }
+  pause_screen ();
 
   /* Special for level 24 and 25 */
   if (sit == SITUPDATE)
@@ -1077,44 +1009,7 @@ session (void)
 
     }
 
-  /* Triggers */
-  if (sit == SITUPDATE)
-    {
-      for (auto &&[entity, trigger, triggerpos, triggersize] : session_registry.view<trigger, position, size> ().each ())
-        {
-          Rectangle trigger_rect;
-          Rectangle player;
-
-          trigger_rect.x = triggerpos.M_x - triggersize.M_width / 2;
-          trigger_rect.y = triggerpos.M_y - triggersize.M_height / 2;
-          trigger_rect.width = triggersize.M_width;
-          trigger_rect.height = triggersize.M_height;
-
-          player.x = session_player.M_x - 10;
-          player.y = session_player.M_y - 10;
-          player.width = 20;
-          player.height = 20;
-
-          if (CheckCollisionRecs (trigger_rect, player))
-            {
-              switch (trigger.M_type)
-                {
-                case TYPE_TRIGGER_NEXT:
-                  if (S_timer_cond != 0)
-                    break;
-                  S_timer_cond = 2;
-                  smix_play_sfx (sound_win_sfx);
-                  S_timer = 0.3f;
-                  S_timer_enable = 1;
-                  break;
-                case TYPE_TRIGGER_DEAD:
-                  session_kill_player ();
-                  break;
-                }
-            }
-        }
-    }
-
+  triggers ();
   bonus ();
 }
 

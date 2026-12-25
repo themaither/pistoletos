@@ -1,4 +1,4 @@
-void
+static void
 bonus (void)
 {
   if (sit == SITUPDATE)
