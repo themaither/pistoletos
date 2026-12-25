@@ -355,11 +355,6 @@ pause_quit (void)
 extern "C" void session_cli (void);
 extern "C" void level_cli (void);
 
-extern "C" void
-session_init ()
-{
-}
-
 static void
 DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 {
@@ -369,15 +364,6 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
         DrawTexture (texture, x + i * texture.width, y + j * texture.height,
                      WHITE);
       }
-}
-
-
-extern "C" void
-session_draw (void)
-{
-
-
-
 }
 
 static Vector2
@@ -523,11 +509,6 @@ struct wall &
 session_get_wall_direct (int vidx)
 {
   return session_registry.get<wall> (S_idx2ent[vidx]);
-}
-
-extern "C" void
-session_update (void)
-{
 }
 
 decltype (session_registry.view<bullet, position> ().each ())

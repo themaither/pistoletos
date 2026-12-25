@@ -15,9 +15,6 @@ extern int session_levelno;
 extern float session_camera_offset_x;
 extern float session_camera_offset_y;
 
-void session_init (void);
-void session_draw (void);
-void session_update (void);
 void session (void);
 void session_reset (void);
 
