@@ -10,7 +10,6 @@
 #include <session.h>
 #include <assert.h>
 
-level_t level;
 int level_nodefering = 0;
 
 enum

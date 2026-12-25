@@ -91,22 +91,4 @@ enum
   TYPE_TRIGGER_DEAD,
 };
 
-typedef struct
-{
-  player M_player;
-  std::vector<wall> M_walls;
-  std::vector<trigger> M_triggers;
-  bonus M_bonus;
-  int M_has_bonus;
-  int M_enable_camera;
-  int M_camera_bounds;
-  int M_camera_top_bound;
-  int M_camera_bottom_bound;
-  int M_camera_left_bound;
-  int M_camera_right_bound;
-  int M_nobj;
-} level_t;
-
-extern level_t level;
-
 #endif /* LEVEL_HH_INCLUDED */
