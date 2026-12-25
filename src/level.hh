@@ -7,12 +7,6 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 #include <vector>
 #include <raylib.h>
 
-struct position
-{
-  float M_x = 320;
-  float M_y = 200;
-};
-
 struct player
 {
   float M_x = 320;
@@ -30,10 +24,28 @@ struct player
   float M_speed = 130;
 };
 
-struct wall
+struct bonus
+{
+  int M_x;
+  int M_y;
+};
+
+/* structs above are not used in this component mumbo-jumbo. */
+
+struct position
+{
+  float M_x = 320;
+  float M_y = 200;
+};
+
+struct size
 {
   float M_width = 0;
   float M_height = 0;
+};
+
+struct wall
+{
   /* Does drag apply. */
   int M_slippery = 0;
 
@@ -70,8 +82,6 @@ struct bullet
 
 struct trigger
 {
-  float M_width = 0;
-  float M_height = 0;
   int M_type;
 };
 
@@ -93,12 +103,6 @@ enum
   TYPE_CAMERA_RIGHT_BOUND,
   TYPE_CAMERA_BOTTOM_BOUND,
   TYPE_DISABLE_BJ,
-};
-
-struct bonus
-{
-  int M_x;
-  int M_y;
 };
 
 typedef struct

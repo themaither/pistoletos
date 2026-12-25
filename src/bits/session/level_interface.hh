@@ -52,6 +52,7 @@ extern "C" void
 session_mkrectangle ()
 {
   struct position pos;
+  struct size siz;
   struct wall w;
   struct trigger t;
   entt::entity en;
@@ -59,8 +60,8 @@ session_mkrectangle ()
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_texture = 0;
       w.M_target_x = x;
       w.M_target_y = y;
@@ -68,6 +69,7 @@ session_mkrectangle ()
       w.M_id = id;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       return;
     }
@@ -75,8 +77,8 @@ session_mkrectangle ()
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_breakable = 1;
       w.M_texture = 1;
       w.M_target_x = x;
@@ -85,14 +87,15 @@ session_mkrectangle ()
       w.M_id = id;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
     }
   if (type == hashh ("button"))
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_texture = 4;
       w.M_target_x = x;
       w.M_target_y = y;
@@ -102,14 +105,15 @@ session_mkrectangle ()
       w.M_target_id = 1;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
     }
   if (type == hashh ("wall_grid"))
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_texture = 3;
       w.M_skipsbullet = 1;
       w.M_target_x = x;
@@ -118,14 +122,15 @@ session_mkrectangle ()
       w.M_id = id;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
     }
   if (type == hashh ("wall_ice"))
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_slippery = 1;
       w.M_texture = 2;
       w.M_target_x = x;
@@ -134,14 +139,15 @@ session_mkrectangle ()
       w.M_id = id;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
     }
   if (type == hashh ("wall_door"))
     {
       pos.M_x = x;
       pos.M_y = y;
-      w.M_width = width;
-      w.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       w.M_texture = 6;
       w.M_target_x = x;
       w.M_target_y = y - height;
@@ -149,6 +155,7 @@ session_mkrectangle ()
       w.M_id = id;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
     }
   if (type == hashh ("player"))
@@ -160,22 +167,24 @@ session_mkrectangle ()
     {
       pos.M_x = x;
       pos.M_y = y;
-      t.M_width = width;
-      t.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       t.M_type = TYPE_TRIGGER_NEXT;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct trigger> (en, t);
     }
   if (type == hashh ("trigger_dead"))
     {
       pos.M_x = x;
       pos.M_y = y;
-      t.M_width = width;
-      t.M_height = height;
+      siz.M_width = width;
+      siz.M_height = height;
       t.M_type = TYPE_TRIGGER_DEAD;
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
+      session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct trigger> (en, t);
     }
   if (type == hashh ("camera_enable"))

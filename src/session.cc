@@ -533,7 +533,7 @@ session_draw (void)
         }
     }
 
-  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
+  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
     {
       if (wall.M_derelict)
         continue;
@@ -577,9 +577,9 @@ session_draw (void)
 
       DrawTextureTiled (
           texture,
-          wallpos.M_x + session_offset_x - wall.M_width / 2.f,
-          wallpos.M_y + session_offset_y - wall.M_height / 2.f,
-          wall.M_width, wall.M_height);
+          wallpos.M_x + session_offset_x - wallsize.M_width / 2.f,
+          wallpos.M_y + session_offset_y - wallsize.M_height / 2.f,
+          wallsize.M_width, wallsize.M_height);
 
     }
 
@@ -872,7 +872,7 @@ session_update (void)
 
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
-  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
+  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
     {
       Rectangle surf;
       Rectangle wall_rect;
@@ -882,10 +882,10 @@ session_update (void)
       surf.width = session_player.M_width;
       surf.height = 4;
 
-      wall_rect.x = wallpos.M_x - wall.M_width / 2;
-      wall_rect.y = wallpos.M_y - wall.M_height / 2;
-      wall_rect.width = wall.M_width;
-      wall_rect.height = wall.M_height;
+      wall_rect.x = wallpos.M_x - wallsize.M_width / 2;
+      wall_rect.y = wallpos.M_y - wallsize.M_height / 2;
+      wall_rect.width = wallsize.M_width;
+      wall_rect.height = wallsize.M_height;
 
       if (CheckCollisionRecs (surf, wall_rect))
         {
@@ -901,15 +901,15 @@ session_update (void)
       session_player.M_sx /= powf (5000, GetFrameTime ());
     }
 
-  for (auto &&[entity, trigger, triggerpos] : session_registry.view<trigger, position> ().each ())
+  for (auto &&[entity, trigger, triggerpos, triggersize] : session_registry.view<trigger, position, size> ().each ())
     {
       Rectangle trigger_rect;
       Rectangle player;
 
-      trigger_rect.x = triggerpos.M_x - trigger.M_width / 2;
-      trigger_rect.y = triggerpos.M_y - trigger.M_height / 2;
-      trigger_rect.width = trigger.M_width;
-      trigger_rect.height = trigger.M_height;
+      trigger_rect.x = triggerpos.M_x - triggersize.M_width / 2;
+      trigger_rect.y = triggerpos.M_y - triggersize.M_height / 2;
+      trigger_rect.width = triggersize.M_width;
+      trigger_rect.height = triggersize.M_height;
 
       player.x = session_player.M_x - 10;
       player.y = session_player.M_y - 10;
@@ -966,7 +966,7 @@ session_update (void)
 
       /* This loop performed quite well even in JS, so i don't care
          about it having O(n^2) time complexity or something. */
-      for (auto &&[wall_entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
+      for (auto &&[wall_entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
         {
           if (wall.M_derelict)
             continue;
@@ -976,10 +976,10 @@ session_update (void)
           bullet_rect.x = bulletpos.M_x;
           bullet_rect.y = bulletpos.M_y;
 
-          wall_rect.x = wallpos.M_x - wall.M_width / 2;
-          wall_rect.y = wallpos.M_y - wall.M_height / 2;
-          wall_rect.width = wall.M_width;
-          wall_rect.height = wall.M_height;
+          wall_rect.x = wallpos.M_x - wallsize.M_width / 2;
+          wall_rect.y = wallpos.M_y - wallsize.M_height / 2;
+          wall_rect.width = wallsize.M_width;
+          wall_rect.height = wallsize.M_height;
 
           if (!wall.M_skipsbullet && CheckCollisionPointRec (bullet_rect, wall_rect))
             {
@@ -1033,7 +1033,7 @@ session_update (void)
 
   /* Checking if player and wall will intersect on the next frame.  This is
      the easiest collision system that i know, and also the jankiest. */
-  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
+  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
     {
       if (wall.M_derelict)
         {
@@ -1044,7 +1044,7 @@ session_update (void)
       float coly = 0.f;
 
       collision_system_ULTRA (wallpos.M_x, wallpos.M_y,
-                              wall.M_width, wall.M_height,
+                              wallsize.M_width, wallsize.M_height,
                               session_player.M_x, session_player.M_y, 20, 20,
                               session_player.M_dx, session_player.M_dy, &colx, &coly);
 
