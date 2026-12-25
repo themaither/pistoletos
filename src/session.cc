@@ -1120,3 +1120,5 @@ session (void)
       return session_draw ();
     }
 }
+
+#include "bits/session/level_interface.hh"

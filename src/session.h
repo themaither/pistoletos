@@ -21,6 +21,14 @@ void session_update (void);
 void session (void);
 void session_reset (void);
 
+void session_x (int);
+void session_y (int);
+void session_width (int);
+void session_height (int);
+void session_tag (int);
+void session_id (int);
+void session_mkrectangle (void);
+
 void level_x (float);
 void level_y (float);
 void level_width  (float);

@@ -21,12 +21,12 @@ pistoletos_LDADD = -L$(top_builddir)/ui8 -lui8 \
 pistoletos_DEPENDENCIES = $(top_builddir)/ui8/libui8.a $(top_builddir)/tmui/libtmui.a $(top_builddir)/tm/libtm.a $(builddir)/assets/libassets.a
 
 pistoletos_SOURCES = main.cc \
-                  session.cc session.h session_cli.c \
+                  session.cc session.h session_cli.c bits/session/level_interface.hh \
                   level.hh level.cc level_cli.c \
                   title.c title.h \
                   level_select.c level_select.h \
                   levels.c \
-                  l24l.cc l25l.cc \
+                  l24l.cc l25l.cc bits/l25l/land.hh bits/l25l/snowball_attack.hh\
                   test_site.cc
 
 www : Makefile pistoletos $(top_srcdir)/tmui/shell.html
