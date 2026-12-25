@@ -358,47 +358,6 @@ extern "C" void level_cli (void);
 extern "C" void
 session_init ()
 {
-  info ();
-  info2 ();
-  info3 ();
-
-  clibus_doc ("Current session commands");
-  clibus_usage ("session (...)");
-  clibus_push ("session", session_cli);
-
-  clibus_doc ("Level commands");
-  clibus_usage ("level (...)");
-  clibus_push ("level", level_cli);
-
-  ui8_begin_stack ();
-  ui8_text ("Resume");
-  ui8_button (mkdelegate (pause_resume));
-  ui8_text ("Restart");
-  ui8_button (mkdelegate (pause_restart));
-
-  ui8_text ("Sound: off");
-  ui8_button (mkdelegate (smix_enable));
-
-  ui8_text ("Sound: on");
-  ui8_button (mkdelegate (smix_disable));
-
-  ui8_replace_if (smix_enabled);
-
-  ui8_text ("Quit");
-  ui8_button (mkdelegate (pause_quit));
-
-  ui8_stack ();
-  ui8_accent (DARKBLUE);
-  ui8_light (BLACK);
-  ui8_dark (WHITE);
-  ui8_border ();
-  ui8_text ("Game paused");
-  ui8_append_top ();
-  ui8_border ();
-
-  ui8_center ();
-  S_pause_ui = ui8_hold ();
-  ui8_pop ();
 }
 
 static void
@@ -1078,6 +1037,60 @@ session_setnote (int note)
 extern "C" void
 session (void)
 {
+  /* Information screens */
+  if (sit == SITINIT)
+    {
+      info ();
+      info2 ();
+      info3 ();
+    }
+
+  /* Command line interface crap */
+  if (sit == SITINIT)
+    {
+      clibus_doc ("Current session commands");
+      clibus_usage ("session (...)");
+      clibus_push ("session", session_cli);
+
+      clibus_doc ("Level commands");
+      clibus_usage ("level (...)");
+      clibus_push ("level", level_cli);
+    }
+
+  /* Pause screen */
+  if (sit == SITINIT)
+    {
+      ui8_begin_stack ();
+      ui8_text ("Resume");
+      ui8_button (mkdelegate (pause_resume));
+      ui8_text ("Restart");
+      ui8_button (mkdelegate (pause_restart));
+
+      ui8_text ("Sound: off");
+      ui8_button (mkdelegate (smix_enable));
+
+      ui8_text ("Sound: on");
+      ui8_button (mkdelegate (smix_disable));
+
+      ui8_replace_if (smix_enabled);
+
+      ui8_text ("Quit");
+      ui8_button (mkdelegate (pause_quit));
+
+      ui8_stack ();
+      ui8_accent (DARKBLUE);
+      ui8_light (BLACK);
+      ui8_dark (WHITE);
+      ui8_border ();
+      ui8_text ("Game paused");
+      ui8_append_top ();
+      ui8_border ();
+
+      ui8_center ();
+      S_pause_ui = ui8_hold ();
+      ui8_pop ();
+    }
+
   switch (sit)
     {
     case SITINIT:
