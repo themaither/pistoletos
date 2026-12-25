@@ -16,6 +16,7 @@
 #include <ui8.h>
 #include <vector>
 #include <assert.h>
+#include <entt/entt.hpp>
 
 extern "C" void levels (int note);
 
@@ -129,6 +130,8 @@ std::vector<wall> session_walls;
 std::vector<bullet> session_bullets;
 static std::vector<trigger> S_triggers;
 
+entt::registry session_registry;
+
 static bonus S_bonus;
 static int S_has_bonus;
 
@@ -162,6 +165,7 @@ session_clear (void)
 
   session_walls.clear ();
   S_triggers.clear ();
+  session_registry.clear ();
 
   S_has_bonus = 0;
 }
@@ -291,8 +295,20 @@ session_start (void)
   session_player.M_sx = 0;
   session_player.M_sy = 0;
 
+  /* Temporary mirroring */
   session_walls = level.M_walls;
+  for (auto &&wall : level.M_walls)
+    {
+      auto entity = session_registry.create();
+      session_registry.emplace<struct wall> (entity, wall);
+    }
+
   S_triggers = level.M_triggers;
+  for (auto &&trigger : level.M_triggers)
+    {
+      auto entity = session_registry.create();
+      session_registry.emplace<struct trigger> (entity, trigger);
+    }
 
   S_has_bonus = level.M_has_bonus;
   S_bonus.M_x = level.M_bonus.M_x;
@@ -314,6 +330,7 @@ session_start (void)
     l25_start ();
 }
 
+/* TODO: difference between 'session_clear'? */
 extern "C" void
 session_reset ()
 {
@@ -321,6 +338,7 @@ session_reset ()
   session_walls.clear ();
   session_bullets.clear ();
   S_triggers.clear ();
+  session_registry.clear ();
   session_camera_offset_x = 0;
   session_camera_offset_y = 0;
 }
