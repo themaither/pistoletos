@@ -9,6 +9,7 @@
 #include <smix.h>
 #include <ui8.h>
 #include <tmuilib.h>
+#include <entt/entt.hpp>
 
 static void
 ui8_my_window ()
@@ -43,8 +44,6 @@ extern "C" int sound_roll;
 extern "C" int sound_launch;
 
 extern player session_player;
-extern std::vector<wall> session_walls;
-extern std::vector<bullet> session_bullets;
 extern int sound_greennose_theme;
 
 static int S_bossx = 0;
@@ -397,6 +396,10 @@ shoothp2 (int i, int x, int y)
     return shoot54_pro (i, x, y);
 }
 
+
+extern entt::registry session_registry;
+decltype (std::declval<entt::registry> ().view<struct bullet> ().each ()) session_bullets (void);
+
 static void
 sled_update (float x, float y, float width, float height)
 {
@@ -411,16 +414,15 @@ sled_update (float x, float y, float width, float height)
       session_kill_player ();
     }
 
-  for (size_t i = 0; i < session_bullets.size (); ++i)
+  for (auto &&[bullet_entity, bullet] : session_bullets ())
     {
-      Rectangle bullet = rect2Rect (session_bullets[i].M_x,
-                                    session_bullets[i].M_y,
-                                    10, 10);
+      Rectangle bullet_rect = rect2Rect (bullet.M_x,
+                                         bullet.M_y,
+                                         10, 10);
 
-      if (CheckCollisionRecs (bullet, sled))
+      if (CheckCollisionRecs (bullet_rect, sled))
         {
-          std::iter_swap (session_bullets.begin () + i, session_bullets.end () - 1);
-          session_bullets.resize (session_bullets.size () - 1);
+          session_registry.erase<struct bullet> (bullet_entity);
           --S_bosshp;
         }
     }
