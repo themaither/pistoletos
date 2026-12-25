@@ -375,183 +375,8 @@ DrawTextureTiled (Texture2D texture, int x, int y, int width, int height)
 extern "C" void
 session_draw (void)
 {
-  if (session_enable_camera)
-    {
-      session_offset_x = -flerpf (-session_offset_x, (session_player.M_x - 320 + session_camera_offset_x), 0.35);
-      session_offset_y = -flerpf (-session_offset_y, (session_player.M_y - 200 + session_camera_offset_y), 0.35);
 
-      if (session_camera_bounds & LEFT)
-        {
-          session_offset_x
-              = fminf (session_offset_x, -session_camera_left_bound);
-        }
-      if (session_camera_bounds & TOP)
-        {
-          session_offset_y
-              = fminf (session_offset_y, -session_camera_top_bound);
-        }
-      if (session_camera_bounds & RIGHT)
-        {
-          session_offset_x
-              = fmaxf (session_offset_x, -session_camera_right_bound + 640);
-        }
-      if (session_camera_bounds & BOTTOM)
-        {
-          session_offset_y
-              = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
-        }
-    }
 
-  if (session_levelno != 24 && session_levelno != 25)
-    {
-      if (style () == 1)
-        {
-          DrawTexture (bg1_texture, 0, 0, WHITE);
-        }
-      else if (style () == 2)
-        {
-          DrawTexture (bg2_texture, 0, 0, WHITE);
-        }
-      else
-        {
-          DrawTexture (bg0_texture, 0, 0, WHITE);
-        }
-    }
-
-#if 0
-  if (session_levelno == 24)
-    l24_draw ();
-
-  if (session_levelno == 25)
-    l25_draw ();
-#endif
-
-  static int S_last_horiz = 1;
-
-  if (S_horizontal != 0)
-    S_last_horiz = S_horizontal;
-
-  if (S_last_horiz > 0)
-    {
-      if (!S_grounded)
-        {
-          DrawTexturePro (player_texture, { 0, 100, 20, 20 },
-                          { session_player.M_x - 10 + session_offset_x,
-                            session_player.M_y - 10 + session_offset_y, 20, 20 },
-                          { 0, 0 }, 0.f, WHITE);
-        }
-      else if (S_horizontal == 0)
-        {
-          DrawTexturePro (player_texture, { 0, 60, 20, 20 },
-                          { session_player.M_x - 10 + session_offset_x,
-                            session_player.M_y - 10 + session_offset_y, 20, 20 },
-                          { 0, 0 }, 0.f, WHITE);
-        }
-      else
-        {
-          if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro (player_texture, { 0, 140, 20, 20 },
-                            { session_player.M_x - 10 + session_offset_x,
-                              session_player.M_y - 10 + session_offset_y, 20, 20 },
-                            { 0, 0 }, 0.f, WHITE);
-          else
-            DrawTexturePro (player_texture, { 0, 60, 20, 20 },
-                            { session_player.M_x - 10 + session_offset_x,
-                              session_player.M_y - 10 + session_offset_y, 20, 20 },
-                            { 0, 0 }, 0.f, WHITE);
-        }
-    }
-  else
-    {
-      if (!S_grounded)
-        {
-          DrawTexturePro (player_texture, { 0, 80, 20, 20 },
-                          { session_player.M_x + session_offset_x - 10,
-                            session_player.M_y + session_offset_y - 10, 20, 20 },
-                          { 0, 0 }, 0.f, WHITE);
-        }
-      else if (S_horizontal == 0)
-        {
-          DrawTexturePro (player_texture, { 0, 40, 20, 20 },
-                          { session_player.M_x + session_offset_x - 10,
-                            session_player.M_y + session_offset_y - 10, 20, 20 },
-                          { 0, 0 }, 0.f, WHITE);
-        }
-      else
-        {
-          if (fmod (GetTime (), .2f) < .1f)
-            DrawTexturePro (player_texture, { 0, 120, 20, 20 },
-                            { session_player.M_x + session_offset_x - 10,
-                              session_player.M_y + session_offset_y - 10, 20, 20 },
-                            { 0, 0 }, 0.f, WHITE);
-          else
-            DrawTexturePro (player_texture, { 0, 40, 20, 20 },
-                            { session_player.M_x + session_offset_x - 10,
-                              session_player.M_y + session_offset_y - 10, 20, 20 },
-                            { 0, 0 }, 0.f, WHITE);
-        }
-    }
-
-  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
-    {
-      Texture2D texture;
-      switch (wall.M_texture)
-        {
-        case 0:
-          if (style () == 1)
-            {
-              texture = tile8_texture;
-            }
-          else if (style () == 2)
-            {
-              texture = tile9_texture;
-            }
-          else
-            {
-              texture = tile1_texture;
-            }
-          break;
-        case 1:
-          texture = tile2_texture;
-          break;
-        case 2:
-          texture = tile3_texture;
-          break;
-        case 3:
-          texture = tile4_texture;
-          break;
-        case 4:
-          texture = tile5_texture;
-          break;
-        case 5:
-          texture = tile6_texture;
-          break;
-        case 6:
-          texture = tile7_texture;
-          break;
-        }
-
-      DrawTextureTiled (
-          texture,
-          wallpos.M_x + session_offset_x - wallsize.M_width / 2.f,
-          wallpos.M_y + session_offset_y - wallsize.M_height / 2.f,
-          wallsize.M_width, wallsize.M_height);
-
-    }
-
-  for (auto &&[entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
-    {
-      DrawRectangle (bulletpos.M_x + session_offset_x - 2.5f,
-                     bulletpos.M_y + session_offset_y - 2.5f, 5.f, 5.f,
-                     YELLOW);
-    }
-
-  if (session_has_bonus)
-    {
-      DrawTexture (pickup_texture,
-                   session_bonus.M_x + session_offset_x - 10.f,
-                   session_bonus.M_y + session_offset_y - 10.f, WHITE);
-    }
 
 }
 
@@ -720,6 +545,59 @@ session_setnote (int note)
 extern "C" void
 session (void)
 {
+  /* Camera */
+  if (sit == SITDRAW)
+    {
+      if (session_enable_camera)
+        {
+          session_offset_x = -flerpf (-session_offset_x, (session_player.M_x - 320 + session_camera_offset_x), 0.35);
+          session_offset_y = -flerpf (-session_offset_y, (session_player.M_y - 200 + session_camera_offset_y), 0.35);
+
+          if (session_camera_bounds & LEFT)
+            {
+              session_offset_x
+                  = fminf (session_offset_x, -session_camera_left_bound);
+            }
+          if (session_camera_bounds & TOP)
+            {
+              session_offset_y
+                  = fminf (session_offset_y, -session_camera_top_bound);
+            }
+          if (session_camera_bounds & RIGHT)
+            {
+              session_offset_x
+                  = fmaxf (session_offset_x, -session_camera_right_bound + 640);
+            }
+          if (session_camera_bounds & BOTTOM)
+            {
+              session_offset_y
+                  = fmaxf (session_offset_y, -session_camera_bottom_bound + 400);
+            }
+        }
+
+    }
+
+  /* Background */
+  if (sit == SITDRAW)
+    {
+      if (session_levelno != 24 && session_levelno != 25)
+        {
+          if (style () == 1)
+            {
+              DrawTexture (bg1_texture, 0, 0, WHITE);
+            }
+          else if (style () == 2)
+            {
+              DrawTexture (bg2_texture, 0, 0, WHITE);
+            }
+          else
+            {
+              DrawTexture (bg0_texture, 0, 0, WHITE);
+            }
+        }
+    }
+
+
   /* Information screens */
   if (sit == SITINIT)
     {
@@ -796,6 +674,17 @@ session (void)
       if (session_levelno != 24 && session_levelno != 25)
         smix_stop ();
     }
+  if (sit == SITDRAW)
+    {
+#if 0
+    if (session_levelno == 24)
+      l24_draw ();
+
+    if (session_levelno == 25)
+      l25_draw ();
+#endif
+    }
+
 
   /* Moving walls with target_x and target_y */
   if (sit == SITUPDATE)
@@ -945,6 +834,76 @@ session (void)
       session_player.M_dy = 0;
     }
 
+  /* Player drawing */
+  if (sit == SITDRAW)
+    {
+      static int S_last_horiz = 1;
+
+      if (S_horizontal != 0)
+        S_last_horiz = S_horizontal;
+
+      if (S_last_horiz > 0)
+        {
+          if (!S_grounded)
+            {
+              DrawTexturePro (player_texture, { 0, 100, 20, 20 },
+                              { session_player.M_x - 10 + session_offset_x,
+                                session_player.M_y - 10 + session_offset_y, 20, 20 },
+                              { 0, 0 }, 0.f, WHITE);
+            }
+          else if (S_horizontal == 0)
+            {
+              DrawTexturePro (player_texture, { 0, 60, 20, 20 },
+                              { session_player.M_x - 10 + session_offset_x,
+                                session_player.M_y - 10 + session_offset_y, 20, 20 },
+                              { 0, 0 }, 0.f, WHITE);
+            }
+          else
+            {
+              if (fmod (GetTime (), .2f) < .1f)
+                DrawTexturePro (player_texture, { 0, 140, 20, 20 },
+                                { session_player.M_x - 10 + session_offset_x,
+                                  session_player.M_y - 10 + session_offset_y, 20, 20 },
+                                { 0, 0 }, 0.f, WHITE);
+              else
+                DrawTexturePro (player_texture, { 0, 60, 20, 20 },
+                                { session_player.M_x - 10 + session_offset_x,
+                                  session_player.M_y - 10 + session_offset_y, 20, 20 },
+                                { 0, 0 }, 0.f, WHITE);
+            }
+        }
+      else
+        {
+          if (!S_grounded)
+            {
+              DrawTexturePro (player_texture, { 0, 80, 20, 20 },
+                              { session_player.M_x + session_offset_x - 10,
+                                session_player.M_y + session_offset_y - 10, 20, 20 },
+                              { 0, 0 }, 0.f, WHITE);
+            }
+          else if (S_horizontal == 0)
+            {
+              DrawTexturePro (player_texture, { 0, 40, 20, 20 },
+                              { session_player.M_x + session_offset_x - 10,
+                                session_player.M_y + session_offset_y - 10, 20, 20 },
+                              { 0, 0 }, 0.f, WHITE);
+            }
+          else
+            {
+              if (fmod (GetTime (), .2f) < .1f)
+                DrawTexturePro (player_texture, { 0, 120, 20, 20 },
+                                { session_player.M_x + session_offset_x - 10,
+                                  session_player.M_y + session_offset_y - 10, 20, 20 },
+                                { 0, 0 }, 0.f, WHITE);
+              else
+                DrawTexturePro (player_texture, { 0, 40, 20, 20 },
+                                { session_player.M_x + session_offset_x - 10,
+                                  session_player.M_y + session_offset_y - 10, 20, 20 },
+                                { 0, 0 }, 0.f, WHITE);
+            }
+        }
+    }
+
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
   if (sit == SITUPDATE)
@@ -1002,6 +961,17 @@ session (void)
               session_registry.emplace<position> (e, p);
               session_registry.emplace<bullet> (e, b);
             }
+        }
+    }
+
+  /* Bullets */
+  if (sit == SITDRAW)
+    {
+      for (auto &&[entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
+        {
+          DrawRectangle (bulletpos.M_x + session_offset_x - 2.5f,
+                        bulletpos.M_y + session_offset_y - 2.5f, 5.f, 5.f,
+                        YELLOW);
         }
     }
 
@@ -1072,8 +1042,57 @@ session (void)
             }
         }
     }
+  /* Walls*/
+  if (sit == SITDRAW)
+    {
+      for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
+        {
+          Texture2D texture;
+          switch (wall.M_texture)
+            {
+            case 0:
+              if (style () == 1)
+                {
+                  texture = tile8_texture;
+                }
+              else if (style () == 2)
+                {
+                  texture = tile9_texture;
+                }
+              else
+                {
+                  texture = tile1_texture;
+                }
+              break;
+            case 1:
+              texture = tile2_texture;
+              break;
+            case 2:
+              texture = tile3_texture;
+              break;
+            case 3:
+              texture = tile4_texture;
+              break;
+            case 4:
+              texture = tile5_texture;
+              break;
+            case 5:
+              texture = tile6_texture;
+              break;
+            case 6:
+              texture = tile7_texture;
+              break;
+            }
 
+          DrawTextureTiled (
+              texture,
+              wallpos.M_x + session_offset_x - wallsize.M_width / 2.f,
+              wallpos.M_y + session_offset_y - wallsize.M_height / 2.f,
+              wallsize.M_width, wallsize.M_height);
 
+        }
+
+    }
 
   /* Triggers */
   if (sit == SITUPDATE)
@@ -1113,6 +1132,7 @@ session (void)
         }
     }
 
+  /* Bonus item */
   if (sit == SITUPDATE)
     {
       if (session_has_bonus)
@@ -1139,14 +1159,14 @@ session (void)
         }
     }
 
-  switch (sit)
+  if (sit == SITDRAW)
     {
-    case SITINIT:
-      return session_init ();
-    case SITUPDATE:
-      return session_update ();
-    case SITDRAW:
-      return session_draw ();
+      if (session_has_bonus)
+        {
+          DrawTexture (pickup_texture,
+                      session_bonus.M_x + session_offset_x - 10.f,
+                      session_bonus.M_y + session_offset_y - 10.f, WHITE);
+        }
     }
 }
 
