@@ -2,7 +2,7 @@ static float x;
 static float y;
 static float width;
 static float height;
-static int type;
+static size_t type;
 static int id;
 
 extern "C" void
@@ -35,78 +35,16 @@ session_id (int number)
   id = number;
 }
 
+static size_t
+hashh (const char *s)
+{
+  return std::hash<std::string_view>{} (s);
+}
+
 extern "C" int
 session_tag (const char *field)
 {
-  if (strcmp (field, "wall") == 0)
-    {
-      type = TYPE_WALL;
-    }
-  else if (strcmp (field, "wall_breakable") == 0)
-    {
-      type = TYPE_WALL_BREAKABLE;
-    }
-  else if (strcmp (field, "wall_ice") == 0)
-    {
-      type = TYPE_WALL_ICE;
-    }
-  else if (strcmp (field, "wall_grid") == 0)
-    {
-      type = TYPE_WALL_GRID;
-    }
-  else if (strcmp (field, "wall_door") == 0)
-    {
-      type = TYPE_WALL_DOOR;
-    }
-  else if (strcmp (field, "button") == 0)
-    {
-      type = TYPE_BUTTON;
-    }
-  else if (strcmp (field, "player") == 0)
-    {
-      type = TYPE_PLAYER;
-    }
-  else if (strcmp (field, "trigger_next") == 0)
-    {
-      type = TYPE_TRIGGER_NEXT;
-    }
-  else if (strcmp (field, "trigger_dead") == 0)
-    {
-      type = TYPE_TRIGGER_DEAD;
-    }
-  else if (strcmp (field, "bonus") == 0)
-    {
-      type = TYPE_BONUS;
-    }
-  else if (strcmp (field, "camera_enable") == 0)
-    {
-      type = TYPE_CAMERA_ENABLE;
-    }
-  else if (strcmp (field, "camera_top_bound") == 0)
-    {
-      type = TYPE_CAMERA_TOP_BOUND;
-    }
-  else if (strcmp (field, "camera_left_bound") == 0)
-    {
-      type = TYPE_CAMERA_LEFT_BOUND;
-    }
-  else if (strcmp (field, "camera_right_bound") == 0)
-    {
-      type = TYPE_CAMERA_RIGHT_BOUND;
-    }
-  else if (strcmp (field, "camera_bottom_bound") == 0)
-    {
-      type = TYPE_CAMERA_BOTTOM_BOUND;
-    }
-  else if (strcmp (field, "disable_bj") == 0)
-    {
-      type = TYPE_DISABLE_BJ;
-    }
-  else
-    {
-      return 0;
-    }
-
+  type = hashh (field);
   return 1;
 }
 
@@ -117,9 +55,8 @@ session_mkrectangle ()
   struct wall w;
   struct trigger t;
   entt::entity en;
-  switch (type)
+  if (type == hashh ("wall"))
     {
-    case TYPE_WALL:
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -132,8 +69,10 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_WALL_BREAKABLE:
+      return;
+    }
+  if (type == hashh ("wall_breakable"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -147,8 +86,9 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_BUTTON:
+    }
+  if (type == hashh ("button"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -163,8 +103,9 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_WALL_GRID:
+    }
+  if (type == hashh ("wall_grid"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -178,8 +119,9 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_WALL_ICE:
+    }
+  if (type == hashh ("wall_ice"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -193,8 +135,9 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_WALL_DOOR:
+    }
+  if (type == hashh ("wall_door"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       w.M_width = width;
@@ -207,12 +150,14 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct wall> (en, w);
-      break;
-    case TYPE_PLAYER:
+    }
+  if (type == hashh ("player"))
+    {
       session_player.M_x = x;
       session_player.M_y = y;
-      break;
-    case TYPE_TRIGGER_NEXT:
+    }
+  if (type == hashh ("trigger_next"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       t.M_width = width;
@@ -221,8 +166,9 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct trigger> (en, t);
-      break;
-    case TYPE_TRIGGER_DEAD:
+    }
+  if (type == hashh ("trigger_dead"))
+    {
       pos.M_x = x;
       pos.M_y = y;
       t.M_width = width;
@@ -231,33 +177,39 @@ session_mkrectangle ()
       en = session_registry.create ();
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct trigger> (en, t);
-      break;
-    case TYPE_CAMERA_ENABLE:
+    }
+  if (type == hashh ("camera_enable"))
+    {
       session_enable_camera = 1;
-      break;
-    case TYPE_CAMERA_LEFT_BOUND:
+    }
+  if (type == hashh ("camera_left_bound"))
+    {
       session_camera_bounds |= LEFT;
       session_camera_left_bound = x;
-      break;
-    case TYPE_CAMERA_RIGHT_BOUND:
+    }
+  if (type == hashh ("camera_right_bound"))
+    {
       session_camera_bounds |= RIGHT;
       session_camera_right_bound = x;
-      break;
-    case TYPE_CAMERA_TOP_BOUND:
+    }
+  if (type == hashh ("camera_top_bound"))
+    {
       session_camera_bounds |= TOP;
       session_camera_top_bound = y;
-      break;
-    case TYPE_CAMERA_BOTTOM_BOUND:
+    }
+  if (type == hashh ("camera_bottom_bound"))
+    {
       session_camera_bounds |= BOTTOM;
       session_camera_bottom_bound = y;
-      break;
-    case TYPE_BONUS:
+    }
+  if (type == hashh ("bonus"))
+    {
       session_has_bonus = 1;
       session_bonus.M_x = x;
       session_bonus.M_y = y;
-      break;
-    case TYPE_DISABLE_BJ:
+    }
+  if (type == hashh ("disable_bj"))
+    {
       session_nobj = 1;
-      break;
     }
 }
