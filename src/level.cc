@@ -6,10 +6,11 @@
 #include <string.h>
 #include <tmlib.h>
 #include <vector>
+#include <string>
 #include <session.h>
 
 level_t level;
-int level_nodefering = 1;
+int level_nodefering = 0;
 
 enum
 {
@@ -26,12 +27,26 @@ static float height;
 static int type;
 static int id;
 
+struct command
+{
+  // void *M_determ; <-- overloaded functions didn't allowed me. Why C++.
+  std::string M_determ; // TODO: enum
+  float M_number;
+  int M_integer;
+  std::string M_string;
+};
+std::vector<command> M_commands;
+
 extern "C" void
 level_x (float number)
 {
   if (level_nodefering)
     return session_x (number);
   x = number;
+  M_commands.push_back ({
+    .M_determ = "x",
+    .M_number = number
+  });
 }
 
 extern "C" void
@@ -40,6 +55,10 @@ level_y (float number)
   if (level_nodefering)
     return session_y (number);
   y = number;
+  M_commands.push_back ({
+    .M_determ = "y",
+    .M_number = number
+  });
 }
 
 extern "C" void
@@ -48,6 +67,10 @@ level_width (float number)
   if (level_nodefering)
     return session_width (number);
   width = number;
+  M_commands.push_back ({
+    .M_determ = "width",
+    .M_number = number
+  });
 }
 
 extern "C" void
@@ -56,6 +79,10 @@ level_height (float number)
   if (level_nodefering)
     return session_height (number);
   height = number;
+  M_commands.push_back ({
+    .M_determ = "height",
+    .M_number = number
+  });
 }
 
 extern "C" void
@@ -64,6 +91,10 @@ level_id (int number)
   if (level_nodefering)
     return session_id (number);
   id = number;
+  M_commands.push_back ({
+    .M_determ = "id",
+    .M_integer = number
+  });
 }
 
 extern "C" int
@@ -71,6 +102,10 @@ level_tag (const char *field)
 {
   if (level_nodefering)
     return session_tag (field);
+  M_commands.push_back ({
+    .M_determ = "tag",
+    .M_string = field
+  });
 
   if (strcmp (field, "wall") == 0)
     {
@@ -149,6 +184,9 @@ level_mkrectangle (void)
 {
   if (level_nodefering)
     return session_mkrectangle ();
+  M_commands.push_back ({
+    .M_determ = "mkrectangle"
+  });
 
   switch (type)
     {
@@ -289,6 +327,8 @@ level_mkrectangle (void)
 extern "C" void
 level_reset (void)
 {
+  M_commands.clear ();
+
   level.M_player.M_x = 320;
   level.M_player.M_y = 200;
 

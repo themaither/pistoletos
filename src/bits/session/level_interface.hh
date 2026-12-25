@@ -8,36 +8,42 @@ static int id;
 extern "C" void
 session_x (float number)
 {
+  DELME ("session_x");
   x = number;
 }
 
 extern "C" void
 session_y (float number)
 {
+  DELME ("session_y");
   y = number;
 }
 
 extern "C" void
 session_width (float number)
 {
+  DELME ("session_width");
   width = number;
 }
 
 extern "C" void
 session_height (float number)
 {
+  DELME ("session_height");
   height = number;
 }
 
 extern "C" void
 session_id (int number)
 {
+  DELME ("session_id");
   id = number;
 }
 
 extern "C" int
 session_tag (const char *field)
 {
+  DELME ("session_tag");
   if (strcmp (field, "wall") == 0)
     {
       type = TYPE_WALL;
@@ -114,5 +120,5 @@ extern "C" void
 session_mkrectangle ()
 {
   //TODO:)
-  DELME ("hello");
+  DELME ("session_mkrectangle");
 }
