@@ -41,6 +41,7 @@ int level_tag (const char *);
 void level_id (int);
 void level_mkrectangle (void);
 void level_reset (void);
+void level2session (void);
 
 void session_start (void);
 void session_setnote (int);

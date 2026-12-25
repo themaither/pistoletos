@@ -288,6 +288,8 @@ session_start (void)
     }
 
   session_clear ();
+  level2session ();
+#if 0
   session_player.M_x = level.M_player.M_x;
   session_player.M_y = level.M_player.M_y;
   session_player.M_sx = 0;
@@ -319,7 +321,7 @@ session_start (void)
   session_camera_bounds = level.M_camera_bounds;
 
   session_nobj = level.M_nobj;
-
+#endif
   if (session_levelno == 24)
     l24_start ();
 

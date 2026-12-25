@@ -8,6 +8,7 @@
 #include <vector>
 #include <string>
 #include <session.h>
+#include <assert.h>
 
 level_t level;
 int level_nodefering = 0;
@@ -322,6 +323,42 @@ level_mkrectangle (void)
 
   type = 0;
   level_id (0);
+}
+
+static void
+run_command (auto &&cmd)
+{
+  if (cmd.M_determ == "x")
+    return session_x (cmd.M_number);
+
+  if (cmd.M_determ == "y")
+    return session_y (cmd.M_number);
+
+  if (cmd.M_determ == "width")
+    return session_width (cmd.M_number);
+
+  if (cmd.M_determ == "height")
+    return session_height (cmd.M_number);
+
+  if (cmd.M_determ == "tag")
+    return void (session_tag (cmd.M_string.c_str ())); // TODO: runaway error :O
+
+  if (cmd.M_determ == "id")
+    return session_id (cmd.M_integer);
+
+  if (cmd.M_determ == "mkrectangle")
+    return session_mkrectangle ();
+
+  assert (("You are cooked", 0));
+}
+
+extern "C" void
+level2session (void)
+{
+  for (auto &&cmd : M_commands)
+    {
+      run_command (cmd);
+    }
 }
 
 extern "C" void
