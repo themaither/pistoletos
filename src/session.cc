@@ -289,7 +289,7 @@ session_start (void)
 
   session_clear ();
   level2session ();
-#if 0
+#if 0 // This should be in 'session_mkrectangle'
   session_player.M_x = level.M_player.M_x;
   session_player.M_y = level.M_player.M_y;
   session_player.M_sx = 0;
