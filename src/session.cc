@@ -963,7 +963,7 @@ session_update (void)
 
       /* This loop performed quite well even in JS, so i don't care
          about it having O(n^2) time complexity or something. */
-      for (auto &&[wall_entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
+      for (auto &&[wall_entity, bc, wallpos, wallsize] : session_registry.view<bullet_collision, position, size> ().each ())
         {
           Vector2 bullet_rect;
           Rectangle wall_rect;
@@ -975,20 +975,22 @@ session_update (void)
           wall_rect.width = wallsize.M_width;
           wall_rect.height = wallsize.M_height;
 
-          if (!wall.M_skipsbullet && CheckCollisionPointRec (bullet_rect, wall_rect))
+          if (CheckCollisionPointRec (bullet_rect, wall_rect))
             {
-              if (wall.M_breakable == 1)
+              if (bc.M_breakable == 1)
                 {
                   session_registry.destroy (wall_entity);
                 }
 
+#if 0
               if (!hit && wall.M_button)
                 {
                   session_speed_wall (1, 400);
                   wall.M_texture = 5;
                 }
+#endif
 
-              if (!hit && !wall.M_nobj && !session_nobj)
+              if (!hit && !bc.M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
                   float x = session_player.M_x - bulletpos.M_x;

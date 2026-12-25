@@ -50,19 +50,20 @@ struct player_collision
   int M_slippery = 0;
 };
 
-struct wall
+struct bullet_collision
 {
   /* Removed if bullet hits it. */
   int M_breakable = 0;
 
-  /* What texture wall has. */
-  int M_texture = 0;
-
   /* Disable bullet jumping. */
   int M_nobj = 0;
+};
 
-  /* Bullet flies through wall like nothing there. */
-  int M_skipsbullet = 0;
+struct wall
+{
+
+  /* What texture wall has. */
+  int M_texture = 0;
 
   /* For moving walls. */
   float M_target_x = 0;

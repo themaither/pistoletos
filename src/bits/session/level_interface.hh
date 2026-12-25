@@ -56,6 +56,7 @@ session_mkrectangle ()
   struct wall w;
   struct trigger t;
   struct player_collision pc;
+  struct bullet_collision bc;
   entt::entity en;
   if (type == hashh ("wall"))
     {
@@ -73,6 +74,7 @@ session_mkrectangle ()
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       session_registry.emplace<struct player_collision> (en, pc);
+      session_registry.emplace<struct bullet_collision> (en, bc);
       return;
     }
   if (type == hashh ("wall_breakable"))
@@ -81,7 +83,7 @@ session_mkrectangle ()
       pos.M_y = y;
       siz.M_width = width;
       siz.M_height = height;
-      w.M_breakable = 1;
+      bc.M_breakable = 1;
       w.M_texture = 1;
       w.M_target_x = x;
       w.M_target_y = y;
@@ -92,6 +94,7 @@ session_mkrectangle ()
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       session_registry.emplace<struct player_collision> (en, pc);
+      session_registry.emplace<struct bullet_collision> (en, bc);
     }
   if (type == hashh ("button"))
     {
@@ -111,6 +114,7 @@ session_mkrectangle ()
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       session_registry.emplace<struct player_collision> (en, pc);
+      session_registry.emplace<struct bullet_collision> (en, bc);
     }
   if (type == hashh ("wall_grid"))
     {
@@ -119,7 +123,6 @@ session_mkrectangle ()
       siz.M_width = width;
       siz.M_height = height;
       w.M_texture = 3;
-      w.M_skipsbullet = 1;
       w.M_target_x = x;
       w.M_target_y = y;
       w.M_speed = 0;
@@ -147,6 +150,7 @@ session_mkrectangle ()
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       session_registry.emplace<struct player_collision> (en, pc);
+      session_registry.emplace<struct bullet_collision> (en, bc);
     }
   if (type == hashh ("wall_door"))
     {
@@ -164,6 +168,7 @@ session_mkrectangle ()
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
       session_registry.emplace<struct player_collision> (en, pc);
+      session_registry.emplace<struct bullet_collision> (en, bc);
     }
   if (type == hashh ("player"))
     {
