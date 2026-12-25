@@ -703,83 +703,6 @@ session_get_wall_direct (int vidx)
 extern "C" void
 session_update (void)
 {
-#if 0
-  if (session_levelno == 24)
-    l24_update ();
-
-  if (session_levelno == 25)
-    l25_update ();
-#endif
-
-  if (session_levelno != 24 && session_levelno != 25)
-    smix_stop ();
-
-  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
-    {
-      if (fabs (wallpos.M_x - wall.M_target_x) < 2.f)
-        wallpos.M_x = wall.M_target_x;
-
-      if (fabs (wallpos.M_y - wall.M_target_y) < 2.f)
-        wallpos.M_y = wall.M_target_y;
-
-      Vector2 curpos{ wallpos.M_x, wallpos.M_y };
-      Vector2 desrpos{ wall.M_target_x, wall.M_target_y };
-      Vector2 delta = Vector2Subtract (desrpos, curpos);
-      if (delta.x != 0.f || delta.y != 0.f)
-        {
-          delta = Vector2Normalize (delta);
-          delta = Vector2Scale (delta, wall.M_speed);
-          delta.x *= GetFrameTime ();
-          delta.y *= GetFrameTime ();
-          delta.x = fmin (fabs (delta.x), fabs (wall.M_target_x - wallpos.M_x));
-          delta.y = fmin (fabs (delta.y), fabs (wall.M_target_y - wallpos.M_y));
-          if (delta.x > 0)
-            delta.x *= -1;
-          if (delta.y > 0)
-            delta.y *= -1;
-          wallpos.M_x += delta.x;
-          wallpos.M_y += delta.y;
-        }
-    }
-
-  if (S_timer_enable && S_timer <= 0)
-    {
-      if (S_timer_cond == 1)
-        {
-          S_shownoinfo = 1;
-          /* If we died */
-          session_start ();
-          S_shownoinfo = 0;
-        }
-      else if (S_timer_cond == 2)
-        {
-          /* If we won */
-          session_reset ();
-          if (session_switch_to_next)
-            {
-              levels (session_next_level);
-              session_start ();
-            }
-          else
-            {
-              tmui_screen_host_pop ();
-            }
-        }
-      S_timer_cond = 0;
-      S_timer_enable = 0;
-    }
-
-  if (S_timer_enable)
-    {
-      S_timer -= GetFrameTime ();
-    }
-
-  if (IsKeyPressed (KEY_ESCAPE))
-    {
-      tmui_screen_host_push (mkdelegate (pause_menu),
-                             mkdelegate (pause_menu));
-    }
-
   S_vertical = 0;
   S_horizontal = 0;
 
@@ -1089,6 +1012,98 @@ session (void)
       ui8_center ();
       S_pause_ui = ui8_hold ();
       ui8_pop ();
+    }
+  if (sit == SITUPDATE)
+    {
+      if (IsKeyPressed (KEY_ESCAPE))
+        {
+          tmui_screen_host_push (mkdelegate (pause_menu),
+                                 mkdelegate (pause_menu));
+        }
+    }
+
+  /* Special for level 24 and 25 */
+  if (sit == SITUPDATE)
+    {
+#if 0
+      if (session_levelno == 24)
+        l24_update ();
+
+      if (session_levelno == 25)
+        l25_update ();
+#endif
+
+      if (session_levelno != 24 && session_levelno != 25)
+        smix_stop ();
+    }
+
+  /* Moving walls with target_x and target_y */
+  if (sit == SITUPDATE)
+    {
+      for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
+        {
+          if (fabs (wallpos.M_x - wall.M_target_x) < 2.f)
+            wallpos.M_x = wall.M_target_x;
+
+          if (fabs (wallpos.M_y - wall.M_target_y) < 2.f)
+            wallpos.M_y = wall.M_target_y;
+
+          Vector2 curpos{ wallpos.M_x, wallpos.M_y };
+          Vector2 desrpos{ wall.M_target_x, wall.M_target_y };
+          Vector2 delta = Vector2Subtract (desrpos, curpos);
+          if (delta.x != 0.f || delta.y != 0.f)
+            {
+              delta = Vector2Normalize (delta);
+              delta = Vector2Scale (delta, wall.M_speed);
+              delta.x *= GetFrameTime ();
+              delta.y *= GetFrameTime ();
+              delta.x = fmin (fabs (delta.x), fabs (wall.M_target_x - wallpos.M_x));
+              delta.y = fmin (fabs (delta.y), fabs (wall.M_target_y - wallpos.M_y));
+              if (delta.x > 0)
+                delta.x *= -1;
+              if (delta.y > 0)
+                delta.y *= -1;
+              wallpos.M_x += delta.x;
+              wallpos.M_y += delta.y;
+            }
+        }
+
+    }
+
+  /* Timed events (like ones after player wins or dies) */
+  if (sit == SITUPDATE)
+    {
+      if (S_timer_enable && S_timer <= 0)
+        {
+          if (S_timer_cond == 1)
+            {
+              S_shownoinfo = 1;
+              /* If we died */
+              session_start ();
+              S_shownoinfo = 0;
+            }
+          else if (S_timer_cond == 2)
+            {
+              /* If we won */
+              session_reset ();
+              if (session_switch_to_next)
+                {
+                  levels (session_next_level);
+                  session_start ();
+                }
+              else
+                {
+                  tmui_screen_host_pop ();
+                }
+            }
+          S_timer_cond = 0;
+          S_timer_enable = 0;
+        }
+
+      if (S_timer_enable)
+        {
+          S_timer -= GetFrameTime ();
+        }
     }
 
   switch (sit)
