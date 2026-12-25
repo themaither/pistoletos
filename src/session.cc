@@ -869,7 +869,7 @@ session_update (void)
 
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
-  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
+  for (auto &&[entity, pc, wallpos, wallsize] : session_registry.view<player_collision, position, size> ().each ())
     {
       Rectangle surf;
       Rectangle wall_rect;
@@ -886,7 +886,7 @@ session_update (void)
 
       if (CheckCollisionRecs (surf, wall_rect))
         {
-          if (!wall.M_slippery)
+          if (!pc.M_slippery)
             S_drag = 1;
           S_grounded = true;
           break;
@@ -1027,7 +1027,7 @@ session_update (void)
 
   /* Checking if player and wall will intersect on the next frame.  This is
      the easiest collision system that i know, and also the jankiest. */
-  for (auto &&[entity, wall, wallpos, wallsize] : session_registry.view<wall, position, size> ().each ())
+  for (auto &&[entity, pc, wallpos, wallsize] : session_registry.view<player_collision, position, size> ().each ())
     {
       float colx = 0.f;
       float coly = 0.f;

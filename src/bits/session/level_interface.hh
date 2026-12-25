@@ -55,6 +55,7 @@ session_mkrectangle ()
   struct size siz;
   struct wall w;
   struct trigger t;
+  struct player_collision pc;
   entt::entity en;
   if (type == hashh ("wall"))
     {
@@ -71,6 +72,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
       return;
     }
   if (type == hashh ("wall_breakable"))
@@ -89,6 +91,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
     }
   if (type == hashh ("button"))
     {
@@ -107,6 +110,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
     }
   if (type == hashh ("wall_grid"))
     {
@@ -124,6 +128,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
     }
   if (type == hashh ("wall_ice"))
     {
@@ -131,7 +136,7 @@ session_mkrectangle ()
       pos.M_y = y;
       siz.M_width = width;
       siz.M_height = height;
-      w.M_slippery = 1;
+      pc.M_slippery = 1;
       w.M_texture = 2;
       w.M_target_x = x;
       w.M_target_y = y;
@@ -141,6 +146,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
     }
   if (type == hashh ("wall_door"))
     {
@@ -157,6 +163,7 @@ session_mkrectangle ()
       session_registry.emplace<struct position> (en, pos);
       session_registry.emplace<struct size> (en, siz);
       session_registry.emplace<struct wall> (en, w);
+      session_registry.emplace<struct player_collision> (en, pc);
     }
   if (type == hashh ("player"))
     {

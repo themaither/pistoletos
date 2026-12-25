@@ -44,11 +44,14 @@ struct size
   float M_height = 0;
 };
 
-struct wall
+struct player_collision
 {
   /* Does drag apply. */
   int M_slippery = 0;
+};
 
+struct wall
+{
   /* Removed if bullet hits it. */
   int M_breakable = 0;
 
