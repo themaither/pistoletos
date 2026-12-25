@@ -7,6 +7,11 @@
 #include <raylib.h>
 #include <smix.h>
 
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+
 extern player session_player;
 extern struct wall &session_get_wall_direct (int vidx);
 

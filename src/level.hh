@@ -7,11 +7,16 @@ Copyright (C) 2026 TheMaither <themaither@gmail.com> */
 #include <vector>
 #include <raylib.h>
 
+struct position
+{
+  float M_x = 320;
+  float M_y = 200;
+};
+
 struct player
 {
-  float M_x = 100;
-  float M_y = 0;
-
+  float M_x = 320;
+  float M_y = 200;
   float M_dx = 0;
   float M_dy = 0;
 
@@ -27,8 +32,8 @@ struct player
 
 struct wall
 {
-  float M_x = 0;
-  float M_y = 0;
+  float M_x;
+  float M_y;
   float M_width = 0;
   float M_height = 0;
   /* Does drag apply. */
@@ -62,9 +67,18 @@ struct wall
 
 struct bullet
 {
-  float M_x = 0;
-  float M_y = 0;
+  float M_x;
+  float M_y;
   float M_sx = 0;
+};
+
+struct trigger
+{
+  float M_x;
+  float M_y;
+  float M_width = 0;
+  float M_height = 0;
+  int M_type;
 };
 
 enum
@@ -85,15 +99,6 @@ enum
   TYPE_CAMERA_RIGHT_BOUND,
   TYPE_CAMERA_BOTTOM_BOUND,
   TYPE_DISABLE_BJ,
-};
-
-struct trigger
-{
-  float M_x = 0;
-  float M_y = 0;
-  float M_width = 0;
-  float M_height = 0;
-  int M_type;
 };
 
 struct bonus

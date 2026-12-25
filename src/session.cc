@@ -296,12 +296,14 @@ session_start (void)
   for (auto &&wall : level.M_walls)
     {
       auto entity = session_registry.create();
+      session_registry.emplace<struct position> (entity, wall.M_x, wall.M_y);
       session_registry.emplace<struct wall> (entity, wall);
     }
 
   for (auto &&trigger : level.M_triggers)
     {
       auto entity = session_registry.create();
+      session_registry.emplace<struct position> (entity, trigger.M_x, trigger.M_y);
       session_registry.emplace<struct trigger> (entity, trigger);
     }
 
@@ -556,7 +558,7 @@ session_draw (void)
         }
     }
 
-  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
     {
       if (wall.M_derelict)
         continue;
@@ -600,16 +602,16 @@ session_draw (void)
 
       DrawTextureTiled (
           texture,
-          wall.M_x + session_offset_x - wall.M_width / 2.f,
-          wall.M_y + session_offset_y - wall.M_height / 2.f,
+          wallpos.M_x + session_offset_x - wall.M_width / 2.f,
+          wallpos.M_y + session_offset_y - wall.M_height / 2.f,
           wall.M_width, wall.M_height);
 
     }
 
-  for (auto &&[entity, bullet] : session_registry.view<bullet> ().each ())
+  for (auto &&[entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
     {
-      DrawRectangle (bullet.M_x + session_offset_x - 2.5f,
-                     bullet.M_y + session_offset_y - 2.5f, 5.f, 5.f,
+      DrawRectangle (bulletpos.M_x + session_offset_x - 2.5f,
+                     bulletpos.M_y + session_offset_y - 2.5f, 5.f, 5.f,
                      YELLOW);
     }
 
@@ -779,15 +781,15 @@ session_update (void)
   if (session_levelno != 24 && session_levelno != 25)
     smix_stop ();
 
-  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
     {
-      if (fabs (wall.M_x - wall.M_target_x) < 2.f)
-        wall.M_x = wall.M_target_x;
+      if (fabs (wallpos.M_x - wall.M_target_x) < 2.f)
+        wallpos.M_x = wall.M_target_x;
 
-      if (fabs (wall.M_y - wall.M_target_y) < 2.f)
-        wall.M_y = wall.M_target_y;
+      if (fabs (wallpos.M_y - wall.M_target_y) < 2.f)
+        wallpos.M_y = wall.M_target_y;
 
-      Vector2 curpos{ wall.M_x, wall.M_y };
+      Vector2 curpos{ wallpos.M_x, wallpos.M_y };
       Vector2 desrpos{ wall.M_target_x, wall.M_target_y };
       Vector2 delta = Vector2Subtract (desrpos, curpos);
       if (delta.x != 0.f || delta.y != 0.f)
@@ -796,14 +798,14 @@ session_update (void)
           delta = Vector2Scale (delta, wall.M_speed);
           delta.x *= GetFrameTime ();
           delta.y *= GetFrameTime ();
-          delta.x = fmin (fabs (delta.x), fabs (wall.M_target_x - wall.M_x));
-          delta.y = fmin (fabs (delta.y), fabs (wall.M_target_y - wall.M_y));
+          delta.x = fmin (fabs (delta.x), fabs (wall.M_target_x - wallpos.M_x));
+          delta.y = fmin (fabs (delta.y), fabs (wall.M_target_y - wallpos.M_y));
           if (delta.x > 0)
             delta.x *= -1;
           if (delta.y > 0)
             delta.y *= -1;
-          wall.M_x += delta.x;
-          wall.M_y += delta.y;
+          wallpos.M_x += delta.x;
+          wallpos.M_y += delta.y;
         }
     }
 
@@ -875,13 +877,15 @@ session_update (void)
     {
       if (S_horizontal != 0)
         {
+          position p;
           bullet b;
 
-          b.M_x = session_player.M_x;
-          b.M_y = session_player.M_y;
+          p.M_x = session_player.M_x;
+          p.M_y = session_player.M_y;
           b.M_sx = S_horizontal;
 
           auto e = session_registry.create ();
+          session_registry.emplace<position> (e, p);
           session_registry.emplace<bullet> (e, b);
         }
     }
@@ -891,7 +895,7 @@ session_update (void)
 
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
-  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
     {
       Rectangle surf;
       Rectangle wall_rect;
@@ -901,8 +905,8 @@ session_update (void)
       surf.width = session_player.M_width;
       surf.height = 4;
 
-      wall_rect.x = wall.M_x - wall.M_width / 2;
-      wall_rect.y = wall.M_y - wall.M_height / 2;
+      wall_rect.x = wallpos.M_x - wall.M_width / 2;
+      wall_rect.y = wallpos.M_y - wall.M_height / 2;
       wall_rect.width = wall.M_width;
       wall_rect.height = wall.M_height;
 
@@ -920,13 +924,13 @@ session_update (void)
       session_player.M_sx /= powf (5000, GetFrameTime ());
     }
 
-  for (auto &&[entity, trigger] : session_registry.view<trigger> ().each ())
+  for (auto &&[entity, trigger, triggerpos] : session_registry.view<trigger, position> ().each ())
     {
       Rectangle trigger_rect;
       Rectangle player;
 
-      trigger_rect.x = trigger.M_x - trigger.M_width / 2;
-      trigger_rect.y = trigger.M_y - trigger.M_height / 2;
+      trigger_rect.x = triggerpos.M_x - trigger.M_width / 2;
+      trigger_rect.y = triggerpos.M_y - trigger.M_height / 2;
       trigger_rect.width = trigger.M_width;
       trigger_rect.height = trigger.M_height;
 
@@ -977,26 +981,26 @@ session_update (void)
         }
     }
 
-  for (auto &&[bullet_entity, bullet] : session_registry.view<bullet> ().each ())
+  for (auto &&[bullet_entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
     {
-      bullet.M_x += bullet.M_sx * 500 * GetFrameTime ();
+      bulletpos.M_x += bullet.M_sx * 500 * GetFrameTime ();
 
       int hit = 0;
 
       /* This loop performed quite well even in JS, so i don't care
          about it having O(n^2) time complexity or something. */
-      for (auto &&[wall_entity, wall] : session_registry.view<wall> ().each ())
+      for (auto &&[wall_entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
         {
           if (wall.M_derelict)
             continue;
 
           Vector2 bullet_rect;
           Rectangle wall_rect;
-          bullet_rect.x = bullet.M_x;
-          bullet_rect.y = bullet.M_y;
+          bullet_rect.x = bulletpos.M_x;
+          bullet_rect.y = bulletpos.M_y;
 
-          wall_rect.x = wall.M_x - wall.M_width / 2;
-          wall_rect.y = wall.M_y - wall.M_height / 2;
+          wall_rect.x = wallpos.M_x - wall.M_width / 2;
+          wall_rect.y = wallpos.M_y - wall.M_height / 2;
           wall_rect.width = wall.M_width;
           wall_rect.height = wall.M_height;
 
@@ -1016,18 +1020,18 @@ session_update (void)
               if (!hit && !wall.M_nobj && !session_nobj)
                 {
                   /* Weird calculations for bullet jumping */
-                  float x = session_player.M_x - bullet.M_x;
-                  float y = session_player.M_y - bullet.M_y;
+                  float x = session_player.M_x - bulletpos.M_x;
+                  float y = session_player.M_y - bulletpos.M_y;
                   float distsqr = x * x + y * y;
                   float norm = (2750.f / (1.f + distsqr)) / 10.f;
 
                   if (x * x + y * y <= 2750.f)
                     {
-                      if (bullet.M_x < session_player.M_x)
+                      if (bulletpos.M_x < session_player.M_x)
                         {
                           session_player.M_sx += 220.f * norm;
                         }
-                      else if (bullet.M_x > session_player.M_x)
+                      else if (bulletpos.M_x > session_player.M_x)
                         {
                           session_player.M_sx += -220.f * norm;
                         }
@@ -1052,7 +1056,7 @@ session_update (void)
 
   /* Checking if player and wall will intersect on the next frame.  This is
      the easiest collision system that i know, and also the jankiest. */
-  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+  for (auto &&[entity, wall, wallpos] : session_registry.view<wall, position> ().each ())
     {
       if (wall.M_derelict)
         {
@@ -1062,7 +1066,7 @@ session_update (void)
       float colx = 0.f;
       float coly = 0.f;
 
-      collision_system_ULTRA (wall.M_x, wall.M_y,
+      collision_system_ULTRA (wallpos.M_x, wallpos.M_y,
                               wall.M_width, wall.M_height,
                               session_player.M_x, session_player.M_y, 20, 20,
                               session_player.M_dx, session_player.M_dy, &colx, &coly);
@@ -1091,10 +1095,10 @@ session_update (void)
   session_player.M_dy = 0;
 }
 
-decltype (session_registry.view<struct bullet> ().each ())
+decltype (session_registry.view<bullet, position> ().each ())
 session_bullets (void)
 {
-  return session_registry.view<struct bullet> ().each ();
+  return session_registry.view<bullet, position> ().each ();
 }
 
 extern "C" void

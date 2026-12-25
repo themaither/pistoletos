@@ -11,6 +11,11 @@
 #include <tmuilib.h>
 #include <entt/entt.hpp>
 
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+/* TODO: fix this shit */
+
 static void
 ui8_my_window ()
 {
@@ -398,7 +403,7 @@ shoothp2 (int i, int x, int y)
 
 
 extern entt::registry session_registry;
-decltype (std::declval<entt::registry> ().view<struct bullet> ().each ()) session_bullets (void);
+decltype (session_registry.view<bullet, position> ().each ()) session_bullets (void);
 
 static void
 sled_update (float x, float y, float width, float height)
@@ -414,10 +419,10 @@ sled_update (float x, float y, float width, float height)
       session_kill_player ();
     }
 
-  for (auto &&[bullet_entity, bullet] : session_bullets ())
+  for (auto &&[bullet_entity, bullet, bulletpos] : session_bullets ())
     {
-      Rectangle bullet_rect = rect2Rect (bullet.M_x,
-                                         bullet.M_y,
+      Rectangle bullet_rect = rect2Rect (bulletpos.M_x,
+                                         bulletpos.M_y,
                                          10, 10);
 
       if (CheckCollisionRecs (bullet_rect, sled))
