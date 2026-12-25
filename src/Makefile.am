@@ -26,7 +26,7 @@ pistoletos_SOURCES = main.cc \
                   title.c title.h \
                   level_select.c level_select.h \
                   levels.c \
-                  l24l.cc l25l.cc bits/l25l/land.hh bits/l25l/snowball_attack.hh\
+                  bits/l25l/land.hh bits/l25l/snowball_attack.hh\
                   test_site.cc
 
 www : Makefile pistoletos $(top_srcdir)/tmui/shell.html

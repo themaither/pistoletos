@@ -32,8 +32,6 @@ struct player
 
 struct wall
 {
-  float M_x;
-  float M_y;
   float M_width = 0;
   float M_height = 0;
   /* Does drag apply. */

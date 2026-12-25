@@ -69,6 +69,7 @@ float session_camera_offset_y = 0;
 int session_enable_camera = 0;
 int session_nobj = 0;
 
+#if 0
 extern "C" void l24_start (void);
 extern "C" void l24_update (void);
 extern "C" void l24_draw (void);
@@ -76,6 +77,7 @@ extern "C" void l24_draw (void);
 extern "C" void l25_start (void);
 extern "C" void l25_update (void);
 extern "C" void l25_draw (void);
+#endif
 
 static entt::entity S_idx2ent[32];
 static tmlib::linear_handle_allocator<32> S_idx2ent_alloc;
@@ -289,11 +291,13 @@ session_start (void)
 
   session_clear ();
   level2session ();
+#if 0
   if (session_levelno == 24)
     l24_start ();
 
   if (session_levelno == 25)
     l25_start ();
+#endif
 }
 
 /* TODO: difference between 'session_clear'? */
@@ -455,11 +459,13 @@ session_draw (void)
         }
     }
 
+#if 0
   if (session_levelno == 24)
     l24_draw ();
 
   if (session_levelno == 25)
     l25_draw ();
+#endif
 
   static int S_last_horiz = 1;
 
@@ -741,11 +747,13 @@ session_get_wall_direct (int vidx)
 extern "C" void
 session_update (void)
 {
+#if 0
   if (session_levelno == 24)
     l24_update ();
 
   if (session_levelno == 25)
     l25_update ();
+#endif
 
   if (session_levelno != 24 && session_levelno != 25)
     smix_stop ();
