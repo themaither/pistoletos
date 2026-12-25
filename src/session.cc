@@ -12,6 +12,7 @@
 #include <smix.h>
 #include <string.h>
 #include <tmlib.h>
+#include <tmlib.hh>
 #include <tmuilib.h>
 #include <ui8.h>
 #include <vector>
@@ -76,6 +77,9 @@ extern "C" void l25_start (void);
 extern "C" void l25_update (void);
 extern "C" void l25_draw (void);
 
+static entt::entity S_idx2ent[32];
+static tmlib::linear_handle_allocator<32> S_idx2ent_alloc;
+
 /*
   '* any control *' ; body
   '* any control *' ; title
@@ -126,7 +130,6 @@ int session_camera_right_bound = 0;
 
 player session_player;
 
-std::vector<wall> session_walls;
 std::vector<bullet> session_bullets;
 entt::registry session_registry;
 
@@ -161,7 +164,6 @@ session_clear (void)
   session_player.M_sx = 0;
   session_player.M_sy = 0;
 
-  session_walls.clear ();
   session_registry.clear ();
 
   S_has_bonus = 0;
@@ -292,8 +294,6 @@ session_start (void)
   session_player.M_sx = 0;
   session_player.M_sy = 0;
 
-  /* Temporary mirroring */
-  session_walls = level.M_walls;
   for (auto &&wall : level.M_walls)
     {
       auto entity = session_registry.create();
@@ -331,7 +331,6 @@ extern "C" void
 session_reset ()
 {
   S_done = 0;
-  session_walls.clear ();
   session_bullets.clear ();
   session_registry.clear ();
   session_camera_offset_x = 0;
@@ -700,69 +699,74 @@ collision_system_ULTRA (float sta_x, float sta_y, float sta_width,
 extern "C" void
 session_destroy_wall (int id)
 {
-  for (size_t i = 0; i < session_walls.size (); ++i)
-    if (session_walls[i].M_id == id)
+  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+    if (wall.M_id == id)
       {
-        session_walls[i].M_derelict = 1;
+        wall.M_derelict = 1;
         return;
       }
-  return;
 }
 
 extern "C" void
 session_move_wall (int id, int x, int y, int speed)
 {
-  for (size_t i = 0; i < session_walls.size (); ++i)
-    if (session_walls[i].M_id == id)
+  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+    if (wall.M_id == id)
       {
-        session_walls[i].M_target_x = x;
-        session_walls[i].M_target_y = y;
-        session_walls[i].M_speed = speed;
+        wall.M_target_x = x;
+        wall.M_target_y = y;
+        wall.M_speed = speed;
         return;
       }
-  return;
 }
 
 extern "C" void
 session_move_wall_rel (int id, int x, int y, int speed)
 {
-  for (size_t i = 0; i < session_walls.size (); ++i)
-    if (session_walls[i].M_id == id)
+  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
+    if (wall.M_id == id)
       {
-        session_walls[i].M_target_x += x;
-        session_walls[i].M_target_y += y;
-        session_walls[i].M_speed = speed;
+        wall.M_target_x += x;
+        wall.M_target_y += y;
+        wall.M_speed = speed;
         return;
       }
-  return;
 }
 
 extern "C" void
 session_speed_wall (int id, int speed)
 {
-  for (size_t i = 0; i < session_walls.size (); ++i)
+  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
     {
-      if (session_walls[i].M_id == id)
+      if (wall.M_id == id)
         {
-          session_walls[i].M_speed = speed;
+          wall.M_speed = speed;
           return;
         }
     }
-  return;
 }
 
 extern "C" int
 session_get_wall_idx (int id)
 {
-  for (size_t i = 0; i < session_walls.size (); ++i)
+  for (auto &&[entity, wall] : session_registry.view<wall> ().each ())
     {
-      if (session_walls[i].M_id == id)
+      if (wall.M_id == id)
         {
-          return i;
+          /* scary */
+          int vidx = S_idx2ent_alloc.open ();
+          S_idx2ent[vidx] = entity;
+          return vidx;
         }
     }
   assert (("no such wall", 0));
   return 0;
+}
+
+struct wall &
+session_get_wall_direct (int vidx)
+{
+  return session_registry.get<wall> (S_idx2ent[vidx]);
 }
 
 extern "C" void

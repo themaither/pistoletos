@@ -8,7 +8,7 @@
 #include <smix.h>
 
 extern player session_player;
-extern std::vector<wall> session_walls;
+extern struct wall &session_get_wall_direct (int vidx);
 
 extern float session_offset_x;
 extern float session_offset_y;
@@ -59,14 +59,18 @@ rect2Rect (int x1, int y1, int width1, int height1)
 void
 l24_update (void)
 {
+  auto &&wall = session_get_wall_direct (S_mwall);
+  auto &&walls1 = session_get_wall_direct (S_sentinel1);
+  auto &&walls2 = session_get_wall_direct (S_sentinel2);
+  auto &&walls3 = session_get_wall_direct (S_sentinel3);
   Rectangle player = rect2Rect (session_player.M_x,
                                 session_player.M_y,
                                 20, 20);
 
-  Rectangle trigger = rect2Rect (session_walls[S_mwall].M_x + 5,
-                                 session_walls[S_mwall].M_y + 5,
-                                 session_walls[S_mwall].M_width - 10,
-                                 session_walls[S_mwall].M_height - 10);
+  Rectangle trigger = rect2Rect (wall.M_x + 5,
+                                 wall.M_y + 5,
+                                 wall.M_width - 10,
+                                 wall.M_height - 10);
 
   if (CheckCollisionRecs (trigger, player))
     {
@@ -101,7 +105,7 @@ l24_update (void)
   if (S_sta == 3)
     {
       smix_play (sound_suspense);
-      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel1].M_y)
+      if (wall.M_y <= walls1.M_y)
         ++S_sta;
 
       session_move_wall_rel (1, 0, -10, 100);
@@ -109,7 +113,7 @@ l24_update (void)
 
   if (S_sta == 4)
     {
-      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel2].M_y)
+      if (wall.M_y <= walls2.M_y)
         ++S_sta;
 
       session_move_wall_rel (1, 0, -10, 30);
@@ -117,7 +121,7 @@ l24_update (void)
 
   if (S_sta == 5)
     {
-      if (session_walls[S_mwall].M_y <= session_walls[S_sentinel3].M_y)
+      if (wall.M_y <= walls3.M_y)
         ++S_sta;
 
       session_move_wall_rel (1, 0, -10, 400);
