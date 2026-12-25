@@ -1,4 +1,45 @@
 static void
+pause_menu (void)
+{
+  if (sit == SITDRAW)
+    {
+      session ();
+      DrawRectangle (0, 0, 640, 400, { 0, 0, 0, 127 });
+    }
+
+  ui8_begin_host ();
+  ui8 (S_pause_ui, 0, 0, 640, 400);
+  ui8_host ();
+
+  if (sit == SITUPDATE && IsKeyPressed (KEY_ESCAPE))
+    tmui_screen_host_pop ();
+}
+
+static void
+pause_resume (void)
+{
+  tmui_screen_host_pop ();
+}
+
+static void
+pause_restart (void)
+{
+  S_shownoinfo = 1;
+  session_start ();
+  S_shownoinfo = 0;
+  pause_resume ();
+}
+
+static void
+pause_quit (void)
+{
+  tmui_screen_host_pop ();
+  session_reset ();
+  tmui_screen_host_pop ();
+}
+
+
+static void
 pause_screen (void)
 {
   if (sit == SITINIT)

@@ -30,6 +30,7 @@ pistoletos_SOURCES = main.cc \
                   bits/session/walls.hh \
                   bits/session/player.hh \
                   bits/session/bullets.hh \
+                  bits/session/info_screens.hh \
                   level.hh level.cc level_cli.c \
                   title.c title.h \
                   level_select.c level_select.h \
