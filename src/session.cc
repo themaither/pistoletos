@@ -173,6 +173,7 @@ session_clear (void)
 }
 
 #include <bits/session/info_screens.hh>
+#include <bits/session/special_levels.hh>
 
 extern "C" void
 session_start (void)
@@ -180,13 +181,7 @@ session_start (void)
   info_screens_start ();
   session_clear ();
   level2session ();
-#if 0
-  if (session_levelno == 24)
-    l24_start ();
-
-  if (session_levelno == 25)
-    l25_start ();
-#endif
+  special_levels_start ();
 }
 
 /* TODO: difference between 'session_clear'? */
@@ -376,7 +371,6 @@ session_setnote (int note)
 #include <bits/session/triggers.hh>
 #include <bits/session/camera.hh>
 #include <bits/session/pause_screen.hh>
-#include <bits/session/special_levels.hh>
 #include <bits/session/walls.hh>
 #include <bits/session/player.hh>
 #include <bits/session/bullets.hh>

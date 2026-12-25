@@ -27,3 +27,15 @@ special_levels (void)
     }
 
 }
+
+static void
+special_levels_start (void)
+{
+#if 0
+  if (session_levelno == 24)
+    l24_start ();
+
+  if (session_levelno == 25)
+    l25_start ();
+#endif
+}
