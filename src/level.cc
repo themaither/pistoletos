@@ -6,7 +6,10 @@
 #include <string.h>
 #include <tmlib.h>
 #include <vector>
+#include <session.h>
+
 level_t level;
+int level_nodefering = 1;
 
 enum
 {
@@ -21,36 +24,54 @@ static float y;
 static float width;
 static float height;
 static int type;
+static int id;
 
 extern "C" void
 level_x (float number)
 {
+  if (level_nodefering)
+    return session_x (number);
   x = number;
 }
 
 extern "C" void
 level_y (float number)
 {
+  if (level_nodefering)
+    return session_y (number);
   y = number;
 }
 
 extern "C" void
 level_width (float number)
 {
+  if (level_nodefering)
+    return session_width (number);
   width = number;
 }
 
 extern "C" void
 level_height (float number)
 {
+  if (level_nodefering)
+    return session_height (number);
   height = number;
 }
 
-int level_id = 0;
+extern "C" void
+level_id (int number)
+{
+  if (level_nodefering)
+    return session_id (number);
+  id = number;
+}
 
 extern "C" int
 level_tag (const char *field)
 {
+  if (level_nodefering)
+    return session_tag (field);
+
   if (strcmp (field, "wall") == 0)
     {
       type = TYPE_WALL;
@@ -124,8 +145,11 @@ level_tag (const char *field)
 }
 
 extern "C" void
-level_mkrectangle ()
+level_mkrectangle (void)
 {
+  if (level_nodefering)
+    return session_mkrectangle ();
+
   switch (type)
     {
     case TYPE_WALL:
@@ -138,7 +162,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
       });
       break;
     case TYPE_WALL_BREAKABLE:
@@ -152,7 +176,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
       });
       break;
     case TYPE_BUTTON:
@@ -165,7 +189,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
           .M_button = 1,
           .M_target_id = 1,
       });
@@ -181,7 +205,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
       });
       break;
     case TYPE_WALL_ICE:
@@ -195,7 +219,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
       });
       break;
     case TYPE_WALL_DOOR:
@@ -208,7 +232,7 @@ level_mkrectangle ()
           .M_target_x = x,
           .M_target_y = y - height,
           .M_speed = 0,
-          .M_id = level_id,
+          .M_id = id,
       });
       break;
     case TYPE_PLAYER:
@@ -259,7 +283,7 @@ level_mkrectangle ()
     }
 
   type = 0;
-  level_id = 0;
+  level_id (0);
 }
 
 extern "C" void

@@ -102,7 +102,7 @@ level_cli (void)
       if (read_int (strf (2), &num))
         return;
 
-      level_id = num;
+      level_id (num);
       return;
     }
   if (strcmp (strf (1), "tag") == 0)

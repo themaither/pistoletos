@@ -21,11 +21,15 @@ void session_update (void);
 void session (void);
 void session_reset (void);
 
-void session_x (int);
-void session_y (int);
-void session_width (int);
-void session_height (int);
-void session_tag (int);
+/* If set to 1, all 'level_*' functions would directly call 'session_*'
+   functions without waiting for 'session_start'. */
+extern int level_nodefering;
+
+void session_x (float);
+void session_y (float);
+void session_width (float);
+void session_height (float);
+int session_tag (const char *);
 void session_id (int);
 void session_mkrectangle (void);
 
@@ -34,7 +38,7 @@ void level_y (float);
 void level_width  (float);
 void level_height (float);
 int level_tag (const char *);
-extern int level_id;
+void level_id (int);
 void level_mkrectangle (void);
 void level_reset (void);
 

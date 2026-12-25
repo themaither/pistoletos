@@ -1,42 +1,118 @@
-static int S_session_x;
-static int S_session_y;
-static int S_session_width;
-static int S_session_height;
-static int S_session_tag;
-static int S_session_id;
+static float x;
+static float y;
+static float width;
+static float height;
+static int type;
+static int id;
 
-void session_x (int v)
+extern "C" void
+session_x (float number)
 {
-  S_session_x = v;
+  x = number;
 }
 
-void session_y (int v)
+extern "C" void
+session_y (float number)
 {
-  S_session_y = v;
+  y = number;
 }
 
-void session_width (int v)
+extern "C" void
+session_width (float number)
 {
-  S_session_width = v;
+  width = number;
 }
 
-void session_heigth (int v)
+extern "C" void
+session_height (float number)
 {
-  S_session_height = v;
+  height = number;
 }
 
-void session_tag (int v)
+extern "C" void
+session_id (int number)
 {
-  S_session_tag = v;
+  id = number;
 }
 
-void session_id (int v)
+extern "C" int
+session_tag (const char *field)
 {
-  S_session_id = v;
+  if (strcmp (field, "wall") == 0)
+    {
+      type = TYPE_WALL;
+    }
+  else if (strcmp (field, "wall_breakable") == 0)
+    {
+      type = TYPE_WALL_BREAKABLE;
+    }
+  else if (strcmp (field, "wall_ice") == 0)
+    {
+      type = TYPE_WALL_ICE;
+    }
+  else if (strcmp (field, "wall_grid") == 0)
+    {
+      type = TYPE_WALL_GRID;
+    }
+  else if (strcmp (field, "wall_door") == 0)
+    {
+      type = TYPE_WALL_DOOR;
+    }
+  else if (strcmp (field, "button") == 0)
+    {
+      type = TYPE_BUTTON;
+    }
+  else if (strcmp (field, "player") == 0)
+    {
+      type = TYPE_PLAYER;
+    }
+  else if (strcmp (field, "trigger_next") == 0)
+    {
+      type = TYPE_TRIGGER_NEXT;
+    }
+  else if (strcmp (field, "trigger_dead") == 0)
+    {
+      type = TYPE_TRIGGER_DEAD;
+    }
+  else if (strcmp (field, "bonus") == 0)
+    {
+      type = TYPE_BONUS;
+    }
+  else if (strcmp (field, "camera_enable") == 0)
+    {
+      type = TYPE_CAMERA_ENABLE;
+    }
+  else if (strcmp (field, "camera_top_bound") == 0)
+    {
+      type = TYPE_CAMERA_TOP_BOUND;
+    }
+  else if (strcmp (field, "camera_left_bound") == 0)
+    {
+      type = TYPE_CAMERA_LEFT_BOUND;
+    }
+  else if (strcmp (field, "camera_right_bound") == 0)
+    {
+      type = TYPE_CAMERA_RIGHT_BOUND;
+    }
+  else if (strcmp (field, "camera_bottom_bound") == 0)
+    {
+      type = TYPE_CAMERA_BOTTOM_BOUND;
+    }
+  else if (strcmp (field, "disable_bj") == 0)
+    {
+      type = TYPE_DISABLE_BJ;
+    }
+  else
+    {
+      return 0;
+    }
+
+  return 1;
 }
 
-void
-session_mkrectangle (void)
+extern "C" void
+session_mkrectangle ()
 {
-  DELME ("yo lolol");
+  //TODO:)
+  DELME ("hello");
 }
