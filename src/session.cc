@@ -703,93 +703,6 @@ session_get_wall_direct (int vidx)
 extern "C" void
 session_update (void)
 {
-  if (session_has_bonus)
-    {
-      Rectangle bonus;
-      Rectangle player;
-
-      player.x = session_player.M_x - 10;
-      player.y = session_player.M_y - 10;
-      player.width = 20;
-      player.height = 20;
-
-      bonus.x = session_bonus.M_x - 10;
-      bonus.y = session_bonus.M_y - 10;
-      bonus.width = 20;
-      bonus.height = 20;
-
-      if (CheckCollisionRecs (player, bonus))
-        {
-          session_has_bonus = 0;
-          smix_play_sfx (sound_secret_sfx);
-          level_select_secret |= S_note;
-        }
-    }
-
-  for (auto &&[bullet_entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
-    {
-      bulletpos.M_x += bullet.M_sx * 500 * GetFrameTime ();
-
-      int hit = 0;
-
-      /* This loop performed quite well even in JS, so i don't care
-         about it having O(n^2) time complexity or something. */
-      for (auto &&[wall_entity, bc, wallpos, wallsize] : session_registry.view<bullet_collision, position, size> ().each ())
-        {
-          Vector2 bullet_rect;
-          Rectangle wall_rect;
-          bullet_rect.x = bulletpos.M_x;
-          bullet_rect.y = bulletpos.M_y;
-
-          wall_rect.x = wallpos.M_x - wallsize.M_width / 2;
-          wall_rect.y = wallpos.M_y - wallsize.M_height / 2;
-          wall_rect.width = wallsize.M_width;
-          wall_rect.height = wallsize.M_height;
-
-          if (CheckCollisionPointRec (bullet_rect, wall_rect))
-            {
-              if (bc.M_breakable == 1)
-                {
-                  session_registry.destroy (wall_entity);
-                }
-
-#if 0
-              if (!hit && wall.M_button)
-                {
-                  session_speed_wall (1, 400);
-                  wall.M_texture = 5;
-                }
-#endif
-
-              if (!hit && !bc.M_nobj && !session_nobj)
-                {
-                  /* Weird calculations for bullet jumping */
-                  float x = session_player.M_x - bulletpos.M_x;
-                  float y = session_player.M_y - bulletpos.M_y;
-                  float distsqr = x * x + y * y;
-                  float norm = (2750.f / (1.f + distsqr)) / 10.f;
-
-                  if (x * x + y * y <= 2750.f)
-                    {
-                      if (bulletpos.M_x < session_player.M_x)
-                        {
-                          session_player.M_sx += 220.f * norm;
-                        }
-                      else if (bulletpos.M_x > session_player.M_x)
-                        {
-                          session_player.M_sx += -220.f * norm;
-                        }
-                    }
-                  hit = 1;
-                }
-
-              session_registry.destroy (bullet_entity);
-
-              break;
-            }
-        }
-    }
-
   /* Gravity. */
   session_player.M_sy += 600.f * GetFrameTime ();
 
@@ -1050,6 +963,75 @@ session (void)
         }
     }
 
+  /* Bullet collisions */
+  if (sit == SITUPDATE)
+    {
+      for (auto &&[bullet_entity, bullet, bulletpos] : session_registry.view<bullet, position> ().each ())
+        {
+          bulletpos.M_x += bullet.M_sx * 500 * GetFrameTime ();
+
+          int hit = 0;
+
+          /* This loop performed quite well even in JS, so i don't care
+            about it having O(n^2) time complexity or something. */
+          for (auto &&[wall_entity, bc, wallpos, wallsize] : session_registry.view<bullet_collision, position, size> ().each ())
+            {
+              Vector2 bullet_rect;
+              Rectangle wall_rect;
+              bullet_rect.x = bulletpos.M_x;
+              bullet_rect.y = bulletpos.M_y;
+
+              wall_rect.x = wallpos.M_x - wallsize.M_width / 2;
+              wall_rect.y = wallpos.M_y - wallsize.M_height / 2;
+              wall_rect.width = wallsize.M_width;
+              wall_rect.height = wallsize.M_height;
+
+              if (CheckCollisionPointRec (bullet_rect, wall_rect))
+                {
+                  if (bc.M_breakable == 1)
+                    {
+                      session_registry.destroy (wall_entity);
+                    }
+
+#if 0
+                  if (!hit && wall.M_button)
+                    {
+                      session_speed_wall (1, 400);
+                      wall.M_texture = 5;
+                    }
+#endif
+
+                  if (!hit && !bc.M_nobj && !session_nobj)
+                    {
+                      /* Weird calculations for bullet jumping */
+                      float x = session_player.M_x - bulletpos.M_x;
+                      float y = session_player.M_y - bulletpos.M_y;
+                      float distsqr = x * x + y * y;
+                      float norm = (2750.f / (1.f + distsqr)) / 10.f;
+
+                      if (x * x + y * y <= 2750.f)
+                        {
+                          if (bulletpos.M_x < session_player.M_x)
+                            {
+                              session_player.M_sx += 220.f * norm;
+                            }
+                          else if (bulletpos.M_x > session_player.M_x)
+                            {
+                              session_player.M_sx += -220.f * norm;
+                            }
+                        }
+                      hit = 1;
+                    }
+
+                  session_registry.destroy (bullet_entity);
+
+                  break;
+                }
+            }
+        }
+    }
+
+
   /* Checking if player is on the ground.  This is done by checking if any wall
      and area under player collides. */
   if (sit == SITUPDATE)
@@ -1121,6 +1103,32 @@ session (void)
                   session_kill_player ();
                   break;
                 }
+            }
+        }
+    }
+
+  if (sit == SITUPDATE)
+    {
+      if (session_has_bonus)
+        {
+          Rectangle bonus;
+          Rectangle player;
+
+          player.x = session_player.M_x - 10;
+          player.y = session_player.M_y - 10;
+          player.width = 20;
+          player.height = 20;
+
+          bonus.x = session_bonus.M_x - 10;
+          bonus.y = session_bonus.M_y - 10;
+          bonus.width = 20;
+          bonus.height = 20;
+
+          if (CheckCollisionRecs (player, bonus))
+            {
+              session_has_bonus = 0;
+              smix_play_sfx (sound_secret_sfx);
+              level_select_secret |= S_note;
             }
         }
     }
