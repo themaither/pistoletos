@@ -128,8 +128,6 @@ player session_player;
 
 std::vector<wall> session_walls;
 std::vector<bullet> session_bullets;
-static std::vector<trigger> S_triggers;
-
 entt::registry session_registry;
 
 static bonus S_bonus;
@@ -164,7 +162,6 @@ session_clear (void)
   session_player.M_sy = 0;
 
   session_walls.clear ();
-  S_triggers.clear ();
   session_registry.clear ();
 
   S_has_bonus = 0;
@@ -303,7 +300,6 @@ session_start (void)
       session_registry.emplace<struct wall> (entity, wall);
     }
 
-  S_triggers = level.M_triggers;
   for (auto &&trigger : level.M_triggers)
     {
       auto entity = session_registry.create();
@@ -337,7 +333,6 @@ session_reset ()
   S_done = 0;
   session_walls.clear ();
   session_bullets.clear ();
-  S_triggers.clear ();
   session_registry.clear ();
   session_camera_offset_x = 0;
   session_camera_offset_y = 0;
@@ -922,24 +917,24 @@ session_update (void)
       session_player.M_sx /= powf (5000, GetFrameTime ());
     }
 
-  for (size_t i = 0; i < S_triggers.size (); ++i)
+  for (auto &&[entity, trigger] : session_registry.view<trigger> ().each ())
     {
-      Rectangle trigger;
+      Rectangle trigger_rect;
       Rectangle player;
 
-      trigger.x = S_triggers[i].M_x - S_triggers[i].M_width / 2;
-      trigger.y = S_triggers[i].M_y - S_triggers[i].M_height / 2;
-      trigger.width = S_triggers[i].M_width;
-      trigger.height = S_triggers[i].M_height;
+      trigger_rect.x = trigger.M_x - trigger.M_width / 2;
+      trigger_rect.y = trigger.M_y - trigger.M_height / 2;
+      trigger_rect.width = trigger.M_width;
+      trigger_rect.height = trigger.M_height;
 
       player.x = session_player.M_x - 10;
       player.y = session_player.M_y - 10;
       player.width = 20;
       player.height = 20;
 
-      if (CheckCollisionRecs (trigger, player))
+      if (CheckCollisionRecs (trigger_rect, player))
         {
-          switch (S_triggers[i].M_type)
+          switch (trigger.M_type)
             {
             case TYPE_TRIGGER_NEXT:
               if (S_timer_cond != 0)
