@@ -17,9 +17,10 @@ PKG_PROG_PKG_CONFIG
 gl_INIT
 
 PKG_CHECK_MODULES([RAYLIB], [raylib])
+PKG_CHECK_MODULES([ENTT], [entt])
 
-AC_ARG_VAR([PROFILE], [set to 'foreign' to disable useless features])
-AM_CONDITIONAL([FOREIGN], [test x$PROFILE = xforeign])
+AC_ARG_VAR([FOREIGN], [set to 'yes' to disable useless features])
+AM_CONDITIONAL([FOREIGN], [test x$FOREIGN = xyes])
 AC_ARG_VAR([USE_EMSCRIPTEN], [set to 'yes' if you compile with emscripten])
 
 AS_IF([test "x$USE_EMSCRIPTEN" = "xyes"],

@@ -1,7 +1,7 @@
 SUBDIRS = levels assets
 bin_PROGRAMS = pistoletos
 pistoletos_CFLAGS = $(RAYLIB_CFLAGS)
-pistoletos_CXXFLAGS = $(RAYLIB_CFLAGS)
+pistoletos_CXXFLAGS = $(RAYLIB_CFLAGS) $(ENTT_LIBS)
 
 pistoletos_CPPFLAGS = -I$(top_srcdir)/ui8 \
                    -I$(top_srcdir)/tmui \
@@ -13,6 +13,7 @@ pistoletos_LDADD = -L$(top_builddir)/ui8 -lui8 \
                    -L$(top_builddir)/tm -ltm \
                    -L$(builddir)/assets -lassets \
                    $(RAYLIB_LIBS) \
+                   $(ENTT_LIBS) \
                    -L$(top_builddir)/lib -lgnu \
                    -lm \
                    $(EMSCRIPTEN_LDFLAGS)
