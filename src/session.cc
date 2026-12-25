@@ -703,48 +703,7 @@ session_get_wall_direct (int vidx)
 extern "C" void
 session_update (void)
 {
-  S_vertical = 0;
-  S_horizontal = 0;
 
-  if (IsKeyDown (KEY_W))
-    S_vertical = -1;
-  if (IsKeyDown (KEY_S))
-    S_vertical = 1;
-  if (IsKeyDown (KEY_A))
-    S_horizontal = -1;
-  if (IsKeyDown (KEY_D))
-    S_horizontal = 1;
-
-  if (IsKeyPressed (KEY_SPACE))
-    {
-      if (S_grounded)
-        {
-          session_player.M_sy = -350.f;
-          S_grounded = 0;
-        }
-    }
-
-  session_player.M_dx = S_horizontal * session_player.M_speed * GetFrameTime ();
-  session_player.M_dy = 0;
-
-  if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
-      || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
-      || IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
-    {
-      if (S_horizontal != 0)
-        {
-          position p;
-          bullet b;
-
-          p.M_x = session_player.M_x;
-          p.M_y = session_player.M_y;
-          b.M_sx = S_horizontal;
-
-          auto e = session_registry.create ();
-          session_registry.emplace<position> (e, p);
-          session_registry.emplace<bullet> (e, b);
-        }
-    }
 
   S_grounded = 0;
   S_drag = 0;
@@ -1103,6 +1062,61 @@ session (void)
       if (S_timer_enable)
         {
           S_timer -= GetFrameTime ();
+        }
+    }
+
+  /* Vertical and horizontal controls */
+  if (sit == SITUPDATE)
+    {
+      S_vertical = 0;
+      S_horizontal = 0;
+
+      if (IsKeyDown (KEY_W))
+        S_vertical = -1;
+      if (IsKeyDown (KEY_S))
+        S_vertical = 1;
+      if (IsKeyDown (KEY_A))
+        S_horizontal = -1;
+      if (IsKeyDown (KEY_D))
+        S_horizontal = 1;
+    }
+
+  /* Player movement */
+  if (sit == SITUPDATE)
+    {
+      if (IsKeyPressed (KEY_SPACE))
+        {
+          if (S_grounded)
+            {
+              session_player.M_sy = -350.f;
+              S_grounded = 0;
+            }
+        }
+
+      session_player.M_dx = S_horizontal * session_player.M_speed * GetFrameTime ();
+      session_player.M_dy = 0;
+    }
+
+  /* Shooting bullets */
+  if (sit == SITUPDATE)
+    {
+      if (IsKeyPressed (KEY_KP_ADD) || IsKeyPressed (KEY_BACKSLASH)
+          || IsKeyPressed (KEY_E) || IsKeyPressed (KEY_ENTER)
+          || IsMouseButtonPressed (MOUSE_BUTTON_LEFT))
+        {
+          if (S_horizontal != 0)
+            {
+              position p;
+              bullet b;
+
+              p.M_x = session_player.M_x;
+              p.M_y = session_player.M_y;
+              b.M_sx = S_horizontal;
+
+              auto e = session_registry.create ();
+              session_registry.emplace<position> (e, p);
+              session_registry.emplace<bullet> (e, b);
+            }
         }
     }
 
